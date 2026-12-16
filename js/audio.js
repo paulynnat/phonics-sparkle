@@ -28,7 +28,21 @@ export function primeAudio() {
 async function ensureRunning() {
   primeAudio();
   if (!ctx) return false;
-  if (ctx.state !== "running") await ctx.resume();
+  if (ctx.state !== "running") {
+    let timer;
+    try {
+      await Promise.race([
+        ctx.resume(),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("resume-timeout")), 1500);
+        }),
+      ]);
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   return ctx.state === "running";
 }
 

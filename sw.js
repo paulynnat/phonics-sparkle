@@ -1,4 +1,4 @@
-const CACHE = "phonics-sparkle-b1-v2";
+const CACHE = "phonics-sparkle-b1-v3";
 
 const FILES = [
   "./",
@@ -261,10 +261,18 @@ const FILES = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches
-      .open(CACHE)
-      .then((cache) => cache.addAll(FILES.map((file) => new URL(file, self.location).href)))
-      .then(() => self.skipWaiting()),
+    (async () => {
+      const cache = await caches.open(CACHE);
+      await Promise.all(
+        FILES.map(async (file) => {
+          const url = new URL(file, self.location).href;
+          const response = await fetch(url, { cache: "reload" });
+          if (!response.ok) throw new Error(String(response.status));
+          await cache.put(url, response);
+        }),
+      );
+      await self.skipWaiting();
+    })(),
   );
 });
 

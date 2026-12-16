@@ -240,20 +240,15 @@ async function hearOne(id, url) {
     if (my === uiRun) setSpeaking(stepId);
   });
   if (my !== uiRun) return;
-  if (result !== "played") setSpeaking("");
-  else setSpeaking("");
+  setSpeaking("");
+  if (result === "blocked" || result === "failed") setStatus(UI.tryPlay);
 }
 
 function openUnit(unitNumber) {
   if (!Number.isInteger(unitNumber) || unitNumber < 1) return;
-  const playWelcome = !welcomed;
-  if (playWelcome) {
-    markWelcomed();
-    void playSteps([{ id: "welcome", url: sharedAudio(book).welcome, pause: 0 }]);
-    navigate(`book=prek&unit=${unitNumber}`, { keepAudio: true });
-    return;
-  }
-  navigate(`book=prek&unit=${unitNumber}`);
+  markWelcomed();
+  navigate(`book=prek&unit=${unitNumber}`, { keepAudio: true });
+  if (state.screen === "unit" && state.unit) void runMeet();
 }
 
 async function onNearly() {

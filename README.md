@@ -21,7 +21,7 @@ The printed QR codes open a unit directly.
 - Letter list: `index.html` or `index.html?book=prek`
 - A unit: `index.html?book=prek&unit=N` for N from 1 to 26
 
-The first tap on the letter list plays Ori's welcome. A unit does not play until someone taps Play.
+Tapping a letter plays that letter straight away. Hear Ori plays the welcome.
 
 ## A unit
 
