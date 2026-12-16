@@ -112,7 +112,8 @@ test("every unit page shows the letter, the three words, and grown-up checks", (
   for (const unit of units) {
     const html = renderUnit(unit);
     assert.equal(html.includes(`data-unit="${unit.unit}"`), true, unit.unit);
-    assert.equal(html.includes(`Page ${unit.page}`), true, unit.unit);
+    assert.equal(html.includes(`Page ${unit.page}`), false, unit.unit);
+    assert.equal(html.includes('class="chip"'), false, unit.unit);
     for (const word of unit.words) assert.equal(html.includes(word), true, `${unit.unit} ${word}`);
     for (const picture of unit.pictures) assert.equal(html.includes(picture), true, picture);
     assert.equal(html.includes(">Play<"), true, unit.unit);

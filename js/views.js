@@ -62,7 +62,6 @@ function unitScreen(model) {
     )
     .join("");
   return `<section class="screen" data-screen="unit" data-unit="${unit.unit}">
-    <p class="chip">${esc(UI.pageWord)} ${unit.page}</p>
     <h1 class="letter-title">
       <button type="button" class="letter-hit" data-act="hear-letter" data-say="letter" aria-label="${esc(UI.hearLetter)} ${esc(faces.upper)} ${esc(faces.lower)}">
         <span class="cap">${esc(faces.upper)}</span><span>${esc(faces.lower)}</span>

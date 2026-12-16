@@ -9,7 +9,6 @@ export const UI = {
   letters: "Letters",
   meetTab: "Meet",
   findTab: "Find",
-  pageWord: "Page",
   unitWord: "Unit",
   play: "Play",
   playing: "Playing",
