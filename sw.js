@@ -1,4 +1,4 @@
-const CACHE = "phonics-sparkle-b1-v1";
+const CACHE = "phonics-sparkle-b1-v2";
 
 const FILES = [
   "./",
