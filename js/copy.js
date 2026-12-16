@@ -26,7 +26,7 @@ export const UI = {
   tryPlay: "Tap Play to hear Ori.",
   forGrown: "For grown-ups",
   grownNote:
-    "Ori says the letter name, then the three words. After your child has a go, tap Got it or Nearly.",
+    "Ori says the letter name, then the three words. After your child has a go, tap Got it or Nearly. The space bar plays the words. A letter key picks a tile.",
   laterK1: "K1 is not here yet.",
   laterK2: "K2 is not here yet.",
   laterBook: "That book is not here yet.",

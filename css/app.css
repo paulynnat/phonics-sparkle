@@ -604,7 +604,7 @@ h1.letter-title {
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 128px;
+  min-height: 108px;
   padding: 8px;
   border-radius: 28px;
   border: 3px solid var(--line);
@@ -653,7 +653,7 @@ h1.letter-title {
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  min-height: 132px;
+  min-height: 112px;
   padding: 8px 4px 10px;
 }
 
@@ -680,12 +680,18 @@ h1.letter-title {
 .btn-play { min-height: 84px; font-size: 1.55rem; }
 
 .game {
-  margin-top: 26px;
+  margin-top: 16px;
   padding-top: 8px;
   border-top: 3px solid var(--line);
 }
 
 .game h2 { margin-top: 8px; }
+
+.game-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
 
 .tiles {
   display: grid;
@@ -722,12 +728,252 @@ h1.letter-title {
   color: var(--orange);
 }
 
-.tile.is-soft { animation: wobble 0.4s ease; }
+.tile.is-soft { animation: encourage-tile 0.7s ease; }
 
 #find, .letter-hit { scroll-margin-top: 12px; }
 [data-grown], #find, .tiles { scroll-margin-bottom: 140px; }
 
+html[data-audio="playing"] .ori {
+  transform-origin: 40px 90px;
+  animation: ori-bob 1s ease-in-out infinite;
+}
+
+.pic-card.is-speaking,
+.letter-hit.is-speaking {
+  animation: word-pop 0.5s ease;
+}
+
+html[data-mood="happy"] .ori .petals {
+  transform-origin: 40px 34px;
+  animation: bloom 0.55s ease 2;
+}
+
+html[data-mood="nearly"] .ori {
+  animation: encourage-ori 0.8s ease;
+}
+
+.burst {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst span {
+  position: absolute;
+  top: 42%;
+  font-size: 1.6rem;
+  line-height: 1;
+  animation: burst-out 1.05s ease-out forwards;
+}
+
+@keyframes ori-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-3deg); }
+}
+
+@keyframes word-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.08); }
+  100% { transform: scale(1.05); }
+}
+
+@keyframes encourage-ori {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-5deg); }
+  70% { transform: rotate(4deg); }
+}
+
+@keyframes encourage-tile {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes burst-out {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 680px) {
+  .shell {
+    width: min(1440px, calc(100% - 64px));
+    height: 100dvh;
+  }
+
+  .nav {
+    width: min(1440px, calc(100% - 64px));
+  }
+
+  .has-nav main {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 4px 4px 88px;
+  }
+
+  .letter-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+
+  .letter-key { min-height: 72px; }
+
+  .hero .big-choice {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .unit-screen {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.25fr);
+    gap: 12px 28px;
+    align-items: stretch;
+    grid-template-rows: minmax(0, 1fr);
+    flex: 0.82 1 0;
+    min-height: 0;
+  }
+
+  .stage-letter,
+  .stage-letter .letter-title,
+  .stage-words {
+    display: flex;
+    height: 100%;
+    margin: 0;
+    min-height: 0;
+  }
+
+  .stage-letter .letter-title,
+  .stage-letter .letter-hit {
+    flex: 1;
+    width: 100%;
+  }
+
+  .stage-letter .letter-hit {
+    min-height: 0;
+    height: 100%;
+    font-size: clamp(5.5rem, 14vh, 9.5rem);
+  }
+
+  .stage-words { flex-direction: column; }
+
+  .stage-words .pic-row {
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .stage-words .pic-card.with-word {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .stage-words .pic-card img {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .stage-actions {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.25fr);
+    gap: 8px 28px;
+    align-items: center;
+    margin-top: 8px;
+  }
+
+  .stage-actions > .actions {
+    margin-top: 0;
+  }
+
+  .stage-actions .quiet,
+  .stage-actions .ask { margin: 0; }
+
+  .stage-actions [data-grown] {
+    min-width: 0;
+  }
+
+  .stage-actions [data-grown] .actions {
+    flex-direction: row;
+    margin-top: 8px;
+  }
+
+  .stage-actions [data-grown] .btn {
+    width: auto;
+    flex: 1;
+  }
+
+  .unit-screen .grown {
+    margin-top: 4px;
+  }
+
+  .unit-screen .grown summary {
+    min-height: 36px;
+  }
+
+  .game {
+    flex: 1.25 1 0;
+    display: flex;
+    flex-direction: column;
+    margin-top: 6px;
+    min-height: 0;
+  }
+
+  .game-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .game-bar h2 { margin: 0; }
+
+  .game-bar .btn {
+    width: auto;
+    min-width: 200px;
+    flex: none;
+  }
+
+  .tiles {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    align-content: stretch;
+    gap: 16px;
+    margin-top: 8px;
+    min-height: 0;
+  }
+
+  .tile {
+    flex: 1 1 180px;
+    width: auto;
+    max-width: 300px;
+    height: auto;
+    align-self: stretch;
+    min-height: 0;
+    height: 100%;
+    font-size: clamp(3.8rem, 8vh, 5.6rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .bee-token, .flower.is-soft, .ori.is-listening .petals, .tile.is-soft { animation: none; transition: none; }
+  .bee-token, .flower.is-soft, .ori.is-listening .petals, .tile.is-soft,
+  html[data-audio="playing"] .ori, .pic-card.is-speaking, .letter-hit.is-speaking,
+  html[data-mood="happy"] .ori .petals, html[data-mood="nearly"] .ori, .burst span {
+    animation: none;
+    transition: none;
+  }
   .letter-key:active, .letter-hit:active, .tile:active { transform: none; }
+  .burst { display: none; }
 }

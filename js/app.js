@@ -163,7 +163,50 @@ function renderTiles(round) {
       return `<button type="button" class="tile" data-act="tile" data-letter="${esc(tile.letter)}" aria-label="${esc(label)}"><span aria-hidden="true">${esc(tile.glyph)}</span></button>`;
     })
     .join("");
-  box.scrollIntoView({ block: "end", behavior: "smooth" });
+  const nav = document.querySelector(".nav");
+  const limit = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+  if (box.getBoundingClientRect().bottom > limit - 8) {
+    box.scrollIntoView({ block: "end", behavior: "smooth" });
+  }
+}
+
+let moodTimer = 0;
+
+function setMood(name) {
+  document.documentElement.dataset.mood = name;
+  window.clearTimeout(moodTimer);
+  moodTimer = window.setTimeout(() => {
+    if (document.documentElement.dataset.mood === name) delete document.documentElement.dataset.mood;
+  }, name === "happy" ? 1400 : 900);
+}
+
+function burst() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelector(".burst")?.remove();
+  const layer = document.createElement("div");
+  layer.className = "burst";
+  layer.setAttribute("aria-hidden", "true");
+  const colours = ["#f3921f", "#e86b5c", "#f0c14a", "#146b34", "#e7c6f2"];
+  for (let i = 0; i < 18; i += 1) {
+    const bit = document.createElement("span");
+    bit.textContent = i % 2 === 0 ? "✦" : "★";
+    bit.style.color = colours[i % colours.length];
+    bit.style.left = `${18 + Math.random() * 64}%`;
+    bit.style.setProperty("--dx", `${Math.round(Math.random() * 280 - 140)}px`);
+    bit.style.setProperty("--dy", `${Math.round(-70 - Math.random() * 200)}px`);
+    layer.appendChild(bit);
+  }
+  document.body.appendChild(layer);
+  window.setTimeout(() => layer.remove(), 1200);
+}
+
+function cheer() {
+  setMood("happy");
+  burst();
+}
+
+function encourage() {
+  setMood("nearly");
 }
 
 function markTab(id) {
@@ -216,6 +259,7 @@ function openUnit(unitNumber) {
 async function onNearly() {
   const my = ++uiRun;
   setPlaying(false);
+  encourage();
   announce(UI.nearly);
   const result = await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
   if (my !== uiRun || result === "cancelled") return;
@@ -258,6 +302,7 @@ async function onTile(button) {
   lockTiles(true);
   if (letter !== activeRound.target) {
     button.classList.add("is-soft");
+    encourage();
     announce(UI.nearly);
     await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
     if (my !== uiRun) return;
@@ -268,6 +313,7 @@ async function onTile(button) {
   button.classList.add("is-sparkle");
   const ask = document.querySelector("[data-act=ask]");
   if (ask) ask.textContent = UI.again;
+  cheer();
   announce(UI.got);
   await playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]);
 }
@@ -291,6 +337,7 @@ app.addEventListener("click", (event) => {
   } else if (act === "got") {
     const my = ++uiRun;
     setPlaying(false);
+    cheer();
     announce(UI.got);
     void playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]).then(() => {
       if (my === uiRun) setSpeaking("");
@@ -304,6 +351,42 @@ app.addEventListener("click", (event) => {
   } else if (act === "jump") {
     markTab("find");
     document.getElementById("find")?.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+});
+
+function typingField(node) {
+  const tag = node && node.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+}
+
+window.addEventListener("keydown", (event) => {
+  if (event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (typingField(event.target) || state.screen !== "unit") return;
+  if (/^[a-zA-Z]$/.test(event.key)) {
+    const tile = document.querySelector(`[data-act="tile"][data-letter="${event.key.toUpperCase()}"]`);
+    if (!tile || tile.disabled) return;
+    event.preventDefault();
+    primeAudio();
+    tile.focus();
+    void onTile(tile);
+    return;
+  }
+  if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+    const tiles = [...document.querySelectorAll("[data-act=tile]")];
+    if (!tiles.length) return;
+    const current = tiles.indexOf(document.activeElement);
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = tiles[(current + step + tiles.length) % tiles.length];
+    event.preventDefault();
+    next.focus();
+    return;
+  }
+  const tag = event.target && event.target.tagName;
+  if (tag === "BUTTON" || tag === "SUMMARY" || tag === "A") return;
+  if (event.key === " " || event.key === "Enter") {
+    event.preventDefault();
+    primeAudio();
+    void runMeet();
   }
 });
 

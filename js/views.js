@@ -61,25 +61,33 @@ function unitScreen(model) {
       </button>`,
     )
     .join("");
-  return `<section class="screen" data-screen="unit" data-unit="${unit.unit}">
-    <h1 class="letter-title">
-      <button type="button" class="letter-hit" data-act="hear-letter" data-say="letter" aria-label="${esc(UI.hearLetter)} ${esc(faces.upper)} ${esc(faces.lower)}">
-        <span class="cap">${esc(faces.upper)}</span><span>${esc(faces.lower)}</span>
-      </button>
-    </h1>
-    <div class="pic-row">${pictures}</div>
-    <p class="hint" data-say="prompt">${esc(UI.sayWith)}</p>
-    <p class="status" data-status></p>
-    <div class="actions">
-      <button type="button" class="btn btn-green btn-play" data-act="play">${esc(UI.play)}</button>
+  return `<section class="screen unit-screen" data-screen="unit" data-unit="${unit.unit}">
+    <div class="stage">
+      <div class="stage-letter">
+        <h1 class="letter-title">
+          <button type="button" class="letter-hit" data-act="hear-letter" data-say="letter" aria-label="${esc(UI.hearLetter)} ${esc(faces.upper)} ${esc(faces.lower)}">
+            <span class="cap">${esc(faces.upper)}</span><span>${esc(faces.lower)}</span>
+          </button>
+        </h1>
+      </div>
+      <div class="stage-words">
+        <div class="pic-row">${pictures}</div>
+        <p class="hint" data-say="prompt">${esc(UI.sayWith)}</p>
+        <p class="status" data-status></p>
+      </div>
     </div>
-    <div data-grown hidden>
-      <p class="quiet">${esc(UI.grown)}</p>
-      <p class="ask">${esc(UI.wasClear)}</p>
+    <div class="stage-actions">
       <div class="actions">
-        <button type="button" class="btn btn-green" data-act="got">${esc(UI.got)}</button>
-        <button type="button" class="btn btn-quiet" data-act="nearly">${esc(UI.nearly)}</button>
-        <button type="button" class="btn btn-orange" data-act="replay" hidden>${esc(UI.listenAgain)}</button>
+        <button type="button" class="btn btn-green btn-play" data-act="play">${esc(UI.play)}</button>
+      </div>
+      <div data-grown hidden>
+        <p class="quiet">${esc(UI.grown)}</p>
+        <p class="ask">${esc(UI.wasClear)}</p>
+        <div class="actions">
+          <button type="button" class="btn btn-green" data-act="got">${esc(UI.got)}</button>
+          <button type="button" class="btn btn-quiet" data-act="nearly">${esc(UI.nearly)}</button>
+          <button type="button" class="btn btn-orange" data-act="replay" hidden>${esc(UI.listenAgain)}</button>
+        </div>
       </div>
     </div>
     <details class="grown">
@@ -87,12 +95,14 @@ function unitScreen(model) {
       <p>${esc(UI.grownNote)}</p>
     </details>
     <section id="find" class="game">
-      <h2>${esc(UI.findTitle)}</h2>
-      <div class="talk-row">
-        ${oriSvg()}
-        <p data-find-status>${esc(UI.findLead)}</p>
-      </div>
-      <div class="actions">
+      <div class="game-bar">
+        <div>
+          <h2>${esc(UI.findTitle)}</h2>
+          <div class="talk-row">
+            ${oriSvg()}
+            <p data-find-status>${esc(UI.findLead)}</p>
+          </div>
+        </div>
         <button type="button" class="btn btn-green" data-act="ask">${esc(UI.findIt)}</button>
       </div>
       <div class="tiles" data-tiles></div>
