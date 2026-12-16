@@ -1,0 +1,1148 @@
+{
+ "book": 1,
+ "voice": "xAI Eve",
+ "script": "/workspace/phonics-casco/app_plan/PhonicsSparkle_Ori_Script_Book1_v2.md",
+ "format": "MP3 mono 24 kHz 80 kbps; silence trimmed with ~80 ms padding; one constant gain per source clip (target -16 LUFS on the full clip, peak capped at -1.5 dBFS) so the relative levels within a unit are kept",
+ "units": [
+  {
+   "unit": 1,
+   "letter": "A",
+   "source_attachment": "e0a3e809dced72291337e8756e05047a71cea6a0a856bb22b298bebfa22aa820.mp3",
+   "raw_file": "raw/B1_U01_Aa.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U01_Aa_1_letter.mp3",
+     "transcript": "This is the letter A.",
+     "duration_s": 1.28
+    },
+    {
+     "file": "split/B1_U01_Aa_2_word1.mp3",
+     "transcript": "and",
+     "duration_s": 0.51
+    },
+    {
+     "file": "split/B1_U01_Aa_3_word2.mp3",
+     "transcript": "Apple.",
+     "duration_s": 0.54
+    },
+    {
+     "file": "split/B1_U01_Aa_4_word3.mp3",
+     "transcript": "Alligator",
+     "duration_s": 0.77
+    },
+    {
+     "file": "split/B1_U01_Aa_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.24
+    }
+   ],
+   "full_transcript": "This is the letter A. Ant. Apple. Alligator. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.92,
+   "check": "matches script"
+  },
+  {
+   "unit": 2,
+   "letter": "B",
+   "source_attachment": "ad7966d283492ba805b8162f4022694e268a29ebe569307e36571ce82d7fb023.mp3",
+   "raw_file": "raw/B1_U02_Bb.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U02_Bb_1_letter.mp3",
+     "transcript": "This is the letter B.",
+     "duration_s": 1.26,
+     "script_text": "This is the letter B."
+    },
+    {
+     "file": "split/B1_U02_Bb_2_word1.mp3",
+     "transcript": "Bug, bug, bug.",
+     "duration_s": 0.42,
+     "script_text": "Bug."
+    },
+    {
+     "file": "split/B1_U02_Bb_3_word2.mp3",
+     "transcript": "B. B. B.",
+     "duration_s": 0.51,
+     "script_text": "Bee."
+    },
+    {
+     "file": "split/B1_U02_Bb_4_word3.mp3",
+     "transcript": "bag, bag, bag",
+     "duration_s": 0.53,
+     "script_text": "Bag."
+    },
+    {
+     "file": "split/B1_U02_Bb_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.17,
+     "script_text": "Now, can you say the words back to me?"
+    }
+   ],
+   "full_transcript": "This is the letter B. Bug. B. Bag. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.84,
+   "check": "matches script as updated 16 Dec 2026 (word order Bug, Bee, Bag); 'Bee' transcribed as 'B' because they are homophones",
+   "previous_take": {
+    "raw_file": "raw/_old/B1_U02_Bb_take1.mp3",
+    "source_attachment": "60182c300f1c2ad40d9f88da7b3e83acc4e5b15b509804c60508ce1f5150470c.mp3",
+    "word_order": [
+     "Bee",
+     "Bug",
+     "Bag"
+    ],
+    "old_splits": "split/_old/"
+   },
+   "take": "retake received 16 Dec 2026 16:26 SGT",
+   "word_order": [
+    "Bug",
+    "Bee",
+    "Bag"
+   ]
+  },
+  {
+   "unit": 3,
+   "letter": "C",
+   "source_attachment": "50c7f8fb3e5274f1a3e07d3b314c9112a2ae23d913f05297dc21af0df79cdf25.mp3",
+   "raw_file": "raw/B1_U03_Cc.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U03_Cc_1_letter.mp3",
+     "transcript": "This is the letter C.",
+     "duration_s": 1.31
+    },
+    {
+     "file": "split/B1_U03_Cc_2_word1.mp3",
+     "transcript": "Cat",
+     "duration_s": 0.54
+    },
+    {
+     "file": "split/B1_U03_Cc_3_word2.mp3",
+     "transcript": "cup.",
+     "duration_s": 0.49
+    },
+    {
+     "file": "split/B1_U03_Cc_4_word3.mp3",
+     "transcript": "Cap.",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U03_Cc_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.19
+    }
+   ],
+   "full_transcript": "This is the letter C. Cat. Cup. Cap. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.67,
+   "check": "matches script"
+  },
+  {
+   "unit": 4,
+   "letter": "D",
+   "source_attachment": "2cf4e25c540e370eb251fad4717b214c3523b171bf9d391c3834bbf2d3be2511.mp3",
+   "raw_file": "raw/B1_U04_Dd.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U04_Dd_1_letter.mp3",
+     "transcript": "This is the letter D.",
+     "duration_s": 1.41
+    },
+    {
+     "file": "split/B1_U04_Dd_2_word1.mp3",
+     "transcript": "DOG",
+     "duration_s": 0.49
+    },
+    {
+     "file": "split/B1_U04_Dd_3_word2.mp3",
+     "transcript": "Duck",
+     "duration_s": 0.51
+    },
+    {
+     "file": "split/B1_U04_Dd_4_word3.mp3",
+     "transcript": "Doll",
+     "duration_s": 0.5
+    },
+    {
+     "file": "split/B1_U04_Dd_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.24
+    }
+   ],
+   "full_transcript": "This is the letter D. Dog, duck, doll. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.6,
+   "check": "matches script"
+  },
+  {
+   "unit": 5,
+   "letter": "E",
+   "source_attachment": "26ace5b59f1433adba8b7c0b070bf471dc7920fb9b9045399a2ea39f4b796dd1.mp3",
+   "raw_file": "raw/B1_U05_Ee.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U05_Ee_1_letter.mp3",
+     "transcript": "This is the letter E.",
+     "duration_s": 1.29
+    },
+    {
+     "file": "split/B1_U05_Ee_2_word1.mp3",
+     "transcript": "Egg",
+     "duration_s": 0.44
+    },
+    {
+     "file": "split/B1_U05_Ee_3_word2.mp3",
+     "transcript": "Elephant",
+     "duration_s": 0.65
+    },
+    {
+     "file": "split/B1_U05_Ee_4_word3.mp3",
+     "transcript": "ELF",
+     "duration_s": 0.42
+    },
+    {
+     "file": "split/B1_U05_Ee_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.23
+    }
+   ],
+   "full_transcript": "This is the letter E. Egg. Elephant. Elf. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.65,
+   "check": "matches script"
+  },
+  {
+   "unit": 6,
+   "letter": "F",
+   "source_attachment": "84f306f7fb3ea8277c891e4238aabb7076610fec7f833f59725026a47d8fbdaf.mp3",
+   "raw_file": "raw/B1_U06_Ff.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U06_Ff_1_letter.mp3",
+     "transcript": "This is the letter F.",
+     "duration_s": 1.19
+    },
+    {
+     "file": "split/B1_U06_Ff_2_word1.mp3",
+     "transcript": "fish.",
+     "duration_s": 0.55
+    },
+    {
+     "file": "split/B1_U06_Ff_3_word2.mp3",
+     "transcript": "Fun",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U06_Ff_4_word3.mp3",
+     "transcript": "Fox.",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U06_Ff_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 1.97
+    }
+   ],
+   "full_transcript": "This is the letter F. Fish. Fan. Fox. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.76,
+   "check": "matches script"
+  },
+  {
+   "unit": 7,
+   "letter": "G",
+   "source_attachment": "fed48b80abfb96c43d6abecef7ddb520138962448bb9d21456f495f97cfe90b7.mp3",
+   "raw_file": "raw/B1_U07_Gg.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U07_Gg_1_letter.mp3",
+     "transcript": "This is the letter G.",
+     "duration_s": 1.31
+    },
+    {
+     "file": "split/B1_U07_Gg_2_word1.mp3",
+     "transcript": "G.O.A.T.",
+     "duration_s": 0.6
+    },
+    {
+     "file": "split/B1_U07_Gg_3_word2.mp3",
+     "transcript": "Gate",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U07_Gg_4_word3.mp3",
+     "transcript": "G. I. F.",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U07_Gg_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.18
+    }
+   ],
+   "full_transcript": "This is the letter G, goat, gate, gift. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 4.15,
+   "check": "matches script"
+  },
+  {
+   "unit": 8,
+   "letter": "H",
+   "source_attachment": "da536ee57c8a43752de4da51e0300f6888f037f1e32108b324d39138758959b6.mp3",
+   "raw_file": "raw/B1_U08_Hh.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U08_Hh_1_letter.mp3",
+     "transcript": "This is the letter H.",
+     "duration_s": 1.42
+    },
+    {
+     "file": "split/B1_U08_Hh_2_word1.mp3",
+     "transcript": "Hat",
+     "duration_s": 0.52
+    },
+    {
+     "file": "split/B1_U08_Hh_3_word2.mp3",
+     "transcript": "HEN",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U08_Hh_4_word3.mp3",
+     "transcript": "Horse",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U08_Hh_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.27
+    }
+   ],
+   "full_transcript": "This is the letter H, hat, hen, horse. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.71,
+   "check": "matches script"
+  },
+  {
+   "unit": 9,
+   "letter": "I",
+   "source_attachment": "7c3057545c6218abf8f8d22f97320faf4d21fdff8fffcffd6c6d1e82fb7ddc30.mp3",
+   "raw_file": "raw/B1_U09_Ii.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U09_Ii_1_letter.mp3",
+     "transcript": "This is the letter I.",
+     "duration_s": 1.38
+    },
+    {
+     "file": "split/B1_U09_Ii_2_word1.mp3",
+     "transcript": "insect",
+     "duration_s": 0.78
+    },
+    {
+     "file": "split/B1_U09_Ii_3_word2.mp3",
+     "transcript": "Ink",
+     "duration_s": 0.47
+    },
+    {
+     "file": "split/B1_U09_Ii_4_word3.mp3",
+     "transcript": "Igloo",
+     "duration_s": 0.54
+    },
+    {
+     "file": "split/B1_U09_Ii_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 1.93
+    }
+   ],
+   "full_transcript": "This is the letter I, insect, ink, igloo. Now can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.07,
+   "check": "matches script"
+  },
+  {
+   "unit": 10,
+   "letter": "J",
+   "source_attachment": "7f33d89417cf804971eada257082dcf4adc12f8fc140cc5f32ee1a9dd330a429.mp3",
+   "raw_file": "raw/B1_U10_Jj.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U10_Jj_1_letter.mp3",
+     "transcript": "This is the letter J.",
+     "duration_s": 1.32
+    },
+    {
+     "file": "split/B1_U10_Jj_2_word1.mp3",
+     "transcript": "Jam",
+     "duration_s": 0.63
+    },
+    {
+     "file": "split/B1_U10_Jj_3_word2.mp3",
+     "transcript": "JET",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U10_Jj_4_word3.mp3",
+     "transcript": "JUG",
+     "duration_s": 0.51
+    },
+    {
+     "file": "split/B1_U10_Jj_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.03
+    }
+   ],
+   "full_transcript": "This is the letter J. Jam. Jet. Jug. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.76,
+   "check": "matches script"
+  },
+  {
+   "unit": 11,
+   "letter": "K",
+   "source_attachment": "cab7ec9af6ce6da2b28d1482c6bf3d4fcaa4661e1ef1140e26bc496fef5dce1f.mp3",
+   "raw_file": "raw/B1_U11_Kk.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U11_Kk_1_letter.mp3",
+     "transcript": "This is the letter K.",
+     "duration_s": 1.37
+    },
+    {
+     "file": "split/B1_U11_Kk_2_word1.mp3",
+     "transcript": "Kite",
+     "duration_s": 0.55
+    },
+    {
+     "file": "split/B1_U11_Kk_3_word2.mp3",
+     "transcript": "King",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U11_Kk_4_word3.mp3",
+     "transcript": "Kangaroo",
+     "duration_s": 0.8
+    },
+    {
+     "file": "split/B1_U11_Kk_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.14
+    }
+   ],
+   "full_transcript": "This is the letter K. Kite. King. Kangaroo. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.59,
+   "check": "matches script"
+  },
+  {
+   "unit": 12,
+   "letter": "L",
+   "source_attachment": "f933068e4710bd0d0310625f98b826889763428affc08afae24a5c9c68fd484a.mp3",
+   "raw_file": "raw/B1_U12_Ll.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U12_Ll_1_letter.mp3",
+     "transcript": "This is the letter L.",
+     "duration_s": 1.34
+    },
+    {
+     "file": "split/B1_U12_Ll_2_word1.mp3",
+     "transcript": "Lion",
+     "duration_s": 0.61
+    },
+    {
+     "file": "split/B1_U12_Ll_3_word2.mp3",
+     "transcript": "lemon",
+     "duration_s": 0.56
+    },
+    {
+     "file": "split/B1_U12_Ll_4_word3.mp3",
+     "transcript": "Leg",
+     "duration_s": 0.5
+    },
+    {
+     "file": "split/B1_U12_Ll_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.23
+    }
+   ],
+   "full_transcript": "This is the letter L. Lion. Lemon. Leg. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.87,
+   "check": "matches script"
+  },
+  {
+   "unit": 13,
+   "letter": "M",
+   "source_attachment": "946d2da66a5578ac6c66ca931085bf0da7a1c358a797a72d8912eee8cb9ebfd3.mp3",
+   "raw_file": "raw/B1_U13_Mm.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U13_Mm_1_letter.mp3",
+     "transcript": "This is the letter M.",
+     "duration_s": 1.39
+    },
+    {
+     "file": "split/B1_U13_Mm_2_word1.mp3",
+     "transcript": "Moon",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U13_Mm_3_word2.mp3",
+     "transcript": "MONKEY",
+     "duration_s": 0.63
+    },
+    {
+     "file": "split/B1_U13_Mm_4_word3.mp3",
+     "transcript": "Mouse",
+     "duration_s": 0.68
+    },
+    {
+     "file": "split/B1_U13_Mm_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.23
+    }
+   ],
+   "full_transcript": "This is the letter M. Moon. Monkey. Mouse. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.52,
+   "check": "matches script"
+  },
+  {
+   "unit": 14,
+   "letter": "N",
+   "source_attachment": "750f819f2ad18e01d8cabed72dd3acc1cba113c23acce95dc733c5449afa9a31.mp3",
+   "raw_file": "raw/B1_U14_Nn.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U14_Nn_1_letter.mp3",
+     "transcript": "This is the letter N.",
+     "duration_s": 1.4
+    },
+    {
+     "file": "split/B1_U14_Nn_2_word1.mp3",
+     "transcript": "Net",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U14_Nn_3_word2.mp3",
+     "transcript": "nose",
+     "duration_s": 0.69
+    },
+    {
+     "file": "split/B1_U14_Nn_4_word3.mp3",
+     "transcript": "Nest",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U14_Nn_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.33
+    }
+   ],
+   "full_transcript": "This is the letter n. Net. Nose. Nest. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.62,
+   "check": "matches script"
+  },
+  {
+   "unit": 15,
+   "letter": "O",
+   "source_attachment": "8d56d6664d164206d523da65b77a3ddcc97fd1c7cb9872ddef8387faa8162e33.mp3",
+   "raw_file": "raw/B1_U15_Oo.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U15_Oo_1_letter.mp3",
+     "transcript": "This is the letter O.",
+     "duration_s": 1.3
+    },
+    {
+     "file": "split/B1_U15_Oo_2_word1.mp3",
+     "transcript": "Octopus",
+     "duration_s": 0.84
+    },
+    {
+     "file": "split/B1_U15_Oo_3_word2.mp3",
+     "transcript": "Ox.",
+     "duration_s": 0.6
+    },
+    {
+     "file": "split/B1_U15_Oo_4_word3.mp3",
+     "transcript": "orange",
+     "duration_s": 0.66
+    },
+    {
+     "file": "split/B1_U15_Oo_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.27
+    }
+   ],
+   "full_transcript": "This is the letter O. Octopus. Ox. Orange. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.82,
+   "check": "matches script"
+  },
+  {
+   "unit": 16,
+   "letter": "P",
+   "source_attachment": "fe6ec6383701a4e46323d8a674ddf17877849d6fc165b610ce76fb573a3c464c.mp3",
+   "raw_file": "raw/B1_U16_Pp.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U16_Pp_1_letter.mp3",
+     "transcript": "This is the letter P.",
+     "duration_s": 1.3
+    },
+    {
+     "file": "split/B1_U16_Pp_2_word1.mp3",
+     "transcript": "pen",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U16_Pp_3_word2.mp3",
+     "transcript": "Pin",
+     "duration_s": 0.52
+    },
+    {
+     "file": "split/B1_U16_Pp_4_word3.mp3",
+     "transcript": "PIG",
+     "duration_s": 0.46
+    },
+    {
+     "file": "split/B1_U16_Pp_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 1.94
+    }
+   ],
+   "full_transcript": "This is the letter P. Pen. Pin. Pig. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.6,
+   "check": "matches script"
+  },
+  {
+   "unit": 17,
+   "letter": "Q",
+   "source_attachment": "e580beec3357794d40de1dd52dfecc827f66cce94df65797395e1e76d9aee32c.mp3",
+   "raw_file": "raw/B1_U17_Qq.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U17_Qq_1_letter.mp3",
+     "transcript": "This is the letter Q.",
+     "duration_s": 1.51
+    },
+    {
+     "file": "split/B1_U17_Qq_2_word1.mp3",
+     "transcript": "QUEEN",
+     "duration_s": 0.64
+    },
+    {
+     "file": "split/B1_U17_Qq_3_word2.mp3",
+     "transcript": "Quilt",
+     "duration_s": 0.59
+    },
+    {
+     "file": "split/B1_U17_Qq_4_word3.mp3",
+     "transcript": "Quiet",
+     "duration_s": 0.63
+    },
+    {
+     "file": "split/B1_U17_Qq_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.0
+    }
+   ],
+   "full_transcript": "This is the letter Q. Queen. Quilt. Quiet. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 4.3,
+   "check": "matches script"
+  },
+  {
+   "unit": 18,
+   "letter": "R",
+   "source_attachment": "6b888579d83d625c04c63c36c66c108c6148870e37421e449fc447218bb0d012.mp3",
+   "raw_file": "raw/B1_U18_Rr.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U18_Rr_1_letter.mp3",
+     "transcript": "This is the letter R.",
+     "duration_s": 1.27
+    },
+    {
+     "file": "split/B1_U18_Rr_2_word1.mp3",
+     "transcript": "Run.",
+     "duration_s": 0.62
+    },
+    {
+     "file": "split/B1_U18_Rr_3_word2.mp3",
+     "transcript": "Rat",
+     "duration_s": 0.59
+    },
+    {
+     "file": "split/B1_U18_Rr_4_word3.mp3",
+     "transcript": "Rabbit",
+     "duration_s": 0.68
+    },
+    {
+     "file": "split/B1_U18_Rr_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.22
+    }
+   ],
+   "full_transcript": "This is the letter R, ram, rat, rabbit. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.59,
+   "check": "matches script"
+  },
+  {
+   "unit": 19,
+   "letter": "S",
+   "source_attachment": "2cf3f4c175d908f8275c1f2ba24903ca1c455f9007c058ca8b8dd7084412efe1.mp3",
+   "raw_file": "raw/B1_U19_Ss.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U19_Ss_1_letter.mp3",
+     "transcript": "This is the letter S.",
+     "duration_s": 1.36
+    },
+    {
+     "file": "split/B1_U19_Ss_2_word1.mp3",
+     "transcript": "Sun",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U19_Ss_3_word2.mp3",
+     "transcript": "Sock.",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U19_Ss_4_word3.mp3",
+     "transcript": "seal",
+     "duration_s": 0.49
+    },
+    {
+     "file": "split/B1_U19_Ss_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.21
+    }
+   ],
+   "full_transcript": "This is the letter S. Sun. Sock. Seal. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.91,
+   "check": "matches script"
+  },
+  {
+   "unit": 20,
+   "letter": "T",
+   "source_attachment": "4ba08868d3c9903fd78b31db7ece914867638b9d3ab889278d4505ab64a1d69f.mp3",
+   "raw_file": "raw/B1_U20_Tt.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U20_Tt_1_letter.mp3",
+     "transcript": "This is the letter T.",
+     "duration_s": 1.49
+    },
+    {
+     "file": "split/B1_U20_Tt_2_word1.mp3",
+     "transcript": "Tent",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U20_Tt_3_word2.mp3",
+     "transcript": "Tiger",
+     "duration_s": 0.68
+    },
+    {
+     "file": "split/B1_U20_Tt_4_word3.mp3",
+     "transcript": "Teddy",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U20_Tt_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.54
+    }
+   ],
+   "full_transcript": "This is the letter T. Tent. Tiger. Teddy. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.93,
+   "check": "matches script"
+  },
+  {
+   "unit": 21,
+   "letter": "U",
+   "source_attachment": "edca657188383cf271a1fb3f79479d17d2a30ea0802eba455736bfb7818a0738.mp3",
+   "raw_file": "raw/B1_U21_Uu.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U21_Uu_1_letter.mp3",
+     "transcript": "This is the letter U.",
+     "duration_s": 1.31
+    },
+    {
+     "file": "split/B1_U21_Uu_2_word1.mp3",
+     "transcript": "Umbrella",
+     "duration_s": 0.69
+    },
+    {
+     "file": "split/B1_U21_Uu_3_word2.mp3",
+     "transcript": "up.",
+     "duration_s": 0.46
+    },
+    {
+     "file": "split/B1_U21_Uu_4_word3.mp3",
+     "transcript": "Empire",
+     "duration_s": 0.7
+    },
+    {
+     "file": "split/B1_U21_Uu_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.17
+    }
+   ],
+   "full_transcript": "This is the letter U. Umbrella. Up. Umpire. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 4.53,
+   "check": "matches script"
+  },
+  {
+   "unit": 22,
+   "letter": "V",
+   "source_attachment": "c46ba3df74119bb6b7933c0875216c21643bc98dc372e1172fe0b8271df4170c.mp3",
+   "raw_file": "raw/B1_U22_Vv.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U22_Vv_1_letter.mp3",
+     "transcript": "This is the letter V.",
+     "duration_s": 1.36
+    },
+    {
+     "file": "split/B1_U22_Vv_2_word1.mp3",
+     "transcript": "VAN",
+     "duration_s": 0.62
+    },
+    {
+     "file": "split/B1_U22_Vv_3_word2.mp3",
+     "transcript": "VET",
+     "duration_s": 0.57
+    },
+    {
+     "file": "split/B1_U22_Vv_4_word3.mp3",
+     "transcript": "Violin",
+     "duration_s": 0.81
+    },
+    {
+     "file": "split/B1_U22_Vv_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.11
+    }
+   ],
+   "full_transcript": "This is the letter V. Van, vet, violin. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.1,
+   "check": "matches script"
+  },
+  {
+   "unit": 23,
+   "letter": "W",
+   "source_attachment": "44ad547b370cc372e9707a635355b6d581b886afe2bc34456fe2e4cf32e0a419.mp3",
+   "raw_file": "raw/B1_U23_Ww.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U23_Ww_1_letter.mp3",
+     "transcript": "This is the letter W.",
+     "duration_s": 1.42
+    },
+    {
+     "file": "split/B1_U23_Ww_2_word1.mp3",
+     "transcript": "Web",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U23_Ww_3_word2.mp3",
+     "transcript": "Wig?",
+     "duration_s": 0.53
+    },
+    {
+     "file": "split/B1_U23_Ww_4_word3.mp3",
+     "transcript": "Window",
+     "duration_s": 0.61
+    },
+    {
+     "file": "split/B1_U23_Ww_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.22
+    }
+   ],
+   "full_transcript": "This is the letter W. Web, wig, window. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 4.17,
+   "check": "matches script"
+  },
+  {
+   "unit": 24,
+   "letter": "X",
+   "source_attachment": "22803648f864dc2c4603bfe1f814e76847e1e4cfc44e18a2b92c0b5569c4dc4f.mp3",
+   "raw_file": "raw/B1_U24_Xx.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U24_Xx_1_letter.mp3",
+     "transcript": "This is the letter X.",
+     "duration_s": 1.42
+    },
+    {
+     "file": "split/B1_U24_Xx_2_word1.mp3",
+     "transcript": "box.",
+     "duration_s": 0.69
+    },
+    {
+     "file": "split/B1_U24_Xx_3_word2.mp3",
+     "transcript": "Fox.",
+     "duration_s": 0.69
+    },
+    {
+     "file": "split/B1_U24_Xx_4_word3.mp3",
+     "transcript": "6",
+     "duration_s": 0.61
+    },
+    {
+     "file": "split/B1_U24_Xx_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.02
+    }
+   ],
+   "full_transcript": "This is the letter X. Box. Fox. Six. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 2.75,
+   "check": "matches script"
+  },
+  {
+   "unit": 25,
+   "letter": "Y",
+   "source_attachment": "2a238a240929054261a0da901779f3db7df493ac67530ae9d1c808ace0b360d7.mp3",
+   "raw_file": "raw/B1_U25_Yy.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U25_Yy_1_letter.mp3",
+     "transcript": "This is the letter Y.",
+     "duration_s": 1.36
+    },
+    {
+     "file": "split/B1_U25_Yy_2_word1.mp3",
+     "transcript": "Yo-Yo",
+     "duration_s": 0.73
+    },
+    {
+     "file": "split/B1_U25_Yy_3_word2.mp3",
+     "transcript": "Yak?",
+     "duration_s": 0.54
+    },
+    {
+     "file": "split/B1_U25_Yy_4_word3.mp3",
+     "transcript": "Yogurt",
+     "duration_s": 0.65
+    },
+    {
+     "file": "split/B1_U25_Yy_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 1.9
+    }
+   ],
+   "full_transcript": "This is the letter Y. Yo-yo, yak, yogurt. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 4.5,
+   "check": "matches script"
+  },
+  {
+   "unit": 26,
+   "letter": "Z",
+   "source_attachment": "86201b235a04701b4a3c14add219cd122d25939f80646485bc05774e2b8e5769.mp3",
+   "raw_file": "raw/B1_U26_Zz.mp3",
+   "segments": [
+    {
+     "file": "split/B1_U26_Zz_1_letter.mp3",
+     "transcript": "This is the letter Z.",
+     "duration_s": 1.37
+    },
+    {
+     "file": "split/B1_U26_Zz_2_word1.mp3",
+     "transcript": "Zebra",
+     "duration_s": 0.69
+    },
+    {
+     "file": "split/B1_U26_Zz_3_word2.mp3",
+     "transcript": "Zip.",
+     "duration_s": 0.58
+    },
+    {
+     "file": "split/B1_U26_Zz_4_word3.mp3",
+     "transcript": "Zoo",
+     "duration_s": 0.54
+    },
+    {
+     "file": "split/B1_U26_Zz_5_prompt.mp3",
+     "transcript": "Now, can you say the words back to me?",
+     "duration_s": 2.09
+    }
+   ],
+   "full_transcript": "This is the letter Z. Zebra, zip, zoo. Now, can you say the words back to me?",
+   "split_segments": 5,
+   "gain_db": 3.86,
+   "check": "matches script"
+  }
+ ],
+ "nudges_welcome": {
+  "source_attachment": "f3a1f5de....mp3",
+  "raw_file": "raw/B1_nudges_welcome.mp3",
+  "files": [
+   {
+    "file": "split/B1_nudge_gotit.mp3",
+    "transcript": "Got it."
+   },
+   {
+    "file": "split/B1_nudge_nearly.mp3",
+    "transcript": "nearly. Listen again, then try once more."
+   },
+   {
+    "file": "split/B1_welcome.mp3",
+    "transcript": "Hi, I'm Ori. Let's play with letters."
+   }
+  ]
+ },
+ "game_prompts": {
+  "source_attachment": "ad402c79....mp3",
+  "raw_file": "raw/B1_game_prompts.mp3",
+  "note": "source got ~4 dB quieter from start to end; each prompt levelled individually to about -16 LUFS",
+  "files": [
+   {
+    "letter": "A",
+    "file": "split/game/B1_game_find_A.mp3",
+    "transcript": "Can you find the letter A?"
+   },
+   {
+    "letter": "B",
+    "file": "split/game/B1_game_find_B.mp3",
+    "transcript": "Can you find the letter B?"
+   },
+   {
+    "letter": "C",
+    "file": "split/game/B1_game_find_C.mp3",
+    "transcript": "Can you find the letter C?"
+   },
+   {
+    "letter": "D",
+    "file": "split/game/B1_game_find_D.mp3",
+    "transcript": "Can you find the letter D?"
+   },
+   {
+    "letter": "E",
+    "file": "split/game/B1_game_find_E.mp3",
+    "transcript": "Can you find the letter E?"
+   },
+   {
+    "letter": "F",
+    "file": "split/game/B1_game_find_F.mp3",
+    "transcript": "Can you find the letter F?"
+   },
+   {
+    "letter": "G",
+    "file": "split/game/B1_game_find_G.mp3",
+    "transcript": "Can you find the letter G?"
+   },
+   {
+    "letter": "H",
+    "file": "split/game/B1_game_find_H.mp3",
+    "transcript": "Can you find the letter H?"
+   },
+   {
+    "letter": "I",
+    "file": "split/game/B1_game_find_I.mp3",
+    "transcript": "Can you find the letter I?"
+   },
+   {
+    "letter": "J",
+    "file": "split/game/B1_game_find_J.mp3",
+    "transcript": "Can you find the letter J?"
+   },
+   {
+    "letter": "K",
+    "file": "split/game/B1_game_find_K.mp3",
+    "transcript": "Can you find the letter K?"
+   },
+   {
+    "letter": "L",
+    "file": "split/game/B1_game_find_L.mp3",
+    "transcript": "Can you find the letter L?"
+   },
+   {
+    "letter": "M",
+    "file": "split/game/B1_game_find_M.mp3",
+    "transcript": "Can you find the letter M?"
+   },
+   {
+    "letter": "N",
+    "file": "split/game/B1_game_find_N.mp3",
+    "transcript": "Can you find the letter N?"
+   },
+   {
+    "letter": "O",
+    "file": "split/game/B1_game_find_O.mp3",
+    "transcript": "Can you find the letter O?"
+   },
+   {
+    "letter": "P",
+    "file": "split/game/B1_game_find_P.mp3",
+    "transcript": "Can you find the letter P?"
+   },
+   {
+    "letter": "Q",
+    "file": "split/game/B1_game_find_Q.mp3",
+    "transcript": "Can you find the letter Q?"
+   },
+   {
+    "letter": "R",
+    "file": "split/game/B1_game_find_R.mp3",
+    "transcript": "Can you find the letter R?"
+   },
+   {
+    "letter": "S",
+    "file": "split/game/B1_game_find_S.mp3",
+    "transcript": "Can you find the letter S?"
+   },
+   {
+    "letter": "T",
+    "file": "split/game/B1_game_find_T.mp3",
+    "transcript": "Can you find the letter T?"
+   },
+   {
+    "letter": "U",
+    "file": "split/game/B1_game_find_U.mp3",
+    "transcript": "Can you find the letter U?"
+   },
+   {
+    "letter": "V",
+    "file": "split/game/B1_game_find_V.mp3",
+    "transcript": "Can you find the letter V?"
+   },
+   {
+    "letter": "W",
+    "file": "split/game/B1_game_find_W.mp3",
+    "transcript": "Can you find the letter W?"
+   },
+   {
+    "letter": "X",
+    "file": "split/game/B1_game_find_X.mp3",
+    "transcript": "Can you find the letter X?"
+   },
+   {
+    "letter": "Y",
+    "file": "split/game/B1_game_find_Y.mp3",
+    "transcript": "Can you find the letter Y?"
+   },
+   {
+    "letter": "Z",
+    "file": "split/game/B1_game_find_Z.mp3",
+    "transcript": "Can you find the letter Z?"
+   }
+  ]
+ },
+ "missing": [],
+ "duplicates": []
+}
