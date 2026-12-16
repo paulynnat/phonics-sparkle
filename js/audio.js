@@ -1,61 +1,54 @@
-/** Play pre-generated clips. If a clip cannot start, speak with en-GB, then en-SG. */
+/**
+ * Play recorded clips. One AudioContext, started from a tap, so a pause
+ * between clips still works on iOS Safari. No speech synthesis.
+ */
 
 import { asset } from "./assets.js";
-import { CLIP_TEXT } from "./content.js";
 
-let audio = null;
+let ctx = null;
 let token = 0;
-let playGen = 0;
-
-function element() {
-  if (!audio) {
-    audio = new Audio();
-    audio.preload = "auto";
-  }
-  return audio;
-}
+let currentSource = null;
+let elementNode = null;
+const rawCache = new Map();
+const decoded = new Map();
+const decoding = new Map();
 
 function phase(name) {
   if (typeof document !== "undefined") document.documentElement.dataset.audio = name;
 }
 
+export function primeAudio() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!ctx) ctx = new AC();
+  if (ctx.state === "suspended") void ctx.resume();
+  return ctx;
+}
+
+async function ensureRunning() {
+  primeAudio();
+  if (!ctx) return false;
+  if (ctx.state !== "running") await ctx.resume();
+  return ctx.state === "running";
+}
+
+function halt() {
+  const src = currentSource;
+  currentSource = null;
+  if (src) {
+    try {
+      src.stop();
+    } catch {
+      /* already stopped */
+    }
+  }
+  if (elementNode) elementNode.pause();
+}
+
 export function stopAudio() {
   token += 1;
-  if (audio) audio.pause();
-  if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+  halt();
   phase("idle");
-}
-
-function chooseVoice() {
-  const synth = window.speechSynthesis;
-  if (!synth) return null;
-  const voices = synth.getVoices();
-  return (
-    voices.find((voice) => /en[-_]GB/i.test(voice.lang)) ||
-    voices.find((voice) => /en[-_]SG/i.test(voice.lang)) ||
-    voices.find((voice) => /^en/i.test(voice.lang)) ||
-    null
-  );
-}
-
-function speakFallback(id) {
-  const text = CLIP_TEXT[id];
-  if (!text || !window.speechSynthesis) return Promise.resolve(false);
-  return new Promise((resolve) => {
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voice = chooseVoice();
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang;
-    } else {
-      utterance.lang = "en-GB";
-    }
-    utterance.rate = 0.92;
-    utterance.onend = () => resolve(true);
-    utterance.onerror = () => resolve(false);
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
-  });
 }
 
 function delay(ms, my) {
@@ -64,69 +57,141 @@ function delay(ms, my) {
   });
 }
 
-async function playOne(id, my) {
-  const node = element();
-  const gen = ++playGen;
-  node.src = asset(`audio/${id}.mp3`);
-  try {
-    await node.play();
-  } catch (error) {
-    if (my !== token) return "cancelled";
-    if (error && error.name === "NotAllowedError") return "blocked";
-    if (id === "sound-b") return "played";
-    const spoken = await speakFallback(id);
-    return spoken ? "played" : "blocked";
+function warm(url) {
+  const full = asset(url);
+  if (!rawCache.has(full)) {
+    rawCache.set(
+      full,
+      fetch(full).then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.arrayBuffer();
+      }),
+    );
   }
-  if (my !== token) return "cancelled";
-  await new Promise((resolve) => {
+  return rawCache.get(full).catch((error) => {
+    rawCache.delete(full);
+    throw error;
+  });
+}
+
+export function prefetch(urls) {
+  for (const url of urls) warm(url).catch(() => {});
+}
+
+async function bufferFor(url) {
+  const full = asset(url);
+  if (decoded.has(full)) return decoded.get(full);
+  if (!decoding.has(full)) {
+    decoding.set(
+      full,
+      (async () => {
+        try {
+          const bytes = await warm(url);
+          const running = await ensureRunning();
+          if (!running || !ctx) throw new Error("no-context");
+          const audioBuf = await ctx.decodeAudioData(bytes.slice(0));
+          decoded.set(full, audioBuf);
+          return audioBuf;
+        } catch (error) {
+          decoding.delete(full);
+          throw error;
+        }
+      })(),
+    );
+  }
+  return decoding.get(full);
+}
+
+function playBuffer(buf, my) {
+  return new Promise((resolve) => {
+    if (my !== token || !ctx) return resolve("cancelled");
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.connect(ctx.destination);
+    currentSource = src;
+    src.onended = () => {
+      if (currentSource === src) currentSource = null;
+      resolve(my === token ? "played" : "cancelled");
+    };
+    try {
+      src.start();
+    } catch {
+      resolve(my === token ? "failed" : "cancelled");
+    }
+  });
+}
+
+function element() {
+  if (!elementNode) {
+    elementNode = new Audio();
+    elementNode.preload = "auto";
+    elementNode.playsInline = true;
+    elementNode.setAttribute("playsinline", "");
+  }
+  return elementNode;
+}
+
+function playElement(url, my) {
+  const node = element();
+  node.src = asset(url);
+  return new Promise((resolve) => {
     let settled = false;
-    const finish = () => {
+    const finish = (result) => {
       if (settled) return;
       settled = true;
-      node.removeEventListener("ended", finish);
-      node.removeEventListener("pause", onPause);
+      node.removeEventListener("ended", onEnded);
       node.removeEventListener("error", onError);
-      resolve();
+      resolve(result);
     };
-    const onPause = () => {
-      if (my !== token || node.ended) finish();
-    };
-    const onError = async () => {
-      if (id !== "sound-b" && my === token) await speakFallback(id);
-      finish();
-    };
-    node.addEventListener("ended", finish);
-    node.addEventListener("pause", onPause);
+    const onEnded = () => finish(my === token ? "played" : "cancelled");
+    const onError = () => finish(my === token ? "failed" : "cancelled");
+    node.addEventListener("ended", onEnded);
     node.addEventListener("error", onError);
-    if (node.ended || gen !== playGen) finish();
+    node.play().then(
+      () => {
+        if (my !== token) finish("cancelled");
+      },
+      (error) => {
+        const blocked = error && error.name === "NotAllowedError";
+        finish(my !== token ? "cancelled" : blocked ? "blocked" : "failed");
+      },
+    );
   });
-  return my === token ? "played" : "cancelled";
 }
 
-export async function playClip(id) {
-  const my = ++token;
-  phase("playing");
-  const result = await playOne(id, my);
-  if (my !== token) return "cancelled";
-  phase(result === "blocked" ? "blocked" : "idle");
-  return result;
-}
-
-export async function playList(ids, onStep) {
-  const my = ++token;
-  phase("playing");
-  for (let i = 0; i < ids.length; i += 1) {
+async function playOne(url, my) {
+  try {
+    const buf = await bufferFor(url);
     if (my !== token) return "cancelled";
-    onStep?.(ids[i]);
-    const result = await playOne(ids[i], my);
-    if (result === "blocked") {
-      onStep?.("");
-      phase("blocked");
-      return "blocked";
+    const running = await ensureRunning();
+    if (!running) return playElement(url, my);
+    return await playBuffer(buf, my);
+  } catch {
+    if (my !== token) return "cancelled";
+    return playElement(url, my);
+  }
+}
+
+export async function playSteps(steps, onStep) {
+  const my = ++token;
+  halt();
+  primeAudio();
+  phase("playing");
+  for (const step of steps) {
+    if (my !== token) return "cancelled";
+    onStep?.(step.id);
+    const result = await playOne(step.url, my);
+    if (result !== "played") {
+      if (my === token) {
+        onStep?.("");
+        phase(result === "blocked" ? "blocked" : "idle");
+      }
+      return result;
     }
-    if (result !== "played") return "cancelled";
-    const still = await delay(160, my);
-    if (!still) return "cancelled";
+    if (step.pause) {
+      const still = await delay(step.pause, my);
+      if (!still) return "cancelled";
+    }
   }
   if (my !== token) return "cancelled";
   onStep?.("");

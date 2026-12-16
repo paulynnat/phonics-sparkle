@@ -1,51 +1,36 @@
-import { playClip, playList, stopAudio } from "./audio.js";
-import { FIELDS, newFlight, tapFlight } from "./bee.js";
-import { PAGES, SAY_WORDS, UI } from "./content.js";
-import { asset } from "./assets.js";
-import { parseLaunch } from "./launch.js";
-import { chooseNudge } from "./nudges.js";
-import {
-  applyRestore,
-  emptyProgress,
-  gateOk,
-  grownOpen,
-  loadProgress,
-  makeCode,
-  readCode,
-  recordHome,
-  recordMiss,
-  recordTalk,
-  saveProgress,
-  unlockGrown,
-} from "./progress.js";
-import { listenFor, speechSupported, stopListening } from "./speech.js";
-import { bannerHtml, renderApp } from "./views.js";
+import { playSteps, prefetch, primeAudio, stopAudio } from "./audio.js";
+import { BOOKS, loadBook, meetSteps, sharedAudio, unitAudio } from "./books.js";
+import { UI, esc } from "./copy.js";
+import { buildRound } from "./game.js";
+import { parseLaunch, settleLaunch } from "./launch.js";
+import { renderApp } from "./views.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
-let progress = loadProgress(localStorage);
+const book = BOOKS.prek;
+const welcomeKey = "sparkle-b1-welcome";
+
+let units = [];
 let routeKey = "";
-let busy = false;
 let booted = false;
+let keepAudioOnce = false;
+let uiRun = 0;
+let gameRound = 0;
+let activeRound = null;
+let welcomed = false;
+
+try {
+  welcomed = sessionStorage.getItem(welcomeKey) === "1";
+} catch {
+  welcomed = false;
+}
 
 const state = {
   screen: "home",
   book: "prek",
-  unit: 2,
-  page: 13,
-  field: "main",
-  flight: newFlight(FIELDS.main),
-  talkIndex: 0,
-  nudge: "",
-  listening: false,
-  micNote: false,
-  banner: false,
-  autoplay: false,
-  playWord: false,
+  unit: null,
+  message: "",
   focus: false,
-  gateMessage: "",
-  restoreMessage: "",
-  confirmClear: false,
 };
 
 function announce(text) {
@@ -54,360 +39,292 @@ function announce(text) {
   live.textContent = text;
 }
 
+function markWelcomed() {
+  welcomed = true;
+  try {
+    sessionStorage.setItem(welcomeKey, "1");
+  } catch {
+    /* private mode */
+  }
+}
+
 function model() {
-  return { ...state, progress, speechOk: speechSupported(), grown: grownOpen(sessionStorage) };
+  return { ...state, units, bookMeta: book };
+}
+
+function urlsFor(unit) {
+  const audio = unitAudio(book, unit);
+  const shared = sharedAudio(book);
+  return [audio.letter, ...audio.words.map((word) => word.file), audio.prompt, audio.game, shared.got, shared.nearly];
 }
 
 function syncFromUrl() {
-  const launch = parseLaunch(location.search);
-  const key = JSON.stringify(launch);
+  const launch = settleLaunch(parseLaunch(location.search), units);
+  const key = `${launch.screen}:${launch.book}:${launch.unitData ? launch.unitData.unit : ""}`;
   const changed = key !== routeKey;
   routeKey = key;
   state.screen = launch.screen;
-  state.book = launch.book || "prek";
-  state.unit = launch.unit || 2;
-  state.page = launch.page || state.page;
-  state.field = launch.field || "main";
-  state.openPanel = Boolean(launch.openPanel);
+  state.book = launch.book;
+  state.unit = launch.unitData;
+  state.message = launch.screen === "missing" ? UI.missing : launch.message || "";
   if (!changed) return;
-  stopAudio();
-  stopListening();
-  state.listening = false;
-  state.micNote = false;
-  state.nudge = "";
-  state.banner = false;
-  state.confirmClear = false;
+  if (keepAudioOnce) keepAudioOnce = false;
+  else stopAudio();
+  uiRun += 1;
+  gameRound = 0;
+  activeRound = null;
   state.focus = booted;
   booted = true;
-  if (launch.screen === "bee") state.flight = newFlight(FIELDS[state.field] || FIELDS.main);
-  state.autoplay = launch.screen === "say" || launch.screen === "bee";
-  state.playWord = false;
 }
 
 function render() {
   app.innerHTML = renderApp(model());
   const title = app.querySelector("h1");
-  document.title = `${title ? title.textContent : UI.appName} · ${UI.appName}`;
+  const heading = title ? title.textContent.replace(/\s+/g, " ").trim() : UI.appName;
+  document.title = !heading || heading === UI.appName ? UI.appName : `${heading} · ${UI.appName}`;
   if (state.focus && title) {
     title.tabIndex = -1;
-    title.focus();
+    title.focus({ preventScroll: true });
     state.focus = false;
   }
-  if (state.screen === "bee") requestAnimationFrame(() => placeBee(true));
-  if (state.autoplay) {
-    state.autoplay = false;
-    startPageAudio();
-  } else if (state.playWord) {
-    state.playWord = false;
-    playClip(SAY_WORDS[state.talkIndex] || SAY_WORDS[0]);
-  }
+  if (state.screen === "unit" && state.unit) prefetch(urlsFor(state.unit));
+  else if (state.screen === "home") prefetch([sharedAudio(book).welcome]);
+  const said = state.screen === "unit" && state.unit ? state.unit.letter : heading;
+  if (said) announce(said);
 }
 
-function navigate(search) {
+function navigate(search, options = {}) {
+  keepAudioOnce = Boolean(options.keepAudio);
   const url = new URL(location.href);
   url.search = search ? `?${String(search).replace(/^\?/, "")}` : "";
+  url.hash = "";
   history.pushState(null, "", url);
   syncFromUrl();
   render();
 }
 
-function highlight(id) {
+function setSpeaking(id) {
   document.querySelectorAll("[data-say]").forEach((el) => {
     el.classList.toggle("is-speaking", Boolean(id) && el.dataset.say === id);
   });
 }
 
-function startPageAudio() {
-  const page = state.screen === "bee" ? PAGES[15] : PAGES[state.page];
-  if (!page) return;
-  app.querySelector("[data-act=hear-page]")?.classList.remove("needs-hear");
-  playList(page.playlist, highlight).then((result) => {
-    if (result === "blocked") app.querySelector("[data-act=hear-page]")?.classList.add("needs-hear");
-  });
+function setPlaying(on) {
+  const button = document.querySelector("[data-act=play]");
+  if (!button) return;
+  button.textContent = on ? UI.playing : UI.play;
+  button.setAttribute("aria-busy", on ? "true" : "false");
 }
 
 function setStatus(text) {
   const el = document.querySelector("[data-status]");
-  if (el) el.textContent = text;
-  announce(text);
+  if (el) el.textContent = text || "";
 }
 
-function placeBee(snap) {
-  const token = app.querySelector(".bee-token");
-  const field = app.querySelector(".field");
-  if (!token || !field || !state.flight) return;
-  const target = beeTarget();
-  if (!target) return;
-  if (snap) token.style.transition = "none";
-  const fieldBox = field.getBoundingClientRect();
-  const cellBox = target.getBoundingClientRect();
-  const atStart = target.hasAttribute("data-bee-start");
-  const x = cellBox.left - fieldBox.left + (atStart ? 0 : cellBox.width * 0.08);
-  const y = cellBox.top - fieldBox.top - (atStart ? 36 : 6);
-  token.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-  if (snap) {
-    token.getBoundingClientRect();
-    token.style.transition = "";
-  }
+function setFindStatus(text) {
+  const el = document.querySelector("[data-find-status]");
+  if (el) el.textContent = text || UI.findLead;
 }
 
-function beeTarget() {
-  if (!state.flight.done && state.flight.step === 0) return app.querySelector("[data-bee-start]");
-  if (state.flight.done) return app.querySelector('[data-cell="hive"]');
-  const id = FIELDS[state.field].path[state.flight.step - 1];
-  return app.querySelector(`[data-cell="${id}"]`);
+function hideGrown() {
+  const box = document.querySelector("[data-grown]");
+  if (box) box.hidden = true;
+  const again = document.querySelector("[data-act=replay]");
+  if (again) again.hidden = true;
 }
 
-function paintFlight() {
-  const field = FIELDS[state.field];
-  const nextId = state.flight.done ? "" : field.path[state.flight.step];
-  const seen = new Set(field.path.slice(0, state.flight.step));
-  app.querySelectorAll("[data-cell]").forEach((el) => {
-    el.classList.toggle("is-next", el.dataset.cell === nextId);
-    el.classList.toggle("is-visited", seen.has(el.dataset.cell));
+function revealGrown() {
+  const box = document.querySelector("[data-grown]");
+  if (box) box.hidden = false;
+  const again = document.querySelector("[data-act=replay]");
+  if (again) again.hidden = true;
+  box?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  announce(UI.wasClear);
+}
+
+function clearTiles() {
+  const box = document.querySelector("[data-tiles]");
+  if (box) box.innerHTML = "";
+  activeRound = null;
+}
+
+function lockTiles(locked) {
+  document.querySelectorAll("[data-act=tile]").forEach((tile) => {
+    tile.disabled = locked;
   });
 }
 
-function delay(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function renderTiles(round) {
+  const box = document.querySelector("[data-tiles]");
+  if (!box) return;
+  box.innerHTML = round.tiles
+    .map((tile) => {
+      const label = tile.glyph === tile.letter ? `${UI.capital} ${tile.letter}` : `${UI.lower} ${tile.glyph}`;
+      return `<button type="button" class="tile" data-act="tile" data-letter="${esc(tile.letter)}" aria-label="${esc(label)}"><span aria-hidden="true">${esc(tile.glyph)}</span></button>`;
+    })
+    .join("");
+  box.scrollIntoView({ block: "end", behavior: "smooth" });
 }
 
-async function celebrate() {
-  state.banner = true;
-  const main = app.querySelector("main");
-  if (main && !main.querySelector(".banner")) main.insertAdjacentHTML("afterbegin", bannerHtml());
-  announce(`${UI.keptGoing} ${UI.stickerLine}`);
-  await playClip("sticker");
+function markTab(id) {
+  document.querySelectorAll(".nav button").forEach((button) => {
+    if (button.dataset.tab === id) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
 }
 
-function setBusy(value) {
-  busy = value;
-  document.documentElement.dataset.busy = value ? "1" : "0";
+async function runMeet() {
+  const unit = state.unit;
+  if (!unit) return;
+  const my = ++uiRun;
+  setPlaying(true);
+  setStatus("");
+  hideGrown();
+  const result = await playSteps(meetSteps(book, unit), (id) => {
+    if (my === uiRun) setSpeaking(id);
+  });
+  if (my !== uiRun) return;
+  setPlaying(false);
+  setSpeaking("");
+  if (result === "played") revealGrown();
+  else if (result !== "cancelled") setStatus(UI.tryPlay);
 }
 
-async function onFly(id) {
-  if (busy || state.flight.done) return;
-  setBusy(true);
-  stopAudio();
-  const field = FIELDS[state.field];
-  const wasDone = state.flight.done;
-  const next = tapFlight(state.flight, field, id);
-  state.flight = next;
-  try {
-    if (next.message === "soft") {
-      progress = recordMiss(progress);
-      saveProgress(localStorage, progress);
-      const soft = app.querySelector(`[data-cell="${id}"]`);
-      soft?.classList.add("is-soft");
-      window.setTimeout(() => soft?.classList.remove("is-soft"), 450);
-      setStatus(UI.tryAnother);
-      await playList([id, "try-another"], highlight);
-      return;
-    }
-    if (next.message === "wait") {
-      setStatus(UI.hiveWait);
-      await playClip("hive-wait");
-      return;
-    }
-    if (next.message === "again") {
-      await playClip(id);
-      return;
-    }
-    if (next.message === "fly" || (next.message === "home" && !wasDone)) {
-      const before = progress.earned;
-      paintFlight();
-      placeBee(false);
-      if (next.message === "home") {
-        progress = recordHome(progress, state.field);
-        saveProgress(localStorage, progress);
-        await delay(560);
-        setStatus(UI.beeHome);
-        app.querySelector("[data-done]")?.removeAttribute("hidden");
-        await playClip("bee-home");
-        if (!before && progress.earned) await celebrate();
-      } else {
-        setStatus(UI.findSound);
-        await playClip(id);
-      }
-    }
-  } finally {
-    setBusy(false);
-  }
+async function hearOne(id, url) {
+  const my = ++uiRun;
+  setPlaying(false);
+  const result = await playSteps([{ id, url, pause: 0 }], (stepId) => {
+    if (my === uiRun) setSpeaking(stepId);
+  });
+  if (my !== uiRun) return;
+  if (result !== "played") setSpeaking("");
+  else setSpeaking("");
 }
 
-function paintListening(on) {
-  app.querySelectorAll(".ori").forEach((el) => el.classList.toggle("is-listening", on));
-  const status = app.querySelector("[data-status]");
-  if (!status) return;
-  if (on) status.textContent = UI.listening;
-  else if (!state.nudge) status.textContent = UI.yourTurn;
-}
-
-async function hadAGo(situation) {
-  const before = progress.earned;
-  progress = recordTalk(progress);
-  saveProgress(localStorage, progress);
-  const choice = await chooseNudge({ situation, turn: progress.talkTries });
-  state.nudge = choice.line.text;
-  const slot = app.querySelector("[data-nudge]");
-  if (slot) slot.textContent = choice.line.text;
-  announce(choice.line.text);
-  if (situation === "nearly") await playList([choice.line.id, "sound-b"]);
-  else await playClip(choice.line.id);
-  if (!before && progress.earned) await celebrate();
-}
-
-async function finishListen(pending) {
-  state.listening = true;
-  paintListening(true);
-  const result = await pending;
-  state.listening = false;
-  paintListening(false);
-  if (result.situation === "declined") {
-    progress = { ...progress, mic: { noteSeen: true, declined: true } };
-    saveProgress(localStorage, progress);
-    render();
+function openUnit(unitNumber) {
+  if (!Number.isInteger(unitNumber) || unitNumber < 1) return;
+  const playWelcome = !welcomed;
+  if (playWelcome) {
+    markWelcomed();
+    void playSteps([{ id: "welcome", url: sharedAudio(book).welcome, pause: 0 }]);
+    navigate(`book=prek&unit=${unitNumber}`, { keepAudio: true });
     return;
   }
-  if (result.situation === "unavailable") return hadAGo("effort");
-  const situation = result.situation === "quiet" ? "listen" : result.situation;
-  return hadAGo(situation);
+  navigate(`book=prek&unit=${unitNumber}`);
 }
 
-function onSay() {
-  if (speechSupported() && !progress.mic.noteSeen) {
-    state.micNote = true;
-    render();
+async function onNearly() {
+  const my = ++uiRun;
+  setPlaying(false);
+  announce(UI.nearly);
+  const result = await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
+  if (my !== uiRun || result === "cancelled") return;
+  const again = document.querySelector("[data-act=replay]");
+  if (again) {
+    again.hidden = false;
+    again.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+}
+
+async function onAsk() {
+  const unit = state.unit;
+  if (!unit) return;
+  const my = ++uiRun;
+  setPlaying(false);
+  const round = buildRound(units, unit.unit, gameRound);
+  gameRound += 1;
+  if (!round) return;
+  clearTiles();
+  const ask = document.querySelector("[data-act=ask]");
+  if (ask) ask.textContent = UI.findIt;
+  setFindStatus(UI.listen);
+  announce(UI.listen);
+  const result = await playSteps([{ id: "ask", url: unitAudio(book, unit).game, pause: 0 }]);
+  if (my !== uiRun) return;
+  if (result !== "played") {
+    setFindStatus(UI.tryPlay);
     return;
   }
-  if (!speechSupported() || progress.mic.declined) return hadAGo("effort");
-  return finishListen(listenFor(SAY_WORDS[state.talkIndex] || SAY_WORDS[0]));
+  activeRound = round;
+  renderTiles(round);
+  lockTiles(false);
+  setFindStatus(UI.findLead);
 }
 
-function onMicYes() {
-  progress = { ...progress, mic: { noteSeen: true, declined: false } };
-  saveProgress(localStorage, progress);
-  state.micNote = false;
-  const pending = listenFor(SAY_WORDS[state.talkIndex] || SAY_WORDS[0]);
-  render();
-  return finishListen(pending);
-}
-
-function onMicNo() {
-  progress = { ...progress, mic: { noteSeen: true, declined: true } };
-  saveProgress(localStorage, progress);
-  state.micNote = false;
-  render();
-}
-
-function onNext() {
-  stopAudio();
-  state.talkIndex = (state.talkIndex + 1) % SAY_WORDS.length;
-  state.nudge = "";
-  render();
-  playClip(SAY_WORDS[state.talkIndex]);
-}
-
-async function onCopy() {
-  const msg = app.querySelector("[data-restore-msg]");
-  try {
-    await navigator.clipboard.writeText(makeCode(progress));
-    if (msg) msg.textContent = UI.copied;
-  } catch {
-    if (msg) msg.textContent = UI.copyByHand;
-  }
-}
-
-function onRestore() {
-  const pasted = app.querySelector("[data-paste]")?.value || "";
-  const next = readCode(pasted);
-  if (!next) {
-    state.restoreMessage = UI.codeBad;
-    render();
+async function onTile(button) {
+  if (!activeRound || button.disabled) return;
+  const letter = button.dataset.letter;
+  const my = ++uiRun;
+  lockTiles(true);
+  if (letter !== activeRound.target) {
+    button.classList.add("is-soft");
+    announce(UI.nearly);
+    await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
+    if (my !== uiRun) return;
+    button.classList.remove("is-soft");
+    lockTiles(false);
     return;
   }
-  progress = applyRestore(progress, next);
-  saveProgress(localStorage, progress);
-  state.restoreMessage = UI.codeOk;
-  render();
-}
-
-function onGate(form) {
-  if (!gateOk(new FormData(form).get("answer"))) {
-    state.gateMessage = UI.gateBad;
-    render();
-    return;
-  }
-  unlockGrown(sessionStorage);
-  state.openPanel = true;
-  state.gateMessage = "";
-  render();
+  button.classList.add("is-sparkle");
+  const ask = document.querySelector("[data-act=ask]");
+  if (ask) ask.textContent = UI.again;
+  announce(UI.got);
+  await playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]);
 }
 
 app.addEventListener("click", (event) => {
   const el = event.target.closest("[data-act]");
   if (!el || !app.contains(el)) return;
+  primeAudio();
   const act = el.dataset.act;
-  if (act === "nav") navigate(el.dataset.to || "");
-  else if (act === "hear-page") startPageAudio();
-  else if (act === "hear-one") {
-    stopAudio();
-    const id = el.dataset.id;
-    const heard = SAY_WORDS.indexOf(id);
-    if (heard >= 0) {
-      state.talkIndex = heard;
-      const pic = app.querySelector("[data-ori-pic]");
-      if (pic) {
-        pic.src = asset(`art/${id}.png`);
-        pic.alt = id;
-      }
-    }
-    highlight(id);
-    playClip(id).then(() => highlight(""));
-  } else if (act === "fly") onFly(el.dataset.id);
-  else if (act === "say") onSay();
-  else if (act === "mic-yes") onMicYes();
-  else if (act === "mic-no") onMicNo();
-  else if (act === "said-it") hadAGo("effort");
-  else if (act === "next-picture") onNext();
-  else if (act === "bonus") navigate("book=prek&unit=2&play=bee&field=bonus");
-  else if (act === "replay") {
-    state.flight = newFlight(FIELDS[state.field]);
-    state.banner = false;
-    render();
-  } else if (act === "copy-code") onCopy();
-  else if (act === "restore") onRestore();
-  else if (act === "clear") {
-    state.confirmClear = true;
-    render();
-  } else if (act === "clear-yes") {
-    progress = emptyProgress();
-    saveProgress(localStorage, progress);
-    state.confirmClear = false;
-    state.restoreMessage = "";
-    render();
+  if (act === "nav") navigate(el.dataset.to || "book=prek");
+  else if (act === "open") openUnit(Number(el.dataset.unit));
+  else if (act === "welcome") {
+    markWelcomed();
+    void playSteps([{ id: "welcome", url: sharedAudio(book).welcome, pause: 0 }]);
+  } else if (act === "play" || act === "replay") void runMeet();
+  else if (act === "hear-letter" && state.unit) void hearOne("letter", unitAudio(book, state.unit).letter);
+  else if (act === "hear-word" && state.unit) {
+    const index = Number(el.dataset.index);
+    const word = unitAudio(book, state.unit).words[index];
+    if (word) void hearOne(`word-${index}`, word.file);
+  } else if (act === "got") {
+    const my = ++uiRun;
+    setPlaying(false);
+    announce(UI.got);
+    void playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]).then(() => {
+      if (my === uiRun) setSpeaking("");
+    });
+  } else if (act === "nearly") void onNearly();
+  else if (act === "ask") void onAsk();
+  else if (act === "tile") void onTile(el);
+  else if (act === "top") {
+    markTab("meet");
+    app.querySelector(".letter-hit")?.scrollIntoView({ block: "start", behavior: "smooth" });
+  } else if (act === "jump") {
+    markTab("find");
+    document.getElementById("find")?.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 });
 
-app.addEventListener("submit", (event) => {
-  const form = event.target;
-  if (!(form instanceof HTMLFormElement) || form.dataset.form !== "gate") return;
-  event.preventDefault();
-  onGate(form);
-});
-
 window.addEventListener("popstate", () => {
+  keepAudioOnce = false;
   syncFromUrl();
   render();
 });
 
-window.addEventListener("resize", () => {
-  if (state.screen === "bee") placeBee(true);
-});
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});
+async function boot() {
+  try {
+    units = await loadBook(book);
+  } catch {
+    app.innerHTML = `<p class="boot">${esc(UI.loadError)}</p>`;
+    return;
+  }
+  syncFromUrl();
+  render();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});
+  }
 }
 
-syncFromUrl();
-render();
+boot();

@@ -1,40 +1,35 @@
-/** Read book, unit, and page from a QR link or the grown-up picker. */
+/** Read the printed QR query: index.html?book=prek&unit=N */
 
-const BOOK_PAGES = new Set(["12", "13", "14", "15", "16"]);
-
-function base(extra) {
-  return {
-    book: "prek",
-    unit: 2,
-    page: 13,
-    field: "main",
-    openPanel: false,
-    ...extra,
-  };
-}
+import { laterMessage } from "./copy.js";
 
 export function parseLaunch(search) {
-  const q = new URLSearchParams(String(search || "").replace(/^\?/, ""));
-  const book = (q.get("book") || "").toLowerCase();
-  const unit = q.get("unit");
-  const page = q.get("page");
-  const play = (q.get("play") || "").toLowerCase();
-  const field = q.get("field") === "bonus" ? "bonus" : "main";
-  const ours = (!book || book === "prek") && (!unit || unit === "2");
+  const params = new URLSearchParams(String(search || "").replace(/^\?/, ""));
+  const book = (params.get("book") || "prek").toLowerCase();
+  const raw = params.get("unit");
+  let unit = null;
+  if (raw !== null && raw !== "") {
+    const number = Number(raw);
+    unit = Number.isInteger(number) ? number : Number.NaN;
+  }
 
-  if (book && book !== "prek") return base({ screen: "later", book, unit: unit || 2 });
-  if (book === "prek" && unit && unit !== "2") return base({ screen: "later", book, unit });
-  if (ours && page && !BOOK_PAGES.has(page) && !play) {
-    return base({ screen: "later", page });
+  if (book !== "prek") {
+    return {
+      screen: "later",
+      book,
+      unit: Number.isInteger(unit) ? unit : null,
+      message: laterMessage(book),
+    };
   }
-  if (ours && (page === "15" || play === "bee")) {
-    return base({ screen: "bee", page: 15, field });
+  if (unit === null) return { screen: "home", book: "prek", unit: null, message: "" };
+  if (!Number.isInteger(unit) || unit < 1) {
+    return { screen: "missing", book: "prek", unit: null, message: "" };
   }
-  if (ours && (play === "garden" || play === "grown")) {
-    return base({ screen: "garden", openPanel: play === "grown" });
-  }
-  if (ours && ["12", "14", "16"].includes(page)) {
-    return base({ screen: "page", page: Number(page) });
-  }
-  return base({ screen: "say", page: 13 });
+  return { screen: "unit", book: "prek", unit, message: "" };
+}
+
+export function settleLaunch(launch, units) {
+  if (launch.screen !== "unit") return { ...launch, unitData: null };
+  const unitData = (units || []).find((item) => item.unit === launch.unit) || null;
+  if (!unitData) return { ...launch, screen: "missing", unitData: null };
+  return { ...launch, unitData };
 }
