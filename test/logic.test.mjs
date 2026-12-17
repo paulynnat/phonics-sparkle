@@ -120,7 +120,10 @@ test("every unit page shows the letter, the three words, and grown-up checks", (
     assert.equal(html.includes("Got it!"), true);
     assert.equal(html.includes("Nearly"), true);
     assert.equal(html.includes("Listen again"), true);
-    assert.equal(html.includes('data-grown hidden'), true);
+    assert.equal(html.includes("Say it back"), true);
+    assert.equal(html.includes(">Record<"), true);
+    assert.equal(html.includes("Hear myself"), true);
+    assert.equal(html.includes("Grown-up: after listening, tap"), true);
     assert.equal(html.includes('data-act="replay" hidden'), true);
     assert.equal(html.includes("Find the letter"), true);
     assert.equal(/\bme\b/i.test(html), false, html);
@@ -143,11 +146,13 @@ test("the client has no tracking, no speech capture, and relative URLs", () => {
   const clientFiles = ["index.html", "css/app.css", "sw.js", "manifest.webmanifest"];
   for (const file of fs.readdirSync(path.join(root, "js"))) clientFiles.push(`js/${file}`);
   const secret = /AIza[0-9A-Za-z\-_]{10,}|GEMINI_API_KEY\s*=\s*["'][^"']+["']|generativelanguage|google-analytics|googletagmanager|fonts\.googleapis/;
-  const capture = /SpeechRecognition|webkitSpeechRecognition|getUserMedia|speechSynthesis|mediaDevices/;
+  const capture = /SpeechRecognition|webkitSpeechRecognition|speechSynthesis/;
+  const mic = /getUserMedia|mediaDevices/;
   for (const file of clientFiles) {
     const text = fs.readFileSync(path.join(root, file), "utf8");
     assert.equal(secret.test(text), false, file);
     assert.equal(capture.test(text), false, file);
+    if (file !== "js/recorder.js") assert.equal(mic.test(text), false, file);
     assert.equal(/\s(?:src|href)=["']\//.test(text), false, file);
     assert.equal(/url\(\s*["']?\//.test(text), false, file);
     assert.equal(/https?:\/\//.test(text), false, file);
@@ -184,6 +189,7 @@ test("every Book 1 clip and picture is on disk and in the service worker", async
     "js/audio.js",
     "js/books.js",
     "js/views.js",
+    "js/recorder.js",
   ];
   for (const file of shell) assert.equal(listed.includes(file), true, file);
 

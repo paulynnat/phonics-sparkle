@@ -1,4 +1,4 @@
-const CACHE = "phonics-sparkle-b1-v4";
+const CACHE = "phonics-sparkle-b1-v5";
 
 const FILES = [
   "./",
@@ -19,6 +19,7 @@ const FILES = [
   "js/game.js",
   "js/icons.js",
   "js/launch.js",
+  "js/recorder.js",
   "js/views.js",
   "assets/book1/book1_units.json",
   "assets/book1/art/alligator.webp",

@@ -80,9 +80,19 @@ function unitScreen(model) {
       <div class="actions">
         <button type="button" class="btn btn-green btn-play" data-act="play">${esc(UI.play)}</button>
       </div>
-      <div data-grown hidden>
-        <p class="quiet">${esc(UI.grown)}</p>
-        <p class="ask">${esc(UI.wasClear)}</p>
+    </div>
+    <div class="say-back">
+      <div class="say-child">
+        <p class="say-kicker">${esc(UI.yourTurn)}</p>
+        <p class="say-title">${esc(UI.sayBack)}</p>
+        <div class="actions say-actions">
+          <button type="button" class="btn btn-green" data-act="record" aria-pressed="false">${esc(UI.record)}</button>
+          <button type="button" class="btn btn-quiet" data-act="hear-self" hidden>${esc(UI.hearSelf)}</button>
+        </div>
+        <p class="mic-note" data-mic-note hidden></p>
+      </div>
+      <div class="say-grown">
+        <p class="quiet">${esc(UI.grownCue)}</p>
         <div class="actions">
           <button type="button" class="btn btn-green" data-act="got">${esc(UI.got)}</button>
           <button type="button" class="btn btn-quiet" data-act="nearly">${esc(UI.nearly)}</button>

@@ -2,12 +2,14 @@ import { playSteps, prefetch, primeAudio, stopAudio } from "./audio.js";
 import { BOOKS, loadBook, meetSteps, sharedAudio, unitAudio } from "./books.js";
 import { UI, esc } from "./copy.js";
 import { buildRound } from "./game.js";
+import { createBrowserRecorder } from "./recorder.js";
 import { parseLaunch, settleLaunch } from "./launch.js";
 import { renderApp } from "./views.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
 const book = BOOKS.prek;
+const recorder = createBrowserRecorder();
 const welcomeKey = "sparkle-b1-welcome";
 
 let units = [];
@@ -68,6 +70,7 @@ function syncFromUrl() {
   state.unit = launch.unitData;
   state.message = launch.screen === "missing" ? UI.missing : launch.message || "";
   if (!changed) return;
+  recorder.discard();
   if (keepAudioOnce) keepAudioOnce = false;
   else stopAudio();
   uiRun += 1;
@@ -89,6 +92,7 @@ function render() {
   }
   if (state.screen === "unit" && state.unit) prefetch(urlsFor(state.unit));
   else if (state.screen === "home") prefetch([sharedAudio(book).welcome]);
+  paintTake();
   const said = state.screen === "unit" && state.unit ? state.unit.letter : heading;
   if (said) announce(said);
 }
@@ -127,19 +131,47 @@ function setFindStatus(text) {
 }
 
 function hideGrown() {
-  const box = document.querySelector("[data-grown]");
-  if (box) box.hidden = true;
   const again = document.querySelector("[data-act=replay]");
   if (again) again.hidden = true;
 }
 
 function revealGrown() {
-  const box = document.querySelector("[data-grown]");
-  if (box) box.hidden = false;
   const again = document.querySelector("[data-act=replay]");
   if (again) again.hidden = true;
-  box?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   announce(UI.wasClear);
+}
+
+function quietChild() {
+  recorder.interrupt();
+  paintTake();
+}
+
+function paintTake() {
+  const snap = recorder.snapshot();
+  const rec = document.querySelector("[data-act=record]");
+  const hear = document.querySelector("[data-act=hear-self]");
+  const note = document.querySelector("[data-mic-note]");
+  if (note) {
+    note.hidden = snap.supported && !note.dataset.denied;
+    if (!snap.supported) note.textContent = UI.micNote;
+  }
+  if (!rec) return;
+  rec.hidden = !snap.supported;
+  rec.textContent = snap.recording ? UI.stop : UI.record;
+  rec.classList.toggle("is-recording", snap.recording);
+  rec.setAttribute("aria-pressed", snap.recording ? "true" : "false");
+  if (!hear) return;
+  hear.hidden = !snap.supported || !snap.hasTake;
+  hear.textContent = snap.playing ? UI.stop : UI.hearSelf;
+  hear.setAttribute("aria-pressed", snap.playing ? "true" : "false");
+}
+
+function showMicNote() {
+  const note = document.querySelector("[data-mic-note]");
+  if (!note) return;
+  note.dataset.denied = "1";
+  note.hidden = false;
+  note.textContent = UI.micNote;
 }
 
 function clearTiles() {
@@ -220,6 +252,7 @@ async function runMeet() {
   const unit = state.unit;
   if (!unit) return;
   const my = ++uiRun;
+  quietChild();
   setPlaying(true);
   setStatus("");
   hideGrown();
@@ -235,6 +268,7 @@ async function runMeet() {
 
 async function hearOne(id, url) {
   const my = ++uiRun;
+  quietChild();
   setPlaying(false);
   const result = await playSteps([{ id, url, pause: 0 }], (stepId) => {
     if (my === uiRun) setSpeaking(stepId);
@@ -253,6 +287,7 @@ function openUnit(unitNumber) {
 
 async function onNearly() {
   const my = ++uiRun;
+  quietChild();
   setPlaying(false);
   encourage();
   announce(UI.nearly);
@@ -269,6 +304,7 @@ async function onAsk() {
   const unit = state.unit;
   if (!unit) return;
   const my = ++uiRun;
+  quietChild();
   setPlaying(false);
   const round = buildRound(units, unit.unit, gameRound);
   gameRound += 1;
@@ -292,6 +328,7 @@ async function onAsk() {
 
 async function onTile(button) {
   if (!activeRound || button.disabled) return;
+  quietChild();
   const letter = button.dataset.letter;
   const my = ++uiRun;
   lockTiles(true);
@@ -322,8 +359,11 @@ app.addEventListener("click", (event) => {
   else if (act === "open") openUnit(Number(el.dataset.unit));
   else if (act === "welcome") {
     markWelcomed();
+    quietChild();
     void playSteps([{ id: "welcome", url: sharedAudio(book).welcome, pause: 0 }]);
   } else if (act === "play" || act === "replay") void runMeet();
+  else if (act === "record") void onRecord();
+  else if (act === "hear-self") onHearSelf();
   else if (act === "hear-letter" && state.unit) void hearOne("letter", unitAudio(book, state.unit).letter);
   else if (act === "hear-word" && state.unit) {
     const index = Number(el.dataset.index);
@@ -331,6 +371,7 @@ app.addEventListener("click", (event) => {
     if (word) void hearOne(`word-${index}`, word.file);
   } else if (act === "got") {
     const my = ++uiRun;
+    quietChild();
     setPlaying(false);
     cheer();
     announce(UI.got);
@@ -383,6 +424,40 @@ window.addEventListener("keydown", (event) => {
     primeAudio();
     void runMeet();
   }
+});
+
+async function onRecord() {
+  if (recorder.snapshot().recording) {
+    recorder.stop();
+    paintTake();
+    return;
+  }
+  stopAudio();
+  uiRun += 1;
+  setPlaying(false);
+  setSpeaking("");
+  const result = await recorder.start();
+  if (!result.ok) showMicNote();
+  paintTake();
+}
+
+function onHearSelf() {
+  if (recorder.snapshot().playing) {
+    recorder.stopPlayback();
+    paintTake();
+    return;
+  }
+  stopAudio();
+  uiRun += 1;
+  setPlaying(false);
+  setSpeaking("");
+  recorder.interrupt();
+  recorder.play();
+  paintTake();
+}
+
+window.addEventListener("pagehide", () => {
+  recorder.discard();
 });
 
 window.addEventListener("popstate", () => {

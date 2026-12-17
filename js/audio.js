@@ -17,39 +17,7 @@ function phase(name) {
   if (typeof document !== "undefined") document.documentElement.dataset.audio = name;
 }
 
-function currentNavigator() {
-  return typeof navigator !== "undefined" ? navigator : undefined;
-}
-
-/** iPhone Silent Mode mutes the ambient session. Playback is the media session. */
-export function usePlaybackSession(nav = currentNavigator()) {
-  try {
-    if (nav && "audioSession" in nav && nav.audioSession) {
-      nav.audioSession.type = "playback";
-    }
-  } catch {
-    /* the setter can throw; playback still continues */
-  }
-}
-
-function isIosSafari(nav) {
-  const ua = String(nav.userAgent || "");
-  const touchMac = nav.platform === "MacIntel" && Number(nav.maxTouchPoints) > 1;
-  const ios = /iPad|iPhone|iPod/.test(ua) || touchMac;
-  if (!ios || /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)) return false;
-  return /Safari|WebKit/i.test(ua);
-}
-
-/** Older iOS Safari has no audioSession, so the audio element is the path that ignores Silent Mode. */
-export function chooseEngine(nav = currentNavigator()) {
-  if (nav && "audioSession" in nav && nav.audioSession) return "context";
-  if (nav && isIosSafari(nav)) return "element";
-  return "context";
-}
-
 export function primeAudio() {
-  usePlaybackSession();
-  if (chooseEngine() === "element") return null;
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return null;
   if (!ctx) ctx = new AC();
@@ -58,9 +26,8 @@ export function primeAudio() {
 }
 
 async function ensureRunning() {
-  usePlaybackSession();
   primeAudio();
-  if (chooseEngine() === "element" || !ctx) return false;
+  if (!ctx) return false;
   if (ctx.state !== "running") {
     let timer;
     try {
@@ -161,7 +128,6 @@ function playBuffer(buf, my) {
       resolve(my === token ? "played" : "cancelled");
     };
     try {
-      usePlaybackSession();
       src.start();
     } catch {
       resolve(my === token ? "failed" : "cancelled");
@@ -195,7 +161,6 @@ function playElement(url, my) {
     const onError = () => finish(my === token ? "failed" : "cancelled");
     node.addEventListener("ended", onEnded);
     node.addEventListener("error", onError);
-    usePlaybackSession();
     node.play().then(
       () => {
         if (my !== token) finish("cancelled");
@@ -209,8 +174,6 @@ function playElement(url, my) {
 }
 
 async function playOne(url, my) {
-  usePlaybackSession();
-  if (chooseEngine() === "element") return playElement(url, my);
   try {
     const buf = await bufferFor(url);
     if (my !== token) return "cancelled";
