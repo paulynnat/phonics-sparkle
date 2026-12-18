@@ -1,0 +1,1599 @@
+{
+ "book": 2,
+ "voice": "xAI Eve",
+ "script": "PhonicsSparkle_Ori_Script_Book2_v1.md",
+ "format": "MP3 mono 24 kHz 80 kbps; silence trimmed with ~80 ms padding; gain to target -16 LUFS, peak capped at -1.5 dBFS (same processing as Book 1)",
+ "generation": "Each segment generated separately with the xAI TTS API, voice eve, language en (one clip per line, so no splitting of joined recordings was needed)",
+ "units": [
+  {
+   "unit": 1,
+   "family": "-ab",
+   "page": 4,
+   "words": [
+    "Cab",
+    "Crab",
+    "Lab",
+    "Tab"
+   ],
+   "pictures": [
+    "art/cab.webp",
+    "art/crab.webp",
+    "art/lab.webp",
+    "art/tab.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U01_ab_1_family.mp3",
+    "words": [
+     "audio/B2_U01_ab_2_word1.mp3",
+     "audio/B2_U01_ab_3_word2.mp3",
+     "audio/B2_U01_ab_4_word3.mp3",
+     "audio/B2_U01_ab_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U01_ab_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U01_ab_1_family.mp3",
+     "script_text": "This is the -ab family.",
+     "duration_s": 1.49,
+     "transcript_whisper": "This is the Abb family.",
+     "transcript_xai": "This is the Ab family."
+    },
+    {
+     "file": "audio/B2_U01_ab_2_word1.mp3",
+     "script_text": "Cab.",
+     "duration_s": 0.62,
+     "transcript_whisper": "CAB",
+     "transcript_xai": "Cab"
+    },
+    {
+     "file": "audio/B2_U01_ab_3_word2.mp3",
+     "script_text": "Crab.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Crab.",
+     "transcript_xai": "Crab"
+    },
+    {
+     "file": "audio/B2_U01_ab_4_word3.mp3",
+     "script_text": "Lab.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Lab.",
+     "transcript_xai": "Lab"
+    },
+    {
+     "file": "audio/B2_U01_ab_5_word4.mp3",
+     "script_text": "Tab.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Tab.",
+     "transcript_xai": "Tab"
+    },
+    {
+     "file": "audio/B2_U01_ab_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "family": "-ad",
+   "page": 9,
+   "words": [
+    "Dad",
+    "Sad",
+    "Pad",
+    "Glad"
+   ],
+   "pictures": [
+    "art/dad.webp",
+    "art/sad.webp",
+    "art/pad.webp",
+    "art/glad.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U02_ad_1_family.mp3",
+    "words": [
+     "audio/B2_U02_ad_2_word1.mp3",
+     "audio/B2_U02_ad_3_word2.mp3",
+     "audio/B2_U02_ad_4_word3.mp3",
+     "audio/B2_U02_ad_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U02_ad_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U02_ad_1_family.mp3",
+     "script_text": "This is the -ad family.",
+     "duration_s": 1.61,
+     "transcript_whisper": "This is the Ad Family.",
+     "transcript_xai": "This is the ad family."
+    },
+    {
+     "file": "audio/B2_U02_ad_2_word1.mp3",
+     "script_text": "Dad.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Dad",
+     "transcript_xai": "Dad"
+    },
+    {
+     "file": "audio/B2_U02_ad_3_word2.mp3",
+     "script_text": "Sad.",
+     "duration_s": 0.74,
+     "transcript_whisper": "sad",
+     "transcript_xai": "Sad"
+    },
+    {
+     "file": "audio/B2_U02_ad_4_word3.mp3",
+     "script_text": "Pad.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Pad",
+     "transcript_xai": "Pad"
+    },
+    {
+     "file": "audio/B2_U02_ad_5_word4.mp3",
+     "script_text": "Glad.",
+     "duration_s": 0.7,
+     "transcript_whisper": "GLAAD",
+     "transcript_xai": "Glad"
+    },
+    {
+     "file": "audio/B2_U02_ad_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.57,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "family": "-ag",
+   "page": 14,
+   "words": [
+    "Bag",
+    "Rag",
+    "Tag",
+    "Flag"
+   ],
+   "pictures": [
+    "art/bag.webp",
+    "art/rag.webp",
+    "art/tag.webp",
+    "art/flag.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U03_ag_1_family.mp3",
+    "words": [
+     "audio/B2_U03_ag_2_word1.mp3",
+     "audio/B2_U03_ag_3_word2.mp3",
+     "audio/B2_U03_ag_4_word3.mp3",
+     "audio/B2_U03_ag_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U03_ag_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U03_ag_1_family.mp3",
+     "script_text": "This is the -ag family.",
+     "duration_s": 1.56,
+     "transcript_whisper": "This is the Ag family.",
+     "transcript_xai": "This is the Ag family."
+    },
+    {
+     "file": "audio/B2_U03_ag_2_word1.mp3",
+     "script_text": "Bag.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Bag",
+     "transcript_xai": "Bag"
+    },
+    {
+     "file": "audio/B2_U03_ag_3_word2.mp3",
+     "script_text": "Rag.",
+     "duration_s": 0.7,
+     "transcript_whisper": "RAG",
+     "transcript_xai": "Rag"
+    },
+    {
+     "file": "audio/B2_U03_ag_4_word3.mp3",
+     "script_text": "Tag.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Tag.",
+     "transcript_xai": "Tag"
+    },
+    {
+     "file": "audio/B2_U03_ag_5_word4.mp3",
+     "script_text": "Flag.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Flag",
+     "transcript_xai": "Flag"
+    },
+    {
+     "file": "audio/B2_U03_ag_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.21,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "family": "-am",
+   "page": 19,
+   "words": [
+    "Jam",
+    "Yam",
+    "Ram",
+    "Clam"
+   ],
+   "pictures": [
+    "art/jam.webp",
+    "art/yam.webp",
+    "art/ram.webp",
+    "art/clam.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U04_am_1_family.mp3",
+    "words": [
+     "audio/B2_U04_am_2_word1.mp3",
+     "audio/B2_U04_am_3_word2.mp3",
+     "audio/B2_U04_am_4_word3.mp3",
+     "audio/B2_U04_am_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U04_am_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U04_am_1_family.mp3",
+     "script_text": "This is the -am family.",
+     "duration_s": 1.7,
+     "transcript_whisper": "This is the AMM Family.",
+     "transcript_xai": "This is the Am family."
+    },
+    {
+     "file": "audio/B2_U04_am_2_word1.mp3",
+     "script_text": "Jam.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Gem",
+     "transcript_xai": "Jam"
+    },
+    {
+     "file": "audio/B2_U04_am_3_word2.mp3",
+     "script_text": "Yam.",
+     "duration_s": 0.72,
+     "transcript_whisper": "yam (small); Yum (medium)",
+     "transcript_xai": "Yum",
+     "retake": "retake v2 swapped in 18 Dec 2026: Eve \"Jam, yam.\" carrier phrase, yam trimmed out by word timestamps; small whisper hears \"yam\", medium whisper and xAI STT still hear \"Yum\"; vowel closer to Jam; needs Pauline to listen"
+    },
+    {
+     "file": "audio/B2_U04_am_4_word3.mp3",
+     "script_text": "Ram.",
+     "duration_s": 0.7,
+     "transcript_whisper": "RAM",
+     "transcript_xai": "Rem"
+    },
+    {
+     "file": "audio/B2_U04_am_5_word4.mp3",
+     "script_text": "Clam.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Clam",
+     "transcript_xai": "Clam"
+    },
+    {
+     "file": "audio/B2_U04_am_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "family": "-an",
+   "page": 24,
+   "words": [
+    "Man",
+    "Pan",
+    "Van",
+    "Fan"
+   ],
+   "pictures": [
+    "art/man.webp",
+    "art/pan.webp",
+    "art/van.webp",
+    "art/fan.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U05_an_1_family.mp3",
+    "words": [
+     "audio/B2_U05_an_2_word1.mp3",
+     "audio/B2_U05_an_3_word2.mp3",
+     "audio/B2_U05_an_4_word3.mp3",
+     "audio/B2_U05_an_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U05_an_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U05_an_1_family.mp3",
+     "script_text": "This is the -an family.",
+     "duration_s": 1.68,
+     "transcript_whisper": "This is the Anne Family.",
+     "transcript_xai": "This is the Anne family."
+    },
+    {
+     "file": "audio/B2_U05_an_2_word1.mp3",
+     "script_text": "Man.",
+     "duration_s": 0.74,
+     "transcript_whisper": "Man",
+     "transcript_xai": "Man"
+    },
+    {
+     "file": "audio/B2_U05_an_3_word2.mp3",
+     "script_text": "Pan.",
+     "duration_s": 0.72,
+     "transcript_whisper": "10",
+     "transcript_xai": "Penn",
+     "retake": "retake (pan_ipa) swapped in 18 Dec 2026; medium whisper now hears \"Pan\""
+    },
+    {
+     "file": "audio/B2_U05_an_4_word3.mp3",
+     "script_text": "Van.",
+     "duration_s": 0.67,
+     "transcript_whisper": "VAN",
+     "transcript_xai": "Van"
+    },
+    {
+     "file": "audio/B2_U05_an_5_word4.mp3",
+     "script_text": "Fan.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Fan",
+     "transcript_xai": "Fan"
+    },
+    {
+     "file": "audio/B2_U05_an_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "family": "-ap",
+   "page": 29,
+   "words": [
+    "Cap",
+    "Map",
+    "Tap",
+    "Clap"
+   ],
+   "pictures": [
+    "art/cap.webp",
+    "art/map.webp",
+    "art/tap.webp",
+    "art/clap.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U06_ap_1_family.mp3",
+    "words": [
+     "audio/B2_U06_ap_2_word1.mp3",
+     "audio/B2_U06_ap_3_word2.mp3",
+     "audio/B2_U06_ap_4_word3.mp3",
+     "audio/B2_U06_ap_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U06_ap_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U06_ap_1_family.mp3",
+     "script_text": "This is the -ap family.",
+     "duration_s": 1.68,
+     "transcript_whisper": "This is the app family.",
+     "transcript_xai": "This is the app family."
+    },
+    {
+     "file": "audio/B2_U06_ap_2_word1.mp3",
+     "script_text": "Cap.",
+     "duration_s": 0.6,
+     "transcript_whisper": "CAP",
+     "transcript_xai": "Cap"
+    },
+    {
+     "file": "audio/B2_U06_ap_3_word2.mp3",
+     "script_text": "Map.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Map",
+     "transcript_xai": "Map"
+    },
+    {
+     "file": "audio/B2_U06_ap_4_word3.mp3",
+     "script_text": "Tap.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Tap.",
+     "transcript_xai": "Tap"
+    },
+    {
+     "file": "audio/B2_U06_ap_5_word4.mp3",
+     "script_text": "Clap.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Clap.",
+     "transcript_xai": "Clap"
+    },
+    {
+     "file": "audio/B2_U06_ap_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.21,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "family": "-at",
+   "page": 34,
+   "words": [
+    "Cat",
+    "Bat",
+    "Hat",
+    "Rat"
+   ],
+   "pictures": [
+    "art/cat.webp",
+    "art/bat.webp",
+    "art/hat.webp",
+    "art/rat.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U07_at_1_family.mp3",
+    "words": [
+     "audio/B2_U07_at_2_word1.mp3",
+     "audio/B2_U07_at_3_word2.mp3",
+     "audio/B2_U07_at_4_word3.mp3",
+     "audio/B2_U07_at_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U07_at_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U07_at_1_family.mp3",
+     "script_text": "This is the -at family.",
+     "duration_s": 1.49,
+     "transcript_whisper": "This is the At Family.",
+     "transcript_xai": "This is the at family"
+    },
+    {
+     "file": "audio/B2_U07_at_2_word1.mp3",
+     "script_text": "Cat.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Cat",
+     "transcript_xai": "Cat"
+    },
+    {
+     "file": "audio/B2_U07_at_3_word2.mp3",
+     "script_text": "Bat.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Bat.",
+     "transcript_xai": "Bat"
+    },
+    {
+     "file": "audio/B2_U07_at_4_word3.mp3",
+     "script_text": "Hat.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Hat",
+     "transcript_xai": "Hat"
+    },
+    {
+     "file": "audio/B2_U07_at_5_word4.mp3",
+     "script_text": "Rat.",
+     "duration_s": 0.7,
+     "transcript_whisper": "RAT",
+     "transcript_xai": "Rat"
+    },
+    {
+     "file": "audio/B2_U07_at_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 8,
+   "family": "-ed",
+   "page": 39,
+   "words": [
+    "Bed",
+    "Sled",
+    "Red",
+    "Fed"
+   ],
+   "pictures": [
+    "art/bed.webp",
+    "art/sled.webp",
+    "art/red.webp",
+    "art/fed.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U08_ed_1_family.mp3",
+    "words": [
+     "audio/B2_U08_ed_2_word1.mp3",
+     "audio/B2_U08_ed_3_word2.mp3",
+     "audio/B2_U08_ed_4_word3.mp3",
+     "audio/B2_U08_ed_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U08_ed_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U08_ed_1_family.mp3",
+     "script_text": "This is the -ed family.",
+     "duration_s": 1.58,
+     "transcript_whisper": "This is the Eid Family.",
+     "transcript_xai": "This is the Eade family."
+    },
+    {
+     "file": "audio/B2_U08_ed_2_word1.mp3",
+     "script_text": "Bed.",
+     "duration_s": 0.55,
+     "transcript_whisper": "bed.",
+     "transcript_xai": "Bed"
+    },
+    {
+     "file": "audio/B2_U08_ed_3_word2.mp3",
+     "script_text": "Sled.",
+     "duration_s": 0.72,
+     "transcript_whisper": "",
+     "transcript_xai": "Sled"
+    },
+    {
+     "file": "audio/B2_U08_ed_4_word3.mp3",
+     "script_text": "Red.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Red",
+     "transcript_xai": "Red"
+    },
+    {
+     "file": "audio/B2_U08_ed_5_word4.mp3",
+     "script_text": "Fed.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Fed",
+     "transcript_xai": "Fed"
+    },
+    {
+     "file": "audio/B2_U08_ed_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 9,
+   "family": "-en",
+   "page": 44,
+   "words": [
+    "Hen",
+    "Pen",
+    "Ten",
+    "Men"
+   ],
+   "pictures": [
+    "art/hen.webp",
+    "art/pen.webp",
+    "art/ten.webp",
+    "art/men.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U09_en_1_family.mp3",
+    "words": [
+     "audio/B2_U09_en_2_word1.mp3",
+     "audio/B2_U09_en_3_word2.mp3",
+     "audio/B2_U09_en_4_word3.mp3",
+     "audio/B2_U09_en_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U09_en_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U09_en_1_family.mp3",
+     "script_text": "This is the -en family.",
+     "duration_s": 1.7,
+     "transcript_whisper": "This is the Enn family.",
+     "transcript_xai": "This is the N family."
+    },
+    {
+     "file": "audio/B2_U09_en_2_word1.mp3",
+     "script_text": "Hen.",
+     "duration_s": 0.67,
+     "transcript_whisper": "HEN",
+     "transcript_xai": "Hen"
+    },
+    {
+     "file": "audio/B2_U09_en_3_word2.mp3",
+     "script_text": "Pen.",
+     "duration_s": 0.65,
+     "transcript_whisper": "pen",
+     "transcript_xai": "Penn"
+    },
+    {
+     "file": "audio/B2_U09_en_4_word3.mp3",
+     "script_text": "Ten.",
+     "duration_s": 0.65,
+     "transcript_whisper": "10",
+     "transcript_xai": "Ten"
+    },
+    {
+     "file": "audio/B2_U09_en_5_word4.mp3",
+     "script_text": "Men.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Men",
+     "transcript_xai": "Men"
+    },
+    {
+     "file": "audio/B2_U09_en_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 10,
+   "family": "-et",
+   "page": 49,
+   "words": [
+    "Net",
+    "Jet",
+    "Vet",
+    "Wet"
+   ],
+   "pictures": [
+    "art/net.webp",
+    "art/jet.webp",
+    "art/vet.webp",
+    "art/wet.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U10_et_1_family.mp3",
+    "words": [
+     "audio/B2_U10_et_2_word1.mp3",
+     "audio/B2_U10_et_3_word2.mp3",
+     "audio/B2_U10_et_4_word3.mp3",
+     "audio/B2_U10_et_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U10_et_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U10_et_1_family.mp3",
+     "script_text": "This is the -et family.",
+     "duration_s": 1.61,
+     "transcript_whisper": "This is the Ett Family.",
+     "transcript_xai": "This is the et family."
+    },
+    {
+     "file": "audio/B2_U10_et_2_word1.mp3",
+     "script_text": "Net.",
+     "duration_s": 0.65,
+     "transcript_whisper": "net",
+     "transcript_xai": "Net"
+    },
+    {
+     "file": "audio/B2_U10_et_3_word2.mp3",
+     "script_text": "Jet.",
+     "duration_s": 0.72,
+     "transcript_whisper": "JET",
+     "transcript_xai": "Jet"
+    },
+    {
+     "file": "audio/B2_U10_et_4_word3.mp3",
+     "script_text": "Vet.",
+     "duration_s": 0.65,
+     "transcript_whisper": "VET",
+     "transcript_xai": "Vet"
+    },
+    {
+     "file": "audio/B2_U10_et_5_word4.mp3",
+     "script_text": "Wet.",
+     "duration_s": 0.67,
+     "transcript_whisper": "WET",
+     "transcript_xai": "Wet"
+    },
+    {
+     "file": "audio/B2_U10_et_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 11,
+   "family": "-ig",
+   "page": 54,
+   "words": [
+    "Pig",
+    "Wig",
+    "Fig",
+    "Dig"
+   ],
+   "pictures": [
+    "art/pig.webp",
+    "art/wig.webp",
+    "art/fig.webp",
+    "art/dig.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U11_ig_1_family.mp3",
+    "words": [
+     "audio/B2_U11_ig_2_word1.mp3",
+     "audio/B2_U11_ig_3_word2.mp3",
+     "audio/B2_U11_ig_4_word3.mp3",
+     "audio/B2_U11_ig_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U11_ig_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U11_ig_1_family.mp3",
+     "script_text": "This is the -ig family.",
+     "duration_s": 1.61,
+     "transcript_whisper": "This is the IGG family.",
+     "transcript_xai": "This is the egg family."
+    },
+    {
+     "file": "audio/B2_U11_ig_2_word1.mp3",
+     "script_text": "Pig.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Pig",
+     "transcript_xai": "Pig"
+    },
+    {
+     "file": "audio/B2_U11_ig_3_word2.mp3",
+     "script_text": "Wig.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Wig",
+     "transcript_xai": "Wig"
+    },
+    {
+     "file": "audio/B2_U11_ig_4_word3.mp3",
+     "script_text": "Fig.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Fig",
+     "transcript_xai": "Fig"
+    },
+    {
+     "file": "audio/B2_U11_ig_5_word4.mp3",
+     "script_text": "Dig.",
+     "duration_s": 0.62,
+     "transcript_whisper": "DIG",
+     "transcript_xai": "Dig"
+    },
+    {
+     "file": "audio/B2_U11_ig_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 12,
+   "family": "-in",
+   "page": 59,
+   "words": [
+    "Pin",
+    "Tin",
+    "Grin",
+    "Spin"
+   ],
+   "pictures": [
+    "art/pin.webp",
+    "art/tin.webp",
+    "art/grin.webp",
+    "art/spin.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U12_in_1_family.mp3",
+    "words": [
+     "audio/B2_U12_in_2_word1.mp3",
+     "audio/B2_U12_in_3_word2.mp3",
+     "audio/B2_U12_in_4_word3.mp3",
+     "audio/B2_U12_in_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U12_in_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U12_in_1_family.mp3",
+     "script_text": "This is the -in family.",
+     "duration_s": 1.75,
+     "transcript_whisper": "This is the Inn Family.",
+     "transcript_xai": "This is the in family."
+    },
+    {
+     "file": "audio/B2_U12_in_2_word1.mp3",
+     "script_text": "Pin.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Pin",
+     "transcript_xai": "Pin"
+    },
+    {
+     "file": "audio/B2_U12_in_3_word2.mp3",
+     "script_text": "Tin.",
+     "duration_s": 0.67,
+     "transcript_whisper": "10",
+     "transcript_xai": "Ten"
+    },
+    {
+     "file": "audio/B2_U12_in_4_word3.mp3",
+     "script_text": "Grin.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Grin",
+     "transcript_xai": "Grin"
+    },
+    {
+     "file": "audio/B2_U12_in_5_word4.mp3",
+     "script_text": "Spin.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Spin",
+     "transcript_xai": "Spin"
+    },
+    {
+     "file": "audio/B2_U12_in_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 13,
+   "family": "-ip",
+   "page": 64,
+   "words": [
+    "Lip",
+    "Zip",
+    "Sip",
+    "Dip"
+   ],
+   "pictures": [
+    "art/lip.webp",
+    "art/zip.webp",
+    "art/sip.webp",
+    "art/dip.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U13_ip_1_family.mp3",
+    "words": [
+     "audio/B2_U13_ip_2_word1.mp3",
+     "audio/B2_U13_ip_3_word2.mp3",
+     "audio/B2_U13_ip_4_word3.mp3",
+     "audio/B2_U13_ip_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U13_ip_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U13_ip_1_family.mp3",
+     "script_text": "This is the -ip family.",
+     "duration_s": 1.8,
+     "transcript_whisper": "This is the I.P. family.",
+     "transcript_xai": "This is the IP family."
+    },
+    {
+     "file": "audio/B2_U13_ip_2_word1.mp3",
+     "script_text": "Lip.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Lip",
+     "transcript_xai": "Lip"
+    },
+    {
+     "file": "audio/B2_U13_ip_3_word2.mp3",
+     "script_text": "Zip.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Zip.",
+     "transcript_xai": "Zip"
+    },
+    {
+     "file": "audio/B2_U13_ip_4_word3.mp3",
+     "script_text": "Sip.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Sip",
+     "transcript_xai": "Sip"
+    },
+    {
+     "file": "audio/B2_U13_ip_5_word4.mp3",
+     "script_text": "Dip.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Dip.",
+     "transcript_xai": "Dip"
+    },
+    {
+     "file": "audio/B2_U13_ip_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.23,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 14,
+   "family": "-it",
+   "page": 69,
+   "words": [
+    "Sit",
+    "Fit",
+    "Lit",
+    "Split"
+   ],
+   "pictures": [
+    "art/sit.webp",
+    "art/fit.webp",
+    "art/lit.webp",
+    "art/split.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U14_it_1_family.mp3",
+    "words": [
+     "audio/B2_U14_it_2_word1.mp3",
+     "audio/B2_U14_it_3_word2.mp3",
+     "audio/B2_U14_it_4_word3.mp3",
+     "audio/B2_U14_it_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U14_it_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U14_it_1_family.mp3",
+     "script_text": "This is the -it family.",
+     "duration_s": 1.49,
+     "transcript_whisper": "This is the It Family.",
+     "transcript_xai": "This is the it family."
+    },
+    {
+     "file": "audio/B2_U14_it_2_word1.mp3",
+     "script_text": "Sit.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Sit.",
+     "transcript_xai": "Set"
+    },
+    {
+     "file": "audio/B2_U14_it_3_word2.mp3",
+     "script_text": "Fit.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Fit",
+     "transcript_xai": "Fit"
+    },
+    {
+     "file": "audio/B2_U14_it_4_word3.mp3",
+     "script_text": "Lit.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Lit.",
+     "transcript_xai": "Lit"
+    },
+    {
+     "file": "audio/B2_U14_it_5_word4.mp3",
+     "script_text": "Split.",
+     "duration_s": 0.77,
+     "transcript_whisper": "split",
+     "transcript_xai": "Split"
+    },
+    {
+     "file": "audio/B2_U14_it_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 15,
+   "family": "-ob",
+   "page": 74,
+   "words": [
+    "Job",
+    "Knob",
+    "Rob",
+    "Sob"
+   ],
+   "pictures": [
+    "art/job.webp",
+    "art/knob.webp",
+    "art/rob.webp",
+    "art/sob.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U15_ob_1_family.mp3",
+    "words": [
+     "audio/B2_U15_ob_2_word1.mp3",
+     "audio/B2_U15_ob_3_word2.mp3",
+     "audio/B2_U15_ob_4_word3.mp3",
+     "audio/B2_U15_ob_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U15_ob_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U15_ob_1_family.mp3",
+     "script_text": "This is the -ob family.",
+     "duration_s": 1.61,
+     "transcript_whisper": "This is the Ob family.",
+     "transcript_xai": "This is the obb family."
+    },
+    {
+     "file": "audio/B2_U15_ob_2_word1.mp3",
+     "script_text": "Job.",
+     "duration_s": 0.65,
+     "transcript_whisper": "job",
+     "transcript_xai": "Job"
+    },
+    {
+     "file": "audio/B2_U15_ob_3_word2.mp3",
+     "script_text": "Knob.",
+     "duration_s": 0.65,
+     "transcript_whisper": "knob.",
+     "transcript_xai": "Knob"
+    },
+    {
+     "file": "audio/B2_U15_ob_4_word3.mp3",
+     "script_text": "Rob.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Rob.",
+     "transcript_xai": "Rob"
+    },
+    {
+     "file": "audio/B2_U15_ob_5_word4.mp3",
+     "script_text": "Sob.",
+     "duration_s": 0.7,
+     "transcript_whisper": "sub",
+     "transcript_xai": "Sub"
+    },
+    {
+     "file": "audio/B2_U15_ob_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 16,
+   "family": "-og",
+   "page": 79,
+   "words": [
+    "Dog",
+    "Log",
+    "Fog",
+    "Frog"
+   ],
+   "pictures": [
+    "art/dog.webp",
+    "art/log.webp",
+    "art/fog.webp",
+    "art/frog.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U16_og_1_family.mp3",
+    "words": [
+     "audio/B2_U16_og_2_word1.mp3",
+     "audio/B2_U16_og_3_word2.mp3",
+     "audio/B2_U16_og_4_word3.mp3",
+     "audio/B2_U16_og_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U16_og_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U16_og_1_family.mp3",
+     "script_text": "This is the -og family.",
+     "duration_s": 1.82,
+     "transcript_whisper": "This is the Ogg family.",
+     "transcript_xai": "This is the Ogg family."
+    },
+    {
+     "file": "audio/B2_U16_og_2_word1.mp3",
+     "script_text": "Dog.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Dog",
+     "transcript_xai": "Dog"
+    },
+    {
+     "file": "audio/B2_U16_og_3_word2.mp3",
+     "script_text": "Log.",
+     "duration_s": 0.65,
+     "transcript_whisper": "log",
+     "transcript_xai": "Log"
+    },
+    {
+     "file": "audio/B2_U16_og_4_word3.mp3",
+     "script_text": "Fog.",
+     "duration_s": 0.74,
+     "transcript_whisper": "Fuck.",
+     "transcript_xai": "Fog"
+    },
+    {
+     "file": "audio/B2_U16_og_5_word4.mp3",
+     "script_text": "Frog.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Frog",
+     "transcript_xai": "Frog"
+    },
+    {
+     "file": "audio/B2_U16_og_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.4,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 17,
+   "family": "-op",
+   "page": 84,
+   "words": [
+    "Mop",
+    "Top",
+    "Hop",
+    "Stop"
+   ],
+   "pictures": [
+    "art/mop.webp",
+    "art/top.webp",
+    "art/hop.webp",
+    "art/stop.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U17_op_1_family.mp3",
+    "words": [
+     "audio/B2_U17_op_2_word1.mp3",
+     "audio/B2_U17_op_3_word2.mp3",
+     "audio/B2_U17_op_4_word3.mp3",
+     "audio/B2_U17_op_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U17_op_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U17_op_1_family.mp3",
+     "script_text": "This is the -op family.",
+     "duration_s": 1.51,
+     "transcript_whisper": "This is the Op family.",
+     "transcript_xai": "This is the op family."
+    },
+    {
+     "file": "audio/B2_U17_op_2_word1.mp3",
+     "script_text": "Mop.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Mop.",
+     "transcript_xai": "Mop"
+    },
+    {
+     "file": "audio/B2_U17_op_3_word2.mp3",
+     "script_text": "Top.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Top",
+     "transcript_xai": "Top"
+    },
+    {
+     "file": "audio/B2_U17_op_4_word3.mp3",
+     "script_text": "Hop.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Hop!",
+     "transcript_xai": "Hop"
+    },
+    {
+     "file": "audio/B2_U17_op_5_word4.mp3",
+     "script_text": "Stop.",
+     "duration_s": 0.72,
+     "transcript_whisper": "",
+     "transcript_xai": "Stop"
+    },
+    {
+     "file": "audio/B2_U17_op_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.5,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 18,
+   "family": "-ot",
+   "page": 89,
+   "words": [
+    "Pot",
+    "Hot",
+    "Dot",
+    "Knot"
+   ],
+   "pictures": [
+    "art/pot.webp",
+    "art/hot.webp",
+    "art/dot.webp",
+    "art/knot.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U18_ot_1_family.mp3",
+    "words": [
+     "audio/B2_U18_ot_2_word1.mp3",
+     "audio/B2_U18_ot_3_word2.mp3",
+     "audio/B2_U18_ot_4_word3.mp3",
+     "audio/B2_U18_ot_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U18_ot_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U18_ot_1_family.mp3",
+     "script_text": "This is the -ot family.",
+     "duration_s": 1.58,
+     "transcript_whisper": "This is the Ott family.",
+     "transcript_xai": "This is the Ott family."
+    },
+    {
+     "file": "audio/B2_U18_ot_2_word1.mp3",
+     "script_text": "Pot.",
+     "duration_s": 0.65,
+     "transcript_whisper": "pot.",
+     "transcript_xai": "Pot"
+    },
+    {
+     "file": "audio/B2_U18_ot_3_word2.mp3",
+     "script_text": "Hot.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Hot",
+     "transcript_xai": "Hot"
+    },
+    {
+     "file": "audio/B2_U18_ot_4_word3.mp3",
+     "script_text": "Dot.",
+     "duration_s": 0.6,
+     "transcript_whisper": "dot",
+     "transcript_xai": "Dot"
+    },
+    {
+     "file": "audio/B2_U18_ot_5_word4.mp3",
+     "script_text": "Knot.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Not.",
+     "transcript_xai": "Not"
+    },
+    {
+     "file": "audio/B2_U18_ot_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 19,
+   "family": "-ub",
+   "page": 94,
+   "words": [
+    "Cub",
+    "Tub",
+    "Rub",
+    "Club"
+   ],
+   "pictures": [
+    "art/cub.webp",
+    "art/tub.webp",
+    "art/rub.webp",
+    "art/club.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U19_ub_1_family.mp3",
+    "words": [
+     "audio/B2_U19_ub_2_word1.mp3",
+     "audio/B2_U19_ub_3_word2.mp3",
+     "audio/B2_U19_ub_4_word3.mp3",
+     "audio/B2_U19_ub_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U19_ub_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U19_ub_1_family.mp3",
+     "script_text": "This is the -ub family.",
+     "duration_s": 1.63,
+     "transcript_whisper": "This is the Youb family.",
+     "transcript_xai": "This is the Yube family."
+    },
+    {
+     "file": "audio/B2_U19_ub_2_word1.mp3",
+     "script_text": "Cub.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Cub",
+     "transcript_xai": "Cub"
+    },
+    {
+     "file": "audio/B2_U19_ub_3_word2.mp3",
+     "script_text": "Tub.",
+     "duration_s": 0.6,
+     "transcript_whisper": "TUB",
+     "transcript_xai": "Tub"
+    },
+    {
+     "file": "audio/B2_U19_ub_4_word3.mp3",
+     "script_text": "Rub.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Rub",
+     "transcript_xai": "Rub"
+    },
+    {
+     "file": "audio/B2_U19_ub_5_word4.mp3",
+     "script_text": "Club.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Club",
+     "transcript_xai": "Club"
+    },
+    {
+     "file": "audio/B2_U19_ub_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 20,
+   "family": "-ug",
+   "page": 99,
+   "words": [
+    "Bug",
+    "Rug",
+    "Hug",
+    "Plug"
+   ],
+   "pictures": [
+    "art/bug.webp",
+    "art/rug.webp",
+    "art/hug.webp",
+    "art/plug.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U20_ug_1_family.mp3",
+    "words": [
+     "audio/B2_U20_ug_2_word1.mp3",
+     "audio/B2_U20_ug_3_word2.mp3",
+     "audio/B2_U20_ug_4_word3.mp3",
+     "audio/B2_U20_ug_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U20_ug_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U20_ug_1_family.mp3",
+     "script_text": "This is the -ug family.",
+     "duration_s": 1.56,
+     "transcript_whisper": "This is the Ugg family.",
+     "transcript_xai": "This is the Ugg family."
+    },
+    {
+     "file": "audio/B2_U20_ug_2_word1.mp3",
+     "script_text": "Bug.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Bug",
+     "transcript_xai": "Bug"
+    },
+    {
+     "file": "audio/B2_U20_ug_3_word2.mp3",
+     "script_text": "Rug.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Rug",
+     "transcript_xai": "Rug"
+    },
+    {
+     "file": "audio/B2_U20_ug_4_word3.mp3",
+     "script_text": "Hug.",
+     "duration_s": 0.6,
+     "transcript_whisper": "HUG",
+     "transcript_xai": "Hug"
+    },
+    {
+     "file": "audio/B2_U20_ug_5_word4.mp3",
+     "script_text": "Plug.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Plug",
+     "transcript_xai": "Plug"
+    },
+    {
+     "file": "audio/B2_U20_ug_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.16,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 21,
+   "family": "-un",
+   "page": 104,
+   "words": [
+    "Sun",
+    "Run",
+    "Fun",
+    "Bun"
+   ],
+   "pictures": [
+    "art/sun.webp",
+    "art/run.webp",
+    "art/fun.webp",
+    "art/bun.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U21_un_1_family.mp3",
+    "words": [
+     "audio/B2_U21_un_2_word1.mp3",
+     "audio/B2_U21_un_3_word2.mp3",
+     "audio/B2_U21_un_4_word3.mp3",
+     "audio/B2_U21_un_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U21_un_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U21_un_1_family.mp3",
+     "script_text": "This is the -un family.",
+     "duration_s": 1.61,
+     "transcript_whisper": "This is The Un-Family.",
+     "transcript_xai": "This is the Un family."
+    },
+    {
+     "file": "audio/B2_U21_un_2_word1.mp3",
+     "script_text": "Sun.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Sun",
+     "transcript_xai": "Son"
+    },
+    {
+     "file": "audio/B2_U21_un_3_word2.mp3",
+     "script_text": "Run.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Run",
+     "transcript_xai": "Run"
+    },
+    {
+     "file": "audio/B2_U21_un_4_word3.mp3",
+     "script_text": "Fun.",
+     "duration_s": 0.67,
+     "transcript_whisper": "for the next video. Thank you for watching.",
+     "transcript_xai": "Fun"
+    },
+    {
+     "file": "audio/B2_U21_un_5_word4.mp3",
+     "script_text": "Bun.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Bye.",
+     "transcript_xai": "Bun"
+    },
+    {
+     "file": "audio/B2_U21_un_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 22,
+   "family": "-ut",
+   "page": 109,
+   "words": [
+    "Cut",
+    "Nut",
+    "Hut",
+    "Shut"
+   ],
+   "pictures": [
+    "art/cut.webp",
+    "art/nut.webp",
+    "art/hut.webp",
+    "art/shut.webp"
+   ],
+   "audio": {
+    "family": "audio/B2_U22_ut_1_family.mp3",
+    "words": [
+     "audio/B2_U22_ut_2_word1.mp3",
+     "audio/B2_U22_ut_3_word2.mp3",
+     "audio/B2_U22_ut_4_word3.mp3",
+     "audio/B2_U22_ut_5_word4.mp3"
+    ],
+    "prompt": "audio/B2_U22_ut_6_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B2_U22_ut_1_family.mp3",
+     "script_text": "This is the -ut family.",
+     "duration_s": 1.56,
+     "transcript_whisper": "This is the Ute family.",
+     "transcript_xai": "This is the Ute family."
+    },
+    {
+     "file": "audio/B2_U22_ut_2_word1.mp3",
+     "script_text": "Cut.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Cut.",
+     "transcript_xai": "Cut"
+    },
+    {
+     "file": "audio/B2_U22_ut_3_word2.mp3",
+     "script_text": "Nut.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Nut.",
+     "transcript_xai": "Nut"
+    },
+    {
+     "file": "audio/B2_U22_ut_4_word3.mp3",
+     "script_text": "Hut.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Hut.",
+     "transcript_xai": "Hut"
+    },
+    {
+     "file": "audio/B2_U22_ut_5_word4.mp3",
+     "script_text": "Shut.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Shut.",
+     "transcript_xai": "Shut"
+    },
+    {
+     "file": "audio/B2_U22_ut_6_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.42,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "file": "audio/B2_welcome.mp3",
+   "script_text": "Hi, I'm Ori. Let's play with letters.",
+   "duration_s": 2.9,
+   "source": "same Eve recording as Book 1"
+  },
+  {
+   "file": "audio/B2_nudge_gotit.mp3",
+   "script_text": "Got it!",
+   "duration_s": 0.62,
+   "source": "same Eve recording as Book 1"
+  },
+  {
+   "file": "audio/B2_nudge_nearly.mp3",
+   "script_text": "Nearly. Listen again, then try once more.",
+   "duration_s": 3.07,
+   "source": "same Eve recording as Book 1"
+  }
+ ],
+ "pictures_note": "Every word has a picture in the app, including words printed text-only in the books. art/ holds 512 px WebP with transparency.",
+ "cover_thumbnail": "book2_cover.webp",
+ "uncertain": [
+  "B2_U04_am_3_word2.mp3 (retake v2 swapped in 18 Dec 2026: Eve \"Jam, yam.\" carrier phrase, yam trimmed out by word timestamps; small whisper hears \"yam\", medium whisper and xAI STT still hear \"Yum\"; vowel closer to Jam; needs Pauline to listen)"
+ ],
+ "clip_count": 135
+}

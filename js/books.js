@@ -4,20 +4,55 @@
  */
 
 import { asset } from "./assets.js";
+import { BOOK_COPY } from "./copy.js";
 
-/** Quiet gap after the letter and after each word, so the child can echo. */
+/** Quiet gap after the lead line and after each word, so the child can echo. */
 export const PAUSE_MS = 1700;
 
 export const BOOKS = Object.freeze({
   prek: Object.freeze({
     id: "prek",
     code: "B1",
-    title: "Pre-K Book 1",
+    title: "Book 1",
     short: "Book 1",
+    kind: "letter",
     ready: true,
     unitsFile: "assets/book1/book1_units.json",
     mediaRoot: "assets/book1",
+    cover: "assets/book1/book1_cover.webp",
+    ...BOOK_COPY.prek,
   }),
+  k1: Object.freeze({
+    id: "k1",
+    code: "B2",
+    title: "Book 2",
+    short: "Book 2",
+    kind: "family",
+    ready: true,
+    unitsFile: "assets/book2/book2_units.json",
+    mediaRoot: "assets/book2",
+    cover: "assets/book2/book2_cover.webp",
+    ...BOOK_COPY.k1,
+  }),
+  k2: Object.freeze({
+    id: "k2",
+    code: "B3",
+    title: "Book 3",
+    short: "Book 3",
+    kind: "pattern",
+    ready: true,
+    unitsFile: "assets/book3/book3_units.json",
+    mediaRoot: "assets/book3",
+    cover: "assets/book3/book3_cover.webp",
+    ...BOOK_COPY.k2,
+  }),
+});
+
+export const BOOK_ALIASES = Object.freeze({
+  "2": "k1",
+  book2: "k1",
+  "3": "k2",
+  book3: "k2",
 });
 
 export function bookById(id) {
@@ -41,24 +76,44 @@ export function sharedAudio(book) {
   };
 }
 
+export function unitToken(unit) {
+  if (unit.letter) return unit.letter;
+  if (unit.family) return unit.family;
+  return unit.pattern || "";
+}
+
 export function unitAudio(book, unit) {
+  const root = book.mediaRoot;
+  if (unit.audio) {
+    const lead = unit.audio.family || unit.audio.pattern;
+    return {
+      letter: `${root}/${lead}`,
+      words: unit.words.map((word, index) => ({
+        word,
+        picture: `${root}/${unit.pictures[index]}`,
+        file: `${root}/${unit.audio.words[index]}`,
+      })),
+      prompt: `${root}/${unit.audio.prompt}`,
+      game: `${root}/${lead}`,
+    };
+  }
   const n = String(unit.unit).padStart(2, "0");
   const pair = unit.letter;
   const stem = `${book.code}_U${n}_${pair}`;
-  const root = `${book.mediaRoot}/audio`;
+  const audioRoot = `${root}/audio`;
   return {
-    letter: `${root}/${stem}_1_letter.mp3`,
+    letter: `${audioRoot}/${stem}_1_letter.mp3`,
     words: unit.words.map((word, index) => ({
       word,
-      picture: `${book.mediaRoot}/${unit.pictures[index]}`,
-      file: `${root}/${stem}_${index + 2}_word${index + 1}.mp3`,
+      picture: `${root}/${unit.pictures[index]}`,
+      file: `${audioRoot}/${stem}_${index + 2}_word${index + 1}.mp3`,
     })),
-    prompt: `${root}/${stem}_5_prompt.mp3`,
-    game: `${root}/game/${book.code}_game_find_${pair[0]}.mp3`,
+    prompt: `${audioRoot}/${stem}_5_prompt.mp3`,
+    game: `${audioRoot}/game/${book.code}_game_find_${pair[0]}.mp3`,
   };
 }
 
-/** Letter line, three words, then the invitation. Pauses sit between them. */
+/** Lead line, each word, then the invitation. Pauses sit between them. */
 export function meetSteps(book, unit) {
   const audio = unitAudio(book, unit);
   return [

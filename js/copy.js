@@ -11,7 +11,7 @@ export const UI = {
   findTab: "Find",
   unitWord: "Unit",
   play: "Play",
-  playing: "Playing",
+  playing: "Playing…",
   sayWith: "Say the words with Ori.",
   grown: "Grown-ups",
   wasClear: "Was that clear?",
@@ -23,7 +23,11 @@ export const UI = {
   stop: "Stop",
   hearSelf: "Hear myself",
   micNote: "Recording isn't available here. You can still say the words aloud together.",
-  grownCue: "Grown-up: after listening, tap",
+  grownCue: "After listening, tap",
+  chooseBook: "Choose a book",
+  pickBook: "Pick your book. Ori will read with you.",
+  books: "Books",
+  allBooks: "All books",
   listenAgain: "Listen again",
   findTitle: "Find the letter",
   findLead: "Ori says a letter. Tap the one you hear.",
@@ -52,8 +56,38 @@ export function laterMessage(bookId) {
   return UI.laterBook;
 }
 
+export const BOOK_COPY = {
+  prek: {
+    level: "Pre-K · Letters",
+    homeLead: "Tap a letter. Ori will say its name and three words.",
+    listLabel: "Letters",
+    findTitle: "Find the letter",
+    findLead: "Ori says a letter. Tap the one you hear.",
+    grownNote:
+      "Ori says the letter name, then the three words. After your child has a go, tap Got it or Nearly. The space bar plays the words. A letter key picks a tile.",
+  },
+  k1: {
+    level: "K1 · Word families",
+    homeLead: "Tap a word family. Ori will say it and four words.",
+    listLabel: "Families",
+    findTitle: "Find the word family",
+    findLead: "Ori says a word family. Tap the one you hear.",
+    grownNote:
+      "Ori says the word family, then the four train words. After your child has a go, tap Got it or Nearly. The space bar plays the words.",
+  },
+  k2: {
+    level: "K2 · Patterns",
+    homeLead: "Tap a pattern. Ori will say it and three words.",
+    listLabel: "Patterns",
+    findTitle: "Find the pattern",
+    findLead: "Ori says a pattern. Tap the one you hear.",
+    grownNote:
+      "Ori says the pattern, then the three words. After your child has a go, tap Got it or Nearly. The space bar plays the words.",
+  },
+};
+
 export function allCopy() {
-  return Object.values(UI);
+  return [...Object.values(UI), ...Object.values(BOOK_COPY).flatMap((book) => Object.values(book))];
 }
 
 export function esc(value) {

@@ -6,8 +6,9 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { BOOKS, PAUSE_MS, mediaFiles, meetSteps, sharedAudio, unitAudio } from "../js/books.js";
 import { UI, allCopy } from "../js/copy.js";
-import { buildRound, taughtFrom } from "../js/game.js";
+import { buildRound, buildTokenRound, taughtFrom } from "../js/game.js";
 import { parseLaunch, settleLaunch } from "../js/launch.js";
+import { markStar, starsFor } from "../js/stars.js";
 import { renderApp } from "../js/views.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -18,7 +19,7 @@ function renderUnit(unit) {
 }
 
 test("printed QR links open Book 1 units and the letter list", () => {
-  assert.equal(parseLaunch("").screen, "home");
+  assert.equal(parseLaunch("").screen, "picker");
   assert.equal(parseLaunch("?book=prek").screen, "home");
   assert.equal(parseLaunch("?book=PreK").screen, "home");
   for (let n = 1; n <= 26; n += 1) {
@@ -30,13 +31,56 @@ test("printed QR links open Book 1 units and the letter list", () => {
   assert.equal(legacy.screen, "unit");
   assert.equal(legacy.unitData.letter, "Bb");
   assert.equal(settleLaunch(parseLaunch("?book=prek&unit=2&play=bee"), units).unitData.unit, 2);
-  assert.equal(parseLaunch("?book=k1").screen, "later");
-  assert.equal(parseLaunch("?book=k1").message, UI.laterK1);
-  assert.equal(parseLaunch("?book=k2").message, UI.laterK2);
-  assert.equal(parseLaunch("?book=3").screen, "later");
+  assert.equal(parseLaunch("?book=k1").screen, "home");
+  assert.equal(parseLaunch("?book=k1").book, "k1");
+  assert.equal(settleLaunch(parseLaunch("?book=k1&unit=1"), [{ unit: 1, family: "-ab" }]).screen, "unit");
+  assert.equal(parseLaunch("?book=2&unit=3").book, "k1");
+  assert.equal(parseLaunch("?book=k2&unit=1").book, "k2");
+  assert.equal(parseLaunch("?book=book3&unit=4").book, "k2");
+  assert.equal(parseLaunch("?book=nope").screen, "later");
+  assert.equal(parseLaunch("?book=k2").screen, "home");
+  assert.equal(parseLaunch("?book=3").book, "k2");
   assert.equal(settleLaunch(parseLaunch("?book=prek&unit=99"), units).screen, "missing");
   assert.equal(parseLaunch("?book=prek&unit=0").screen, "missing");
   assert.equal(parseLaunch("?book=prek&unit=nope").screen, "missing");
+});
+
+test("Books 2 and 3 keep their spoken order and only use taught families", () => {
+  const book2 = JSON.parse(fs.readFileSync(path.join(root, BOOKS.k1.unitsFile), "utf8"));
+  const book3 = JSON.parse(fs.readFileSync(path.join(root, BOOKS.k2.unitsFile), "utf8"));
+  assert.equal(book2.length, 22);
+  assert.equal(book3.length, 26);
+  assert.equal(book2.length + book3.length + units.length, 74);
+  const first = meetSteps(BOOKS.k1, book2[0]);
+  assert.deepEqual(first.map((step) => step.id), ["letter", "word-0", "word-1", "word-2", "word-3", "prompt"]);
+  assert.equal(first[0].url.endsWith("B2_U01_ab_1_family.mp3"), true);
+  assert.equal(first[4].url.endsWith("B2_U01_ab_5_word4.mp3"), true);
+  const pattern = meetSteps(BOOKS.k2, book3[0]);
+  assert.equal(pattern[0].url.endsWith("B3_U01_ck_1_pattern.mp3"), true);
+  assert.equal(pattern.length, 5);
+  for (const file of [...mediaFiles(BOOKS.k1, book2), ...mediaFiles(BOOKS.k2, book3)]) {
+    assert.equal(fs.existsSync(path.join(root, file)), true, file);
+  }
+  const only = buildTokenRound(book2, 1, 0, () => 0);
+  assert.deepEqual(only.tiles.map((tile) => tile.glyph), ["-ab"]);
+  const later = buildTokenRound(book2, 4, 0, () => 0);
+  assert.equal(later.tiles.some((tile) => tile.glyph === "-am" && tile.correct), true);
+  for (const tile of later.tiles) assert.ok(["-ab", "-ad", "-ag", "-am"].includes(tile.glyph));
+  const store = { data: {}, getItem(k) { return this.data[k] || null; }, setItem(k, v) { this.data[k] = v; } };
+  markStar(store, "k1", 1);
+  markStar(store, "k1", 1);
+  markStar(store, "prek", 2);
+  assert.deepEqual(starsFor(store, "k1"), [1]);
+  assert.deepEqual(starsFor(store, "prek"), [2]);
+  const html = renderApp({ screen: "unit", unit: book2[0], units: book2, bookMeta: BOOKS.k1, stars: [1], message: "" });
+  assert.equal(html.includes("-ab"), true);
+  assert.equal(html.includes("Cab"), true);
+  assert.equal(html.includes("four train words"), true);
+  assert.equal(html.includes("Find the word family"), true);
+  const picker = renderApp({ screen: "picker", units: [], bookMeta: null, stars: [], message: "" });
+  assert.equal(picker.includes("Book 2"), true);
+  assert.equal(picker.includes("Book 3"), true);
+  assert.equal(picker.includes("data-screen=\"picker\""), true);
 });
 
 test("meet steps pause between the letter and each word", () => {
@@ -123,7 +167,8 @@ test("every unit page shows the letter, the three words, and grown-up checks", (
     assert.equal(html.includes("Say it back"), true);
     assert.equal(html.includes(">Record<"), true);
     assert.equal(html.includes("Hear myself"), true);
-    assert.equal(html.includes("Grown-up: after listening, tap"), true);
+    assert.equal(html.includes("After listening, tap"), true);
+    assert.equal(html.includes("For grown-ups"), true);
     assert.equal(html.includes('data-act="replay" hidden'), true);
     assert.equal(html.includes("Find the letter"), true);
     assert.equal(/\bme\b/i.test(html), false, html);
@@ -160,7 +205,7 @@ test("the client has no tracking, no speech capture, and relative URLs", () => {
   assert.equal(fs.existsSync(path.join(root, "server")), false);
   assert.equal(fs.existsSync(path.join(root, "audio")), false);
   assert.equal(fs.existsSync(path.join(root, "js/speech.js")), false);
-  assert.equal(Object.values(BOOKS).filter((item) => item.ready).map((item) => item.id).join(), "prek");
+  assert.equal(Object.values(BOOKS).filter((item) => item.ready).map((item) => item.id).join(), "prek,k1,k2");
 });
 
 test("every Book 1 clip and picture is on disk and in the service worker", async () => {
@@ -177,6 +222,9 @@ test("every Book 1 clip and picture is on disk and in the service worker", async
   }
 
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
+  assert.equal(sw.includes('const CACHE = "phonics-sparkle-v6"'), true);
+  assert.equal(sw.includes("skipWaiting"), true);
+  assert.equal(sw.includes("clients.claim"), true);
   const block = sw.slice(sw.indexOf("const FILES"), sw.indexOf("];"));
   const listed = [...block.matchAll(/"([^"]+)"/g)].map((match) => match[1]).filter((file) => file !== "./");
   for (const file of expected) assert.equal(listed.includes(file), true, file);

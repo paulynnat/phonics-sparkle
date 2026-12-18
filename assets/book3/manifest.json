@@ -1,0 +1,1935 @@
+{
+ "book": 3,
+ "voice": "xAI Eve",
+ "script": "PhonicsSparkle_Ori_Script_Book3_v1.md",
+ "format": "MP3 mono 24 kHz 80 kbps; silence trimmed with ~80 ms padding; gain to target -16 LUFS, peak capped at -1.5 dBFS (same processing as Book 1)",
+ "generation": "Each segment generated separately with the xAI TTS API, voice eve, language en (one clip per line, so no splitting of joined recordings was needed)",
+ "units": [
+  {
+   "unit": 1,
+   "pattern": "ck",
+   "kind": "pattern",
+   "page": 4,
+   "as_in": "duck",
+   "words": [
+    "Duck",
+    "Sock",
+    "Rock"
+   ],
+   "pictures": [
+    "art/duck.webp",
+    "art/sock.webp",
+    "art/rock.webp"
+   ],
+   "star_words": [
+    "Back",
+    "Neck",
+    "Kick"
+   ],
+   "star_pictures": [
+    "art/back.webp",
+    "art/neck.webp",
+    "art/kick.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U01_ck_1_pattern.mp3",
+    "words": [
+     "audio/B3_U01_ck_2_word1.mp3",
+     "audio/B3_U01_ck_3_word2.mp3",
+     "audio/B3_U01_ck_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U01_ck_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U01_ck_1_pattern.mp3",
+     "script_text": "The pattern is ck, as in duck.",
+     "duration_s": 2.62,
+     "transcript_whisper": "The pattern is C, K, as in duck.",
+     "transcript_xai": "The pattern is C K as in duck."
+    },
+    {
+     "file": "audio/B3_U01_ck_2_word1.mp3",
+     "script_text": "Duck.",
+     "duration_s": 0.6,
+     "transcript_whisper": "Duck.",
+     "transcript_xai": "Duck"
+    },
+    {
+     "file": "audio/B3_U01_ck_3_word2.mp3",
+     "script_text": "Sock.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Sock.",
+     "transcript_xai": "Sock"
+    },
+    {
+     "file": "audio/B3_U01_ck_4_word3.mp3",
+     "script_text": "Rock.",
+     "duration_s": 0.7,
+     "transcript_whisper": "",
+     "transcript_xai": "Rock"
+    },
+    {
+     "file": "audio/B3_U01_ck_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me? You",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 2,
+   "pattern": "sh",
+   "kind": "pattern",
+   "page": 9,
+   "as_in": "ship",
+   "words": [
+    "Fish",
+    "Shell",
+    "Ship"
+   ],
+   "pictures": [
+    "art/fish.webp",
+    "art/shell.webp",
+    "art/ship.webp"
+   ],
+   "star_words": [
+    "Shop",
+    "Shed",
+    "Dish"
+   ],
+   "star_pictures": [
+    "art/shop.webp",
+    "art/shed.webp",
+    "art/dish.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U02_sh_1_pattern.mp3",
+    "words": [
+     "audio/B3_U02_sh_2_word1.mp3",
+     "audio/B3_U02_sh_3_word2.mp3",
+     "audio/B3_U02_sh_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U02_sh_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U02_sh_1_pattern.mp3",
+     "script_text": "The pattern is sh, as in ship.",
+     "duration_s": 2.59,
+     "transcript_whisper": "The pattern is SH as in ship.",
+     "transcript_xai": "The pattern is SH as in ship."
+    },
+    {
+     "file": "audio/B3_U02_sh_2_word1.mp3",
+     "script_text": "Fish.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Fish.",
+     "transcript_xai": "Fish."
+    },
+    {
+     "file": "audio/B3_U02_sh_3_word2.mp3",
+     "script_text": "Shell.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Shell",
+     "transcript_xai": "Shell"
+    },
+    {
+     "file": "audio/B3_U02_sh_4_word3.mp3",
+     "script_text": "Ship.",
+     "duration_s": 0.67,
+     "transcript_whisper": "SHIP",
+     "transcript_xai": "Ship"
+    },
+    {
+     "file": "audio/B3_U02_sh_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.28,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 3,
+   "pattern": "ch",
+   "kind": "pattern",
+   "page": 14,
+   "as_in": "chips",
+   "words": [
+    "Chips",
+    "Chin",
+    "Chick"
+   ],
+   "pictures": [
+    "art/chips.webp",
+    "art/chin.webp",
+    "art/chick.webp"
+   ],
+   "star_words": [
+    "Rich",
+    "Much",
+    "Chat"
+   ],
+   "star_pictures": [
+    "art/rich.webp",
+    "art/much.webp",
+    "art/chat.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U03_ch_1_pattern.mp3",
+    "words": [
+     "audio/B3_U03_ch_2_word1.mp3",
+     "audio/B3_U03_ch_3_word2.mp3",
+     "audio/B3_U03_ch_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U03_ch_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U03_ch_1_pattern.mp3",
+     "script_text": "The pattern is ch, as in chips.",
+     "duration_s": 2.59,
+     "transcript_whisper": "The pattern is CH, as in chips.",
+     "transcript_xai": "The pattern is CH, as in chips."
+    },
+    {
+     "file": "audio/B3_U03_ch_2_word1.mp3",
+     "script_text": "Chips.",
+     "duration_s": 0.74,
+     "transcript_whisper": "The",
+     "transcript_xai": "Chips"
+    },
+    {
+     "file": "audio/B3_U03_ch_3_word2.mp3",
+     "script_text": "Chin.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Cheers!",
+     "transcript_xai": "Chin"
+    },
+    {
+     "file": "audio/B3_U03_ch_4_word3.mp3",
+     "script_text": "Chick.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Chick (small); Check (medium)",
+     "transcript_xai": "Check",
+     "retake": "retake v2 swapped in 18 Dec 2026: Eve \"The chick.\" carrier phrase, chick trimmed out by word timestamps; xAI STT and small whisper hear \"Chick\", medium whisper hears \"Check\"; needs Pauline to listen"
+    },
+    {
+     "file": "audio/B3_U03_ch_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 4,
+   "pattern": "th",
+   "kind": "pattern",
+   "page": 19,
+   "as_in": "moth",
+   "words": [
+    "Moth",
+    "Bath",
+    "Thin"
+   ],
+   "pictures": [
+    "art/moth.webp",
+    "art/bath.webp",
+    "art/thin.webp"
+   ],
+   "star_words": [
+    "With",
+    "Then",
+    "Thick"
+   ],
+   "star_pictures": [
+    "art/with.webp",
+    "art/then.webp",
+    "art/thick.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U04_th_1_pattern.mp3",
+    "words": [
+     "audio/B3_U04_th_2_word1.mp3",
+     "audio/B3_U04_th_3_word2.mp3",
+     "audio/B3_U04_th_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U04_th_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U04_th_1_pattern.mp3",
+     "script_text": "The pattern is th, as in moth.",
+     "duration_s": 2.4,
+     "transcript_whisper": "The pattern is th, as in moth.",
+     "transcript_xai": "The pattern is T H as in moth"
+    },
+    {
+     "file": "audio/B3_U04_th_2_word1.mp3",
+     "script_text": "Moth.",
+     "duration_s": 0.74,
+     "transcript_whisper": "Moth",
+     "transcript_xai": "Moth"
+    },
+    {
+     "file": "audio/B3_U04_th_3_word2.mp3",
+     "script_text": "Bath.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Bath.",
+     "transcript_xai": "Bath"
+    },
+    {
+     "file": "audio/B3_U04_th_4_word3.mp3",
+     "script_text": "Thin.",
+     "duration_s": 0.67,
+     "transcript_whisper": "thin",
+     "transcript_xai": "Thin"
+    },
+    {
+     "file": "audio/B3_U04_th_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.5,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 5,
+   "pattern": "wh",
+   "kind": "pattern",
+   "page": 24,
+   "as_in": "whisk",
+   "words": [
+    "Whisk",
+    "Wheel",
+    "Whale"
+   ],
+   "pictures": [
+    "art/whisk.webp",
+    "art/wheel.webp",
+    "art/whale.webp"
+   ],
+   "star_words": [
+    "Whip",
+    "White",
+    "Whizz"
+   ],
+   "star_pictures": [
+    "art/whip.webp",
+    "art/white.webp",
+    "art/whizz.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U05_wh_1_pattern.mp3",
+    "words": [
+     "audio/B3_U05_wh_2_word1.mp3",
+     "audio/B3_U05_wh_3_word2.mp3",
+     "audio/B3_U05_wh_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U05_wh_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U05_wh_1_pattern.mp3",
+     "script_text": "The pattern is wh, as in whisk.",
+     "duration_s": 2.76,
+     "transcript_whisper": "The pattern is wh, as in whisk.",
+     "transcript_xai": "The pattern is WH as in whisk."
+    },
+    {
+     "file": "audio/B3_U05_wh_2_word1.mp3",
+     "script_text": "Whisk.",
+     "duration_s": 0.74,
+     "transcript_whisper": "WISC",
+     "transcript_xai": "Whisk"
+    },
+    {
+     "file": "audio/B3_U05_wh_3_word2.mp3",
+     "script_text": "Wheel.",
+     "duration_s": 0.67,
+     "transcript_whisper": "wheel.",
+     "transcript_xai": "Wheel"
+    },
+    {
+     "file": "audio/B3_U05_wh_4_word3.mp3",
+     "script_text": "Whale.",
+     "duration_s": 0.7,
+     "transcript_whisper": "whale",
+     "transcript_xai": "Whale"
+    },
+    {
+     "file": "audio/B3_U05_wh_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 6,
+   "pattern": "ng",
+   "kind": "pattern",
+   "page": 29,
+   "as_in": "ring",
+   "words": [
+    "Ring",
+    "King",
+    "Swing"
+   ],
+   "pictures": [
+    "art/ring.webp",
+    "art/king.webp",
+    "art/swing.webp"
+   ],
+   "star_words": [
+    "Song",
+    "Long",
+    "Bang"
+   ],
+   "star_pictures": [
+    "art/song.webp",
+    "art/long.webp",
+    "art/bang.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U06_ng_1_pattern.mp3",
+    "words": [
+     "audio/B3_U06_ng_2_word1.mp3",
+     "audio/B3_U06_ng_3_word2.mp3",
+     "audio/B3_U06_ng_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U06_ng_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U06_ng_1_pattern.mp3",
+     "script_text": "The pattern is ng, as in ring.",
+     "duration_s": 2.57,
+     "transcript_whisper": "The pattern is G, as in ring.",
+     "transcript_xai": "The pattern is NG as in ring."
+    },
+    {
+     "file": "audio/B3_U06_ng_2_word1.mp3",
+     "script_text": "Ring.",
+     "duration_s": 0.65,
+     "transcript_whisper": "ring",
+     "transcript_xai": "Ring"
+    },
+    {
+     "file": "audio/B3_U06_ng_3_word2.mp3",
+     "script_text": "King.",
+     "duration_s": 0.67,
+     "transcript_whisper": "King.",
+     "transcript_xai": "King"
+    },
+    {
+     "file": "audio/B3_U06_ng_4_word3.mp3",
+     "script_text": "Swing.",
+     "duration_s": 0.74,
+     "transcript_whisper": "Swing",
+     "transcript_xai": "Swing"
+    },
+    {
+     "file": "audio/B3_U06_ng_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 7,
+   "pattern": "bl",
+   "kind": "blend",
+   "page": 34,
+   "as_in": "blob",
+   "words": [
+    "Blob",
+    "Blimp",
+    "Block"
+   ],
+   "pictures": [
+    "art/blob.webp",
+    "art/blimp.webp",
+    "art/block.webp"
+   ],
+   "star_words": [
+    "Black",
+    "Blot",
+    "Blend"
+   ],
+   "star_pictures": [
+    "art/black.webp",
+    "art/blot.webp",
+    "art/blend.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U07_bl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U07_bl_2_word1.mp3",
+     "audio/B3_U07_bl_3_word2.mp3",
+     "audio/B3_U07_bl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U07_bl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U07_bl_1_pattern.mp3",
+     "script_text": "bl is a blend, as in blob.",
+     "duration_s": 2.33,
+     "transcript_whisper": "BL is a blend, as in blob.",
+     "transcript_xai": "BL is a blend, as in blob."
+    },
+    {
+     "file": "audio/B3_U07_bl_2_word1.mp3",
+     "script_text": "Blob.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Blob.",
+     "transcript_xai": "Blob"
+    },
+    {
+     "file": "audio/B3_U07_bl_3_word2.mp3",
+     "script_text": "Blimp.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Blimp.",
+     "transcript_xai": "Blimp"
+    },
+    {
+     "file": "audio/B3_U07_bl_4_word3.mp3",
+     "script_text": "Block.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Block",
+     "transcript_xai": "Block"
+    },
+    {
+     "file": "audio/B3_U07_bl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 8,
+   "pattern": "cl",
+   "kind": "blend",
+   "page": 39,
+   "as_in": "clap",
+   "words": [
+    "Clap",
+    "Clock",
+    "Clam"
+   ],
+   "pictures": [
+    "art/clap.webp",
+    "art/clock.webp",
+    "art/clam.webp"
+   ],
+   "star_words": [
+    "Clip",
+    "Clog",
+    "Club"
+   ],
+   "star_pictures": [
+    "art/clip.webp",
+    "art/clog.webp",
+    "art/club.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U08_cl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U08_cl_2_word1.mp3",
+     "audio/B3_U08_cl_3_word2.mp3",
+     "audio/B3_U08_cl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U08_cl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U08_cl_1_pattern.mp3",
+     "script_text": "cl is a blend, as in clap.",
+     "duration_s": 2.64,
+     "transcript_whisper": "CL is a blend, as in clap.",
+     "transcript_xai": "CL is a blend, as in clap."
+    },
+    {
+     "file": "audio/B3_U08_cl_2_word1.mp3",
+     "script_text": "Clap.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Clap.",
+     "transcript_xai": "Clap"
+    },
+    {
+     "file": "audio/B3_U08_cl_3_word2.mp3",
+     "script_text": "Clock.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Clock",
+     "transcript_xai": "Clock"
+    },
+    {
+     "file": "audio/B3_U08_cl_4_word3.mp3",
+     "script_text": "Clam.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Clam",
+     "transcript_xai": "Clem",
+     "retake": "retake (clam) swapped in 18 Dec 2026; small whisper hears \"Clam\", medium hears \"Clem\""
+    },
+    {
+     "file": "audio/B3_U08_cl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 9,
+   "pattern": "fl",
+   "kind": "blend",
+   "page": 44,
+   "as_in": "flag",
+   "words": [
+    "Flag",
+    "Flower",
+    "Flip"
+   ],
+   "pictures": [
+    "art/flag.webp",
+    "art/flower.webp",
+    "art/flip.webp"
+   ],
+   "star_words": [
+    "Flat",
+    "Flop",
+    "Fleck"
+   ],
+   "star_pictures": [
+    "art/flat.webp",
+    "art/flop.webp",
+    "art/fleck.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U09_fl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U09_fl_2_word1.mp3",
+     "audio/B3_U09_fl_3_word2.mp3",
+     "audio/B3_U09_fl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U09_fl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U09_fl_1_pattern.mp3",
+     "script_text": "fl is a blend, as in flag.",
+     "duration_s": 2.59,
+     "transcript_whisper": "FL is a blend, as in flag.",
+     "transcript_xai": "FL is a blend, as in flag."
+    },
+    {
+     "file": "audio/B3_U09_fl_2_word1.mp3",
+     "script_text": "Flag.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Flag.",
+     "transcript_xai": "Flag"
+    },
+    {
+     "file": "audio/B3_U09_fl_3_word2.mp3",
+     "script_text": "Flower.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Flower",
+     "transcript_xai": "Flower"
+    },
+    {
+     "file": "audio/B3_U09_fl_4_word3.mp3",
+     "script_text": "Flip.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Flip.",
+     "transcript_xai": "Flip"
+    },
+    {
+     "file": "audio/B3_U09_fl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 10,
+   "pattern": "gl",
+   "kind": "blend",
+   "page": 49,
+   "as_in": "glass",
+   "words": [
+    "Glass",
+    "Glove",
+    "Glum"
+   ],
+   "pictures": [
+    "art/glass.webp",
+    "art/glove.webp",
+    "art/glum.webp"
+   ],
+   "star_words": [
+    "Glad",
+    "Gloss",
+    "Glint"
+   ],
+   "star_pictures": [
+    "art/glad.webp",
+    "art/gloss.webp",
+    "art/glint.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U10_gl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U10_gl_2_word1.mp3",
+     "audio/B3_U10_gl_3_word2.mp3",
+     "audio/B3_U10_gl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U10_gl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U10_gl_1_pattern.mp3",
+     "script_text": "gl is a blend, as in glass.",
+     "duration_s": 2.69,
+     "transcript_whisper": "GL is a blend, as in glass.",
+     "transcript_xai": "GL is a blend, as in glass."
+    },
+    {
+     "file": "audio/B3_U10_gl_2_word1.mp3",
+     "script_text": "Glass.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Glass",
+     "transcript_xai": "Glass"
+    },
+    {
+     "file": "audio/B3_U10_gl_3_word2.mp3",
+     "script_text": "Glove.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Glove",
+     "transcript_xai": "Glove"
+    },
+    {
+     "file": "audio/B3_U10_gl_4_word3.mp3",
+     "script_text": "Glum.",
+     "duration_s": 0.77,
+     "transcript_whisper": "glum",
+     "transcript_xai": "Glum"
+    },
+    {
+     "file": "audio/B3_U10_gl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 11,
+   "pattern": "pl",
+   "kind": "blend",
+   "page": 54,
+   "as_in": "plum",
+   "words": [
+    "Plum",
+    "Plug",
+    "Plant"
+   ],
+   "pictures": [
+    "art/plum.webp",
+    "art/plug.webp",
+    "art/plant.webp"
+   ],
+   "star_words": [
+    "Plan",
+    "Plod",
+    "Plop"
+   ],
+   "star_pictures": [
+    "art/plan.webp",
+    "art/plod.webp",
+    "art/plop.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U11_pl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U11_pl_2_word1.mp3",
+     "audio/B3_U11_pl_3_word2.mp3",
+     "audio/B3_U11_pl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U11_pl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U11_pl_1_pattern.mp3",
+     "script_text": "pl is a blend, as in plum.",
+     "duration_s": 2.4,
+     "transcript_whisper": "PL is a blend, as in plumb.",
+     "transcript_xai": "PL is a blend, as in plum."
+    },
+    {
+     "file": "audio/B3_U11_pl_2_word1.mp3",
+     "script_text": "Plum.",
+     "duration_s": 0.7,
+     "transcript_whisper": "plumb",
+     "transcript_xai": "Plum"
+    },
+    {
+     "file": "audio/B3_U11_pl_3_word2.mp3",
+     "script_text": "Plug.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Plug",
+     "transcript_xai": "Plug"
+    },
+    {
+     "file": "audio/B3_U11_pl_4_word3.mp3",
+     "script_text": "Plant.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Plant",
+     "transcript_xai": "Plant"
+    },
+    {
+     "file": "audio/B3_U11_pl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.21,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 12,
+   "pattern": "sl",
+   "kind": "blend",
+   "page": 59,
+   "as_in": "sled",
+   "words": [
+    "Sled",
+    "Slug",
+    "Slide"
+   ],
+   "pictures": [
+    "art/sled.webp",
+    "art/slug.webp",
+    "art/slide.webp"
+   ],
+   "star_words": [
+    "Slim",
+    "Slip",
+    "Slot"
+   ],
+   "star_pictures": [
+    "art/slim.webp",
+    "art/slip.webp",
+    "art/slot.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U12_sl_1_pattern.mp3",
+    "words": [
+     "audio/B3_U12_sl_2_word1.mp3",
+     "audio/B3_U12_sl_3_word2.mp3",
+     "audio/B3_U12_sl_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U12_sl_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U12_sl_1_pattern.mp3",
+     "script_text": "sl is a blend, as in sled.",
+     "duration_s": 2.59,
+     "transcript_whisper": "SL is a blend, as in sled.",
+     "transcript_xai": "SL is a blend, as in sled."
+    },
+    {
+     "file": "audio/B3_U12_sl_2_word1.mp3",
+     "script_text": "Sled.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Sled",
+     "transcript_xai": "Sled"
+    },
+    {
+     "file": "audio/B3_U12_sl_3_word2.mp3",
+     "script_text": "Slug.",
+     "duration_s": 0.72,
+     "transcript_whisper": "slug",
+     "transcript_xai": "Slug"
+    },
+    {
+     "file": "audio/B3_U12_sl_4_word3.mp3",
+     "script_text": "Slide.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Slide",
+     "transcript_xai": "Slide"
+    },
+    {
+     "file": "audio/B3_U12_sl_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.5,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 13,
+   "pattern": "br",
+   "kind": "blend",
+   "page": 64,
+   "as_in": "brush",
+   "words": [
+    "Brush",
+    "Brick",
+    "Bran"
+   ],
+   "pictures": [
+    "art/brush.webp",
+    "art/brick.webp",
+    "art/bran.webp"
+   ],
+   "star_words": [
+    "Bring",
+    "Brisk",
+    "Brim"
+   ],
+   "star_pictures": [
+    "art/bring.webp",
+    "art/brisk.webp",
+    "art/brim.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U13_br_1_pattern.mp3",
+    "words": [
+     "audio/B3_U13_br_2_word1.mp3",
+     "audio/B3_U13_br_3_word2.mp3",
+     "audio/B3_U13_br_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U13_br_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U13_br_1_pattern.mp3",
+     "script_text": "br is a blend, as in brush.",
+     "duration_s": 2.66,
+     "transcript_whisper": "B R is a blend, as in brush.",
+     "transcript_xai": "BR is a blend, as in brush."
+    },
+    {
+     "file": "audio/B3_U13_br_2_word1.mp3",
+     "script_text": "Brush.",
+     "duration_s": 0.67,
+     "transcript_whisper": "brush.",
+     "transcript_xai": "Brush"
+    },
+    {
+     "file": "audio/B3_U13_br_3_word2.mp3",
+     "script_text": "Brick.",
+     "duration_s": 0.72,
+     "transcript_whisper": "BRICK",
+     "transcript_xai": "Brick"
+    },
+    {
+     "file": "audio/B3_U13_br_4_word3.mp3",
+     "script_text": "Bran.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Bren",
+     "transcript_xai": "Bren",
+     "retake": "retake (bran) swapped in 18 Dec 2026; medium whisper now hears \"Bran\""
+    },
+    {
+     "file": "audio/B3_U13_br_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.45,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 14,
+   "pattern": "cr",
+   "kind": "blend",
+   "page": 69,
+   "as_in": "crab",
+   "words": [
+    "Crab",
+    "Crown",
+    "Crisps"
+   ],
+   "pictures": [
+    "art/crab.webp",
+    "art/crown.webp",
+    "art/crisps.webp"
+   ],
+   "star_words": [
+    "Cram",
+    "Crop",
+    "Crib"
+   ],
+   "star_pictures": [
+    "art/cram.webp",
+    "art/crop.webp",
+    "art/crib.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U14_cr_1_pattern.mp3",
+    "words": [
+     "audio/B3_U14_cr_2_word1.mp3",
+     "audio/B3_U14_cr_3_word2.mp3",
+     "audio/B3_U14_cr_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U14_cr_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U14_cr_1_pattern.mp3",
+     "script_text": "cr is a blend, as in crab.",
+     "duration_s": 2.64,
+     "transcript_whisper": "CR is a blend, as in crab.",
+     "transcript_xai": "CR is a blend, as in crab."
+    },
+    {
+     "file": "audio/B3_U14_cr_2_word1.mp3",
+     "script_text": "Crab.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Crab",
+     "transcript_xai": "Crab"
+    },
+    {
+     "file": "audio/B3_U14_cr_3_word2.mp3",
+     "script_text": "Crown.",
+     "duration_s": 0.79,
+     "transcript_whisper": "Crown",
+     "transcript_xai": "Crown"
+    },
+    {
+     "file": "audio/B3_U14_cr_4_word3.mp3",
+     "script_text": "Crisps.",
+     "duration_s": 0.89,
+     "transcript_whisper": "Crisps",
+     "transcript_xai": "Crisps"
+    },
+    {
+     "file": "audio/B3_U14_cr_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.54,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 15,
+   "pattern": "fr",
+   "kind": "blend",
+   "page": 74,
+   "as_in": "frog",
+   "words": [
+    "Frog",
+    "Fruit",
+    "Fresh"
+   ],
+   "pictures": [
+    "art/frog.webp",
+    "art/fruit.webp",
+    "art/fresh.webp"
+   ],
+   "star_words": [
+    "Frost",
+    "Frill",
+    "Frock"
+   ],
+   "star_pictures": [
+    "art/frost.webp",
+    "art/frill.webp",
+    "art/frock.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U15_fr_1_pattern.mp3",
+    "words": [
+     "audio/B3_U15_fr_2_word1.mp3",
+     "audio/B3_U15_fr_3_word2.mp3",
+     "audio/B3_U15_fr_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U15_fr_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U15_fr_1_pattern.mp3",
+     "script_text": "fr is a blend, as in frog.",
+     "duration_s": 2.62,
+     "transcript_whisper": "FR is a blend, as in frog.",
+     "transcript_xai": "FR is a blend, as in frog."
+    },
+    {
+     "file": "audio/B3_U15_fr_2_word1.mp3",
+     "script_text": "Frog.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Frog",
+     "transcript_xai": "Frog"
+    },
+    {
+     "file": "audio/B3_U15_fr_3_word2.mp3",
+     "script_text": "Fruit.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Fruit",
+     "transcript_xai": "Fruit"
+    },
+    {
+     "file": "audio/B3_U15_fr_4_word3.mp3",
+     "script_text": "Fresh.",
+     "duration_s": 0.74,
+     "transcript_whisper": "Fresh",
+     "transcript_xai": "Fresh"
+    },
+    {
+     "file": "audio/B3_U15_fr_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 16,
+   "pattern": "gr",
+   "kind": "blend",
+   "page": 79,
+   "as_in": "grass",
+   "words": [
+    "Grass",
+    "Grapes",
+    "Grin"
+   ],
+   "pictures": [
+    "art/grass.webp",
+    "art/grapes.webp",
+    "art/grin.webp"
+   ],
+   "star_words": [
+    "Grab",
+    "Grip",
+    "Grunt"
+   ],
+   "star_pictures": [
+    "art/grab.webp",
+    "art/grip.webp",
+    "art/grunt.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U16_gr_1_pattern.mp3",
+    "words": [
+     "audio/B3_U16_gr_2_word1.mp3",
+     "audio/B3_U16_gr_3_word2.mp3",
+     "audio/B3_U16_gr_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U16_gr_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U16_gr_1_pattern.mp3",
+     "script_text": "gr is a blend, as in grass.",
+     "duration_s": 2.69,
+     "transcript_whisper": "GR is a blend, as in grass.",
+     "transcript_xai": "GR is a blend, as in grass."
+    },
+    {
+     "file": "audio/B3_U16_gr_2_word1.mp3",
+     "script_text": "Grass.",
+     "duration_s": 0.79,
+     "transcript_whisper": "Grass",
+     "transcript_xai": "Grass"
+    },
+    {
+     "file": "audio/B3_U16_gr_3_word2.mp3",
+     "script_text": "Grapes.",
+     "duration_s": 0.82,
+     "transcript_whisper": "Grapes.",
+     "transcript_xai": "Grapes"
+    },
+    {
+     "file": "audio/B3_U16_gr_4_word3.mp3",
+     "script_text": "Grin.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Grin",
+     "transcript_xai": "Grin"
+    },
+    {
+     "file": "audio/B3_U16_gr_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.11,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 17,
+   "pattern": "pr",
+   "kind": "blend",
+   "page": 84,
+   "as_in": "pram",
+   "words": [
+    "Pram",
+    "Present",
+    "Prince"
+   ],
+   "pictures": [
+    "art/pram.webp",
+    "art/present.webp",
+    "art/prince.webp"
+   ],
+   "star_words": [
+    "Prop",
+    "Prod",
+    "Prim"
+   ],
+   "star_pictures": [
+    "art/prop.webp",
+    "art/prod.webp",
+    "art/prim.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U17_pr_1_pattern.mp3",
+    "words": [
+     "audio/B3_U17_pr_2_word1.mp3",
+     "audio/B3_U17_pr_3_word2.mp3",
+     "audio/B3_U17_pr_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U17_pr_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U17_pr_1_pattern.mp3",
+     "script_text": "pr is a blend, as in pram.",
+     "duration_s": 2.76,
+     "transcript_whisper": "PR is a blend, as in PRAM.",
+     "transcript_xai": "PR is a blend, as in pram."
+    },
+    {
+     "file": "audio/B3_U17_pr_2_word1.mp3",
+     "script_text": "Pram.",
+     "duration_s": 0.7,
+     "transcript_whisper": "PRAM (medium); PROM (small)",
+     "transcript_xai": "Pram",
+     "retake": "retake v2 swapped in 18 Dec 2026: Eve \"The pram.\" carrier phrase, pram trimmed out by word timestamps; xAI STT hears \"Pram\", medium whisper \"PRAM\", small whisper \"PROM\"; needs Pauline to listen"
+    },
+    {
+     "file": "audio/B3_U17_pr_3_word2.mp3",
+     "script_text": "Present.",
+     "duration_s": 0.77,
+     "transcript_whisper": "present.",
+     "transcript_xai": "Present"
+    },
+    {
+     "file": "audio/B3_U17_pr_4_word3.mp3",
+     "script_text": "Prince.",
+     "duration_s": 0.72,
+     "transcript_whisper": "PRINCE.",
+     "transcript_xai": "Prince"
+    },
+    {
+     "file": "audio/B3_U17_pr_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.21,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 18,
+   "pattern": "tr",
+   "kind": "blend",
+   "page": 89,
+   "as_in": "truck",
+   "words": [
+    "Truck",
+    "Tree",
+    "Train"
+   ],
+   "pictures": [
+    "art/truck.webp",
+    "art/tree.webp",
+    "art/train.webp"
+   ],
+   "star_words": [
+    "Trip",
+    "Trot",
+    "Trunk"
+   ],
+   "star_pictures": [
+    "art/trip.webp",
+    "art/trot.webp",
+    "art/trunk.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U18_tr_1_pattern.mp3",
+    "words": [
+     "audio/B3_U18_tr_2_word1.mp3",
+     "audio/B3_U18_tr_3_word2.mp3",
+     "audio/B3_U18_tr_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U18_tr_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U18_tr_1_pattern.mp3",
+     "script_text": "tr is a blend, as in truck.",
+     "duration_s": 2.52,
+     "transcript_whisper": "TR is a blend, as in truck.",
+     "transcript_xai": "TR is a blend, as in truck."
+    },
+    {
+     "file": "audio/B3_U18_tr_2_word1.mp3",
+     "script_text": "Truck.",
+     "duration_s": 0.67,
+     "transcript_whisper": "truck.",
+     "transcript_xai": "Truck"
+    },
+    {
+     "file": "audio/B3_U18_tr_3_word2.mp3",
+     "script_text": "Tree.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Tree",
+     "transcript_xai": "Tree"
+    },
+    {
+     "file": "audio/B3_U18_tr_4_word3.mp3",
+     "script_text": "Train.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Train.",
+     "transcript_xai": "Train"
+    },
+    {
+     "file": "audio/B3_U18_tr_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.18,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 19,
+   "pattern": "ai",
+   "kind": "pattern",
+   "page": 94,
+   "as_in": "rain",
+   "words": [
+    "Rain",
+    "Snail",
+    "Train"
+   ],
+   "pictures": [
+    "art/rain.webp",
+    "art/snail.webp",
+    "art/train.webp"
+   ],
+   "star_words": [
+    "Paint",
+    "Wait",
+    "Mail"
+   ],
+   "star_pictures": [
+    "art/paint.webp",
+    "art/wait.webp",
+    "art/mail.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U19_ai_1_pattern.mp3",
+    "words": [
+     "audio/B3_U19_ai_2_word1.mp3",
+     "audio/B3_U19_ai_3_word2.mp3",
+     "audio/B3_U19_ai_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U19_ai_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U19_ai_1_pattern.mp3",
+     "script_text": "The pattern is ai, as in rain.",
+     "duration_s": 2.59,
+     "transcript_whisper": "The pattern is AI, as in rain.",
+     "transcript_xai": "The pattern is AI, as in rain."
+    },
+    {
+     "file": "audio/B3_U19_ai_2_word1.mp3",
+     "script_text": "Rain.",
+     "duration_s": 0.77,
+     "transcript_whisper": "RAIN",
+     "transcript_xai": "Rain"
+    },
+    {
+     "file": "audio/B3_U19_ai_3_word2.mp3",
+     "script_text": "Snail.",
+     "duration_s": 0.82,
+     "transcript_whisper": "Snail",
+     "transcript_xai": "Snail"
+    },
+    {
+     "file": "audio/B3_U19_ai_4_word3.mp3",
+     "script_text": "Train.",
+     "duration_s": 0.72,
+     "transcript_whisper": "Train.",
+     "transcript_xai": "Train"
+    },
+    {
+     "file": "audio/B3_U19_ai_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 20,
+   "pattern": "ee",
+   "kind": "pattern",
+   "page": 99,
+   "as_in": "bee",
+   "words": [
+    "Bee",
+    "Sheep",
+    "Tree"
+   ],
+   "pictures": [
+    "art/bee.webp",
+    "art/sheep.webp",
+    "art/tree.webp"
+   ],
+   "star_words": [
+    "Feet",
+    "See",
+    "Week"
+   ],
+   "star_pictures": [
+    "art/feet.webp",
+    "art/see.webp",
+    "art/week.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U20_ee_1_pattern.mp3",
+    "words": [
+     "audio/B3_U20_ee_2_word1.mp3",
+     "audio/B3_U20_ee_3_word2.mp3",
+     "audio/B3_U20_ee_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U20_ee_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U20_ee_1_pattern.mp3",
+     "script_text": "The pattern is ee, as in bee.",
+     "duration_s": 2.57,
+     "transcript_whisper": "The pattern is EE, as in B.",
+     "transcript_xai": "The pattern is EE as in bee."
+    },
+    {
+     "file": "audio/B3_U20_ee_2_word1.mp3",
+     "script_text": "Bee.",
+     "duration_s": 0.62,
+     "transcript_whisper": "B",
+     "transcript_xai": "B"
+    },
+    {
+     "file": "audio/B3_U20_ee_3_word2.mp3",
+     "script_text": "Sheep.",
+     "duration_s": 0.72,
+     "transcript_whisper": "sheep.",
+     "transcript_xai": "Sheep"
+    },
+    {
+     "file": "audio/B3_U20_ee_4_word3.mp3",
+     "script_text": "Tree.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Tree",
+     "transcript_xai": "Tree"
+    },
+    {
+     "file": "audio/B3_U20_ee_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.23,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 21,
+   "pattern": "ea",
+   "kind": "pattern",
+   "page": 104,
+   "as_in": "leaf",
+   "words": [
+    "Leaf",
+    "Meat",
+    "Tea"
+   ],
+   "pictures": [
+    "art/leaf.webp",
+    "art/meat.webp",
+    "art/tea.webp"
+   ],
+   "star_words": [
+    "Eat",
+    "Sea",
+    "Bean"
+   ],
+   "star_pictures": [
+    "art/eat.webp",
+    "art/sea.webp",
+    "art/bean.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U21_ea_1_pattern.mp3",
+    "words": [
+     "audio/B3_U21_ea_2_word1.mp3",
+     "audio/B3_U21_ea_3_word2.mp3",
+     "audio/B3_U21_ea_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U21_ea_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U21_ea_1_pattern.mp3",
+     "script_text": "The pattern is ea, as in leaf.",
+     "duration_s": 2.57,
+     "transcript_whisper": "The pattern is EA, as in leaf.",
+     "transcript_xai": "The pattern is E A, as in leaf."
+    },
+    {
+     "file": "audio/B3_U21_ea_2_word1.mp3",
+     "script_text": "Leaf.",
+     "duration_s": 0.67,
+     "transcript_whisper": "LEAF",
+     "transcript_xai": "Leaf"
+    },
+    {
+     "file": "audio/B3_U21_ea_3_word2.mp3",
+     "script_text": "Meat.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Meet.",
+     "transcript_xai": "Meet"
+    },
+    {
+     "file": "audio/B3_U21_ea_4_word3.mp3",
+     "script_text": "Tea.",
+     "duration_s": 0.6,
+     "transcript_whisper": "T",
+     "transcript_xai": "T"
+    },
+    {
+     "file": "audio/B3_U21_ea_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 22,
+   "pattern": "igh",
+   "kind": "pattern",
+   "page": 109,
+   "as_in": "light",
+   "words": [
+    "High",
+    "Light",
+    "Night"
+   ],
+   "pictures": [
+    "art/high.webp",
+    "art/light.webp",
+    "art/night.webp"
+   ],
+   "star_words": [
+    "Sigh",
+    "Bright",
+    "Tight"
+   ],
+   "star_pictures": [
+    "art/sigh.webp",
+    "art/bright.webp",
+    "art/tight.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U22_igh_1_pattern.mp3",
+    "words": [
+     "audio/B3_U22_igh_2_word1.mp3",
+     "audio/B3_U22_igh_3_word2.mp3",
+     "audio/B3_U22_igh_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U22_igh_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U22_igh_1_pattern.mp3",
+     "script_text": "The pattern is igh, as in light.",
+     "duration_s": 2.98,
+     "transcript_whisper": "The pattern is IGH, as in light.",
+     "transcript_xai": "The pattern is IGH, as in light."
+    },
+    {
+     "file": "audio/B3_U22_igh_2_word1.mp3",
+     "script_text": "High.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Hi.",
+     "transcript_xai": "Hi"
+    },
+    {
+     "file": "audio/B3_U22_igh_3_word2.mp3",
+     "script_text": "Light.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Light",
+     "transcript_xai": "Light"
+    },
+    {
+     "file": "audio/B3_U22_igh_4_word3.mp3",
+     "script_text": "Night.",
+     "duration_s": 0.67,
+     "transcript_whisper": "Night",
+     "transcript_xai": "Night"
+    },
+    {
+     "file": "audio/B3_U22_igh_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.52,
+     "transcript_whisper": "Now, can you say...",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 23,
+   "pattern": "ie",
+   "kind": "pattern",
+   "page": 114,
+   "as_in": "pie",
+   "words": [
+    "Pie",
+    "Tie",
+    "Flies"
+   ],
+   "pictures": [
+    "art/pie.webp",
+    "art/tie.webp",
+    "art/flies.webp"
+   ],
+   "star_words": [
+    "Tried",
+    "Fried"
+   ],
+   "star_pictures": [
+    "art/tried.webp",
+    "art/fried.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U23_ie_1_pattern.mp3",
+    "words": [
+     "audio/B3_U23_ie_2_word1.mp3",
+     "audio/B3_U23_ie_3_word2.mp3",
+     "audio/B3_U23_ie_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U23_ie_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U23_ie_1_pattern.mp3",
+     "script_text": "The pattern is ie, as in pie.",
+     "duration_s": 2.52,
+     "transcript_whisper": "The pattern is i.e. as in pi.",
+     "transcript_xai": "The pattern is IE, as in pie."
+    },
+    {
+     "file": "audio/B3_U23_ie_2_word1.mp3",
+     "script_text": "Pie.",
+     "duration_s": 0.67,
+     "transcript_whisper": "pie",
+     "transcript_xai": "Pi"
+    },
+    {
+     "file": "audio/B3_U23_ie_3_word2.mp3",
+     "script_text": "Tie.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Tie.",
+     "transcript_xai": "Thai"
+    },
+    {
+     "file": "audio/B3_U23_ie_4_word3.mp3",
+     "script_text": "Flies.",
+     "duration_s": 0.84,
+     "transcript_whisper": "Flies",
+     "transcript_xai": "Flies"
+    },
+    {
+     "file": "audio/B3_U23_ie_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 24,
+   "pattern": "oa",
+   "kind": "pattern",
+   "page": 119,
+   "as_in": "boat",
+   "words": [
+    "Boat",
+    "Coat",
+    "Float"
+   ],
+   "pictures": [
+    "art/boat.webp",
+    "art/coat.webp",
+    "art/float.webp"
+   ],
+   "star_words": [
+    "Road",
+    "Goat",
+    "Soap"
+   ],
+   "star_pictures": [
+    "art/road.webp",
+    "art/goat.webp",
+    "art/soap.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U24_oa_1_pattern.mp3",
+    "words": [
+     "audio/B3_U24_oa_2_word1.mp3",
+     "audio/B3_U24_oa_3_word2.mp3",
+     "audio/B3_U24_oa_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U24_oa_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U24_oa_1_pattern.mp3",
+     "script_text": "The pattern is oa, as in boat.",
+     "duration_s": 2.64,
+     "transcript_whisper": "The pattern is OA.",
+     "transcript_xai": "The pattern is OA, as in boat."
+    },
+    {
+     "file": "audio/B3_U24_oa_2_word1.mp3",
+     "script_text": "Boat.",
+     "duration_s": 0.72,
+     "transcript_whisper": "BOAT",
+     "transcript_xai": "Boat"
+    },
+    {
+     "file": "audio/B3_U24_oa_3_word2.mp3",
+     "script_text": "Coat.",
+     "duration_s": 0.67,
+     "transcript_whisper": "coat.",
+     "transcript_xai": "Coat"
+    },
+    {
+     "file": "audio/B3_U24_oa_4_word3.mp3",
+     "script_text": "Float.",
+     "duration_s": 0.72,
+     "transcript_whisper": "FLOAT",
+     "transcript_xai": "Float"
+    },
+    {
+     "file": "audio/B3_U24_oa_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 25,
+   "pattern": "ow",
+   "kind": "pattern",
+   "page": 124,
+   "as_in": "grow",
+   "words": [
+    "Grow",
+    "Glow",
+    "Window"
+   ],
+   "pictures": [
+    "art/grow.webp",
+    "art/glow.webp",
+    "art/window.webp"
+   ],
+   "star_words": [
+    "Low",
+    "Slow",
+    "Show"
+   ],
+   "star_pictures": [
+    "art/low.webp",
+    "art/slow.webp",
+    "art/show.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U25_ow_1_pattern.mp3",
+    "words": [
+     "audio/B3_U25_ow_2_word1.mp3",
+     "audio/B3_U25_ow_3_word2.mp3",
+     "audio/B3_U25_ow_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U25_ow_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U25_ow_1_pattern.mp3",
+     "script_text": "The pattern is ow, as in grow.",
+     "duration_s": 2.78,
+     "transcript_whisper": "The pattern is O W, as in grow.",
+     "transcript_xai": "The pattern is OW as in grow."
+    },
+    {
+     "file": "audio/B3_U25_ow_2_word1.mp3",
+     "script_text": "Grow.",
+     "duration_s": 0.65,
+     "transcript_whisper": "Grow",
+     "transcript_xai": "Grow"
+    },
+    {
+     "file": "audio/B3_U25_ow_3_word2.mp3",
+     "script_text": "Glow.",
+     "duration_s": 0.7,
+     "transcript_whisper": "Glow",
+     "transcript_xai": "Glow"
+    },
+    {
+     "file": "audio/B3_U25_ow_4_word3.mp3",
+     "script_text": "Window.",
+     "duration_s": 0.77,
+     "transcript_whisper": "Window",
+     "transcript_xai": "Window"
+    },
+    {
+     "file": "audio/B3_U25_ow_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back to me?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  },
+  {
+   "unit": 26,
+   "pattern": "ue",
+   "kind": "pattern",
+   "page": 129,
+   "as_in": "blue",
+   "words": [
+    "Blue",
+    "Glue",
+    "Clue"
+   ],
+   "pictures": [
+    "art/blue.webp",
+    "art/glue.webp",
+    "art/clue.webp"
+   ],
+   "star_words": [
+    "Tissue",
+    "Rescue"
+   ],
+   "star_pictures": [
+    "art/tissue.webp",
+    "art/rescue.webp"
+   ],
+   "audio": {
+    "pattern": "audio/B3_U26_ue_1_pattern.mp3",
+    "words": [
+     "audio/B3_U26_ue_2_word1.mp3",
+     "audio/B3_U26_ue_3_word2.mp3",
+     "audio/B3_U26_ue_4_word3.mp3"
+    ],
+    "prompt": "audio/B3_U26_ue_5_prompt.mp3"
+   },
+   "segments": [
+    {
+     "file": "audio/B3_U26_ue_1_pattern.mp3",
+     "script_text": "The pattern is ue, as in blue.",
+     "duration_s": 2.66,
+     "transcript_whisper": "The pattern is ue, as in blue.",
+     "transcript_xai": "The pattern is UE, as in blue."
+    },
+    {
+     "file": "audio/B3_U26_ue_2_word1.mp3",
+     "script_text": "Blue.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Blue",
+     "transcript_xai": "Blue"
+    },
+    {
+     "file": "audio/B3_U26_ue_3_word2.mp3",
+     "script_text": "Glue.",
+     "duration_s": 0.6,
+     "transcript_whisper": "",
+     "transcript_xai": "Glue"
+    },
+    {
+     "file": "audio/B3_U26_ue_4_word3.mp3",
+     "script_text": "Clue.",
+     "duration_s": 0.62,
+     "transcript_whisper": "Clue",
+     "transcript_xai": "Clue"
+    },
+    {
+     "file": "audio/B3_U26_ue_5_prompt.mp3",
+     "script_text": "Now, can you say the words back to me?",
+     "duration_s": 2.47,
+     "transcript_whisper": "Now, can you say the words back?",
+     "transcript_xai": "Now, can you say the words back to me?"
+    }
+   ]
+  }
+ ],
+ "shared": [
+  {
+   "file": "audio/B3_welcome.mp3",
+   "script_text": "Hi, I'm Ori. Let's play with letters.",
+   "duration_s": 2.9,
+   "source": "same Eve recording as Book 1"
+  },
+  {
+   "file": "audio/B3_nudge_gotit.mp3",
+   "script_text": "Got it!",
+   "duration_s": 0.62,
+   "source": "same Eve recording as Book 1"
+  },
+  {
+   "file": "audio/B3_nudge_nearly.mp3",
+   "script_text": "Nearly. Listen again, then try once more.",
+   "duration_s": 3.07,
+   "source": "same Eve recording as Book 1"
+  }
+ ],
+ "pictures_note": "Every word has a picture in the app, including words printed text-only in the books. art/ holds 512 px WebP with transparency.",
+ "cover_thumbnail": "book3_cover.webp",
+ "uncertain": [
+  "B3_U17_pr_2_word1.mp3 (retake v2 swapped in 18 Dec 2026: Eve \"The pram.\" carrier phrase, pram trimmed out by word timestamps; xAI STT hears \"Pram\", medium whisper \"PRAM\", small whisper \"PROM\"; needs Pauline to listen)",
+  "B3_U03_ch_4_word3.mp3 (retake v2 swapped in 18 Dec 2026: Eve \"The chick.\" carrier phrase, chick trimmed out by word timestamps; xAI STT and small whisper hear \"Chick\", medium whisper hears \"Check\"; needs Pauline to listen)",
+  "B3_U08_cl_4_word3.mp3 (Clam retake: small whisper \"Clam\", medium \"Clem\")"
+ ],
+ "clip_count": 133
+}

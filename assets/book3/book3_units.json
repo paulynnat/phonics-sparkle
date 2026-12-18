@@ -1,0 +1,1140 @@
+[
+ {
+  "unit": 1,
+  "pattern": "ck",
+  "kind": "pattern",
+  "page": 4,
+  "as_in": "duck",
+  "words": [
+   "Duck",
+   "Sock",
+   "Rock"
+  ],
+  "pictures": [
+   "art/duck.webp",
+   "art/sock.webp",
+   "art/rock.webp"
+  ],
+  "star_words": [
+   "Back",
+   "Neck",
+   "Kick"
+  ],
+  "star_pictures": [
+   "art/back.webp",
+   "art/neck.webp",
+   "art/kick.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U01_ck_1_pattern.mp3",
+   "words": [
+    "audio/B3_U01_ck_2_word1.mp3",
+    "audio/B3_U01_ck_3_word2.mp3",
+    "audio/B3_U01_ck_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U01_ck_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Duck": "reused from casco_look/prek_full_v2/art/duck.png",
+   "Sock": "reused from casco_look/prek_full_v2/art/sock.png",
+   "Rock": "reused from casco_look/prek_full_v2/art/rock.png",
+   "Back": "new, generated 18 Dec 2026 in the book sticker style",
+   "Neck": "new, generated 18 Dec 2026 in the book sticker style",
+   "Kick": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 2,
+  "pattern": "sh",
+  "kind": "pattern",
+  "page": 9,
+  "as_in": "ship",
+  "words": [
+   "Fish",
+   "Shell",
+   "Ship"
+  ],
+  "pictures": [
+   "art/fish.webp",
+   "art/shell.webp",
+   "art/ship.webp"
+  ],
+  "star_words": [
+   "Shop",
+   "Shed",
+   "Dish"
+  ],
+  "star_pictures": [
+   "art/shop.webp",
+   "art/shed.webp",
+   "art/dish.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U02_sh_1_pattern.mp3",
+   "words": [
+    "audio/B3_U02_sh_2_word1.mp3",
+    "audio/B3_U02_sh_3_word2.mp3",
+    "audio/B3_U02_sh_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U02_sh_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Fish": "reused from casco_look/prek_full_v2/art/fish.png",
+   "Shell": "reused from casco_look/prek_full_v2/art/shell.png",
+   "Ship": "reused from casco_look/prek_full_v2/art/ship.png",
+   "Shop": "new, generated 18 Dec 2026 in the book sticker style",
+   "Shed": "new, generated 18 Dec 2026 in the book sticker style",
+   "Dish": "reused from casco_look/prek_full_v2/art/dish.png"
+  }
+ },
+ {
+  "unit": 3,
+  "pattern": "ch",
+  "kind": "pattern",
+  "page": 14,
+  "as_in": "chips",
+  "words": [
+   "Chips",
+   "Chin",
+   "Chick"
+  ],
+  "pictures": [
+   "art/chips.webp",
+   "art/chin.webp",
+   "art/chick.webp"
+  ],
+  "star_words": [
+   "Rich",
+   "Much",
+   "Chat"
+  ],
+  "star_pictures": [
+   "art/rich.webp",
+   "art/much.webp",
+   "art/chat.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U03_ch_1_pattern.mp3",
+   "words": [
+    "audio/B3_U03_ch_2_word1.mp3",
+    "audio/B3_U03_ch_3_word2.mp3",
+    "audio/B3_U03_ch_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U03_ch_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Chips": "reused from casco_look/prek_full_v2/art/chips.png",
+   "Chin": "reused from casco_look/prek_full_v2/art/chin.png",
+   "Chick": "reused from casco_look/prek_full_v2/art/chick.png",
+   "Rich": "new, generated 18 Dec 2026 in the book sticker style",
+   "Much": "new, generated 18 Dec 2026 in the book sticker style",
+   "Chat": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 4,
+  "pattern": "th",
+  "kind": "pattern",
+  "page": 19,
+  "as_in": "moth",
+  "words": [
+   "Moth",
+   "Bath",
+   "Thin"
+  ],
+  "pictures": [
+   "art/moth.webp",
+   "art/bath.webp",
+   "art/thin.webp"
+  ],
+  "star_words": [
+   "With",
+   "Then",
+   "Thick"
+  ],
+  "star_pictures": [
+   "art/with.webp",
+   "art/then.webp",
+   "art/thick.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U04_th_1_pattern.mp3",
+   "words": [
+    "audio/B3_U04_th_2_word1.mp3",
+    "audio/B3_U04_th_3_word2.mp3",
+    "audio/B3_U04_th_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U04_th_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Moth": "reused from casco_look/prek_full_v2/art/moth.png",
+   "Bath": "reused from casco_look/prek_full_v2/art/bath.png",
+   "Thin": "new, generated 18 Dec 2026 in the book sticker style",
+   "With": "new, generated 18 Dec 2026 in the book sticker style",
+   "Then": "new, generated 18 Dec 2026 in the book sticker style",
+   "Thick": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 5,
+  "pattern": "wh",
+  "kind": "pattern",
+  "page": 24,
+  "as_in": "whisk",
+  "words": [
+   "Whisk",
+   "Wheel",
+   "Whale"
+  ],
+  "pictures": [
+   "art/whisk.webp",
+   "art/wheel.webp",
+   "art/whale.webp"
+  ],
+  "star_words": [
+   "Whip",
+   "White",
+   "Whizz"
+  ],
+  "star_pictures": [
+   "art/whip.webp",
+   "art/white.webp",
+   "art/whizz.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U05_wh_1_pattern.mp3",
+   "words": [
+    "audio/B3_U05_wh_2_word1.mp3",
+    "audio/B3_U05_wh_3_word2.mp3",
+    "audio/B3_U05_wh_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U05_wh_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Whisk": "reused from casco_look/prek_full_v2/art/whisk.png",
+   "Wheel": "reused from casco_look/prek_full_v2/art/wheel.png",
+   "Whale": "reused from casco_look/prek_full_v2/art/whale.png",
+   "Whip": "new, generated 18 Dec 2026 in the book sticker style",
+   "White": "new, generated 18 Dec 2026 in the book sticker style",
+   "Whizz": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 6,
+  "pattern": "ng",
+  "kind": "pattern",
+  "page": 29,
+  "as_in": "ring",
+  "words": [
+   "Ring",
+   "King",
+   "Swing"
+  ],
+  "pictures": [
+   "art/ring.webp",
+   "art/king.webp",
+   "art/swing.webp"
+  ],
+  "star_words": [
+   "Song",
+   "Long",
+   "Bang"
+  ],
+  "star_pictures": [
+   "art/song.webp",
+   "art/long.webp",
+   "art/bang.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U06_ng_1_pattern.mp3",
+   "words": [
+    "audio/B3_U06_ng_2_word1.mp3",
+    "audio/B3_U06_ng_3_word2.mp3",
+    "audio/B3_U06_ng_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U06_ng_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Ring": "reused from casco_look/prek_full_v2/art/ring.png",
+   "King": "reused from casco_look/prek_full_v2/art/king.png",
+   "Swing": "reused from casco_look/prek_full_v2/art/swing.png",
+   "Song": "new, generated 18 Dec 2026 in the book sticker style",
+   "Long": "new, generated 18 Dec 2026 in the book sticker style",
+   "Bang": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 7,
+  "pattern": "bl",
+  "kind": "blend",
+  "page": 34,
+  "as_in": "blob",
+  "words": [
+   "Blob",
+   "Blimp",
+   "Block"
+  ],
+  "pictures": [
+   "art/blob.webp",
+   "art/blimp.webp",
+   "art/block.webp"
+  ],
+  "star_words": [
+   "Black",
+   "Blot",
+   "Blend"
+  ],
+  "star_pictures": [
+   "art/black.webp",
+   "art/blot.webp",
+   "art/blend.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U07_bl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U07_bl_2_word1.mp3",
+    "audio/B3_U07_bl_3_word2.mp3",
+    "audio/B3_U07_bl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U07_bl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Blob": "reused from casco_look/prek_full_v2/art/blob.png",
+   "Blimp": "reused from casco_look/prek_full_v2/art/blimp.png",
+   "Block": "reused from casco_look/prek_full_v2/art/block.png",
+   "Black": "new, generated 18 Dec 2026 in the book sticker style",
+   "Blot": "new, generated 18 Dec 2026 in the book sticker style",
+   "Blend": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 8,
+  "pattern": "cl",
+  "kind": "blend",
+  "page": 39,
+  "as_in": "clap",
+  "words": [
+   "Clap",
+   "Clock",
+   "Clam"
+  ],
+  "pictures": [
+   "art/clap.webp",
+   "art/clock.webp",
+   "art/clam.webp"
+  ],
+  "star_words": [
+   "Clip",
+   "Clog",
+   "Club"
+  ],
+  "star_pictures": [
+   "art/clip.webp",
+   "art/clog.webp",
+   "art/club.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U08_cl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U08_cl_2_word1.mp3",
+    "audio/B3_U08_cl_3_word2.mp3",
+    "audio/B3_U08_cl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U08_cl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Clap": "reused from casco_look/prek_full_v2/art/clap.png",
+   "Clock": "reused from casco_look/prek_full_v2/art/clock.png",
+   "Clam": "reused from casco_look/prek_full_v2/art/clam.png",
+   "Clip": "new, generated 18 Dec 2026 in the book sticker style",
+   "Clog": "new, generated 18 Dec 2026 in the book sticker style",
+   "Club": "reused from casco_look/prek_full_v2/art/club.png"
+  }
+ },
+ {
+  "unit": 9,
+  "pattern": "fl",
+  "kind": "blend",
+  "page": 44,
+  "as_in": "flag",
+  "words": [
+   "Flag",
+   "Flower",
+   "Flip"
+  ],
+  "pictures": [
+   "art/flag.webp",
+   "art/flower.webp",
+   "art/flip.webp"
+  ],
+  "star_words": [
+   "Flat",
+   "Flop",
+   "Fleck"
+  ],
+  "star_pictures": [
+   "art/flat.webp",
+   "art/flop.webp",
+   "art/fleck.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U09_fl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U09_fl_2_word1.mp3",
+    "audio/B3_U09_fl_3_word2.mp3",
+    "audio/B3_U09_fl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U09_fl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Flag": "reused from casco_look/prek_full_v2/art/flag.png",
+   "Flower": "reused from casco_look/prek_full_v2/art/flower.png",
+   "Flip": "new, generated 18 Dec 2026 in the book sticker style",
+   "Flat": "new, generated 18 Dec 2026 in the book sticker style",
+   "Flop": "new, generated 18 Dec 2026 in the book sticker style",
+   "Fleck": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 10,
+  "pattern": "gl",
+  "kind": "blend",
+  "page": 49,
+  "as_in": "glass",
+  "words": [
+   "Glass",
+   "Glove",
+   "Glum"
+  ],
+  "pictures": [
+   "art/glass.webp",
+   "art/glove.webp",
+   "art/glum.webp"
+  ],
+  "star_words": [
+   "Glad",
+   "Gloss",
+   "Glint"
+  ],
+  "star_pictures": [
+   "art/glad.webp",
+   "art/gloss.webp",
+   "art/glint.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U10_gl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U10_gl_2_word1.mp3",
+    "audio/B3_U10_gl_3_word2.mp3",
+    "audio/B3_U10_gl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U10_gl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Glass": "reused from casco_look/prek_full_v2/art/glass.png",
+   "Glove": "reused from casco_look/prek_full_v2/art/glove.png",
+   "Glum": "new, generated 18 Dec 2026 in the book sticker style",
+   "Glad": "new, generated 18 Dec 2026 in the book sticker style",
+   "Gloss": "new, generated 18 Dec 2026 in the book sticker style",
+   "Glint": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 11,
+  "pattern": "pl",
+  "kind": "blend",
+  "page": 54,
+  "as_in": "plum",
+  "words": [
+   "Plum",
+   "Plug",
+   "Plant"
+  ],
+  "pictures": [
+   "art/plum.webp",
+   "art/plug.webp",
+   "art/plant.webp"
+  ],
+  "star_words": [
+   "Plan",
+   "Plod",
+   "Plop"
+  ],
+  "star_pictures": [
+   "art/plan.webp",
+   "art/plod.webp",
+   "art/plop.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U11_pl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U11_pl_2_word1.mp3",
+    "audio/B3_U11_pl_3_word2.mp3",
+    "audio/B3_U11_pl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U11_pl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Plum": "reused from casco_look/prek_full_v2/art/plum.png",
+   "Plug": "reused from casco_look/prek_full_v2/art/plug.png",
+   "Plant": "reused from casco_look/prek_full_v2/art/plant.png",
+   "Plan": "new, generated 18 Dec 2026 in the book sticker style",
+   "Plod": "new, generated 18 Dec 2026 in the book sticker style",
+   "Plop": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 12,
+  "pattern": "sl",
+  "kind": "blend",
+  "page": 59,
+  "as_in": "sled",
+  "words": [
+   "Sled",
+   "Slug",
+   "Slide"
+  ],
+  "pictures": [
+   "art/sled.webp",
+   "art/slug.webp",
+   "art/slide.webp"
+  ],
+  "star_words": [
+   "Slim",
+   "Slip",
+   "Slot"
+  ],
+  "star_pictures": [
+   "art/slim.webp",
+   "art/slip.webp",
+   "art/slot.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U12_sl_1_pattern.mp3",
+   "words": [
+    "audio/B3_U12_sl_2_word1.mp3",
+    "audio/B3_U12_sl_3_word2.mp3",
+    "audio/B3_U12_sl_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U12_sl_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Sled": "reused from casco_look/prek_full_v2/art/sled.png",
+   "Slug": "reused from casco_look/prek_full_v2/art/slug.png",
+   "Slide": "reused from casco_look/prek_full_v2/art/slide.png",
+   "Slim": "new, generated 18 Dec 2026 in the book sticker style",
+   "Slip": "new, generated 18 Dec 2026 in the book sticker style",
+   "Slot": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 13,
+  "pattern": "br",
+  "kind": "blend",
+  "page": 64,
+  "as_in": "brush",
+  "words": [
+   "Brush",
+   "Brick",
+   "Bran"
+  ],
+  "pictures": [
+   "art/brush.webp",
+   "art/brick.webp",
+   "art/bran.webp"
+  ],
+  "star_words": [
+   "Bring",
+   "Brisk",
+   "Brim"
+  ],
+  "star_pictures": [
+   "art/bring.webp",
+   "art/brisk.webp",
+   "art/brim.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U13_br_1_pattern.mp3",
+   "words": [
+    "audio/B3_U13_br_2_word1.mp3",
+    "audio/B3_U13_br_3_word2.mp3",
+    "audio/B3_U13_br_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U13_br_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Brush": "reused from casco_look/prek_full_v2/art/brush.png",
+   "Brick": "reused from casco_look/prek_full_v2/art/brick.png",
+   "Bran": "new, generated 18 Dec 2026 in the book sticker style",
+   "Bring": "new, generated 18 Dec 2026 in the book sticker style",
+   "Brisk": "new, generated 18 Dec 2026 in the book sticker style",
+   "Brim": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 14,
+  "pattern": "cr",
+  "kind": "blend",
+  "page": 69,
+  "as_in": "crab",
+  "words": [
+   "Crab",
+   "Crown",
+   "Crisps"
+  ],
+  "pictures": [
+   "art/crab.webp",
+   "art/crown.webp",
+   "art/crisps.webp"
+  ],
+  "star_words": [
+   "Cram",
+   "Crop",
+   "Crib"
+  ],
+  "star_pictures": [
+   "art/cram.webp",
+   "art/crop.webp",
+   "art/crib.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U14_cr_1_pattern.mp3",
+   "words": [
+    "audio/B3_U14_cr_2_word1.mp3",
+    "audio/B3_U14_cr_3_word2.mp3",
+    "audio/B3_U14_cr_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U14_cr_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Crab": "reused from casco_look/prek_full_v2/art/crab.png",
+   "Crown": "reused from casco_look/prek_full_v2/art/crown.png",
+   "Crisps": "reused from casco_look/prek_full_v2/art/crisps.png",
+   "Cram": "new, generated 18 Dec 2026 in the book sticker style",
+   "Crop": "new, generated 18 Dec 2026 in the book sticker style",
+   "Crib": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 15,
+  "pattern": "fr",
+  "kind": "blend",
+  "page": 74,
+  "as_in": "frog",
+  "words": [
+   "Frog",
+   "Fruit",
+   "Fresh"
+  ],
+  "pictures": [
+   "art/frog.webp",
+   "art/fruit.webp",
+   "art/fresh.webp"
+  ],
+  "star_words": [
+   "Frost",
+   "Frill",
+   "Frock"
+  ],
+  "star_pictures": [
+   "art/frost.webp",
+   "art/frill.webp",
+   "art/frock.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U15_fr_1_pattern.mp3",
+   "words": [
+    "audio/B3_U15_fr_2_word1.mp3",
+    "audio/B3_U15_fr_3_word2.mp3",
+    "audio/B3_U15_fr_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U15_fr_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Frog": "reused from casco_look/prek_full_v2/art/frog.png",
+   "Fruit": "new, generated 18 Dec 2026 in the book sticker style",
+   "Fresh": "new, generated 18 Dec 2026 in the book sticker style",
+   "Frost": "new, generated 18 Dec 2026 in the book sticker style",
+   "Frill": "new, generated 18 Dec 2026 in the book sticker style",
+   "Frock": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 16,
+  "pattern": "gr",
+  "kind": "blend",
+  "page": 79,
+  "as_in": "grass",
+  "words": [
+   "Grass",
+   "Grapes",
+   "Grin"
+  ],
+  "pictures": [
+   "art/grass.webp",
+   "art/grapes.webp",
+   "art/grin.webp"
+  ],
+  "star_words": [
+   "Grab",
+   "Grip",
+   "Grunt"
+  ],
+  "star_pictures": [
+   "art/grab.webp",
+   "art/grip.webp",
+   "art/grunt.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U16_gr_1_pattern.mp3",
+   "words": [
+    "audio/B3_U16_gr_2_word1.mp3",
+    "audio/B3_U16_gr_3_word2.mp3",
+    "audio/B3_U16_gr_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U16_gr_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Grass": "reused from casco_look/prek_full_v2/art/grass.png",
+   "Grapes": "reused from casco_look/prek_full_v2/art/grapes.png",
+   "Grin": "new, generated 18 Dec 2026 in the book sticker style",
+   "Grab": "new, generated 18 Dec 2026 in the book sticker style",
+   "Grip": "new, generated 18 Dec 2026 in the book sticker style",
+   "Grunt": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 17,
+  "pattern": "pr",
+  "kind": "blend",
+  "page": 84,
+  "as_in": "pram",
+  "words": [
+   "Pram",
+   "Present",
+   "Prince"
+  ],
+  "pictures": [
+   "art/pram.webp",
+   "art/present.webp",
+   "art/prince.webp"
+  ],
+  "star_words": [
+   "Prop",
+   "Prod",
+   "Prim"
+  ],
+  "star_pictures": [
+   "art/prop.webp",
+   "art/prod.webp",
+   "art/prim.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U17_pr_1_pattern.mp3",
+   "words": [
+    "audio/B3_U17_pr_2_word1.mp3",
+    "audio/B3_U17_pr_3_word2.mp3",
+    "audio/B3_U17_pr_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U17_pr_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Pram": "reused from casco_look/prek_full_v2/art/pram.png",
+   "Present": "reused from casco_look/prek_full_v2/art/present.png",
+   "Prince": "new, generated 18 Dec 2026 in the book sticker style",
+   "Prop": "new, generated 18 Dec 2026 in the book sticker style",
+   "Prod": "new, generated 18 Dec 2026 in the book sticker style",
+   "Prim": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 18,
+  "pattern": "tr",
+  "kind": "blend",
+  "page": 89,
+  "as_in": "truck",
+  "words": [
+   "Truck",
+   "Tree",
+   "Train"
+  ],
+  "pictures": [
+   "art/truck.webp",
+   "art/tree.webp",
+   "art/train.webp"
+  ],
+  "star_words": [
+   "Trip",
+   "Trot",
+   "Trunk"
+  ],
+  "star_pictures": [
+   "art/trip.webp",
+   "art/trot.webp",
+   "art/trunk.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U18_tr_1_pattern.mp3",
+   "words": [
+    "audio/B3_U18_tr_2_word1.mp3",
+    "audio/B3_U18_tr_3_word2.mp3",
+    "audio/B3_U18_tr_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U18_tr_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Truck": "reused from casco_look/prek_full_v2/art/truck.png",
+   "Tree": "reused from casco_look/prek_full_v2/art/tree.png",
+   "Train": "reused from casco_look/prek_full_v2/art/train.png",
+   "Trip": "new, generated 18 Dec 2026 in the book sticker style",
+   "Trot": "new, generated 18 Dec 2026 in the book sticker style",
+   "Trunk": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 19,
+  "pattern": "ai",
+  "kind": "pattern",
+  "page": 94,
+  "as_in": "rain",
+  "words": [
+   "Rain",
+   "Snail",
+   "Train"
+  ],
+  "pictures": [
+   "art/rain.webp",
+   "art/snail.webp",
+   "art/train.webp"
+  ],
+  "star_words": [
+   "Paint",
+   "Wait",
+   "Mail"
+  ],
+  "star_pictures": [
+   "art/paint.webp",
+   "art/wait.webp",
+   "art/mail.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U19_ai_1_pattern.mp3",
+   "words": [
+    "audio/B3_U19_ai_2_word1.mp3",
+    "audio/B3_U19_ai_3_word2.mp3",
+    "audio/B3_U19_ai_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U19_ai_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Rain": "reused from casco_look/prek_full_v2/art/rain.png",
+   "Snail": "reused from casco_look/prek_full_v2/art/snail.png",
+   "Train": "reused from casco_look/prek_full_v2/art/train.png",
+   "Paint": "new, generated 18 Dec 2026 in the book sticker style",
+   "Wait": "new, generated 18 Dec 2026 in the book sticker style",
+   "Mail": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 20,
+  "pattern": "ee",
+  "kind": "pattern",
+  "page": 99,
+  "as_in": "bee",
+  "words": [
+   "Bee",
+   "Sheep",
+   "Tree"
+  ],
+  "pictures": [
+   "art/bee.webp",
+   "art/sheep.webp",
+   "art/tree.webp"
+  ],
+  "star_words": [
+   "Feet",
+   "See",
+   "Week"
+  ],
+  "star_pictures": [
+   "art/feet.webp",
+   "art/see.webp",
+   "art/week.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U20_ee_1_pattern.mp3",
+   "words": [
+    "audio/B3_U20_ee_2_word1.mp3",
+    "audio/B3_U20_ee_3_word2.mp3",
+    "audio/B3_U20_ee_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U20_ee_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Bee": "reused from casco_look/prek_full_v2/art/bee.png",
+   "Sheep": "reused from casco_look/prek_full_v2/art/sheep.png",
+   "Tree": "reused from casco_look/prek_full_v2/art/tree.png",
+   "Feet": "new, generated 18 Dec 2026 in the book sticker style",
+   "See": "new, generated 18 Dec 2026 in the book sticker style",
+   "Week": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 21,
+  "pattern": "ea",
+  "kind": "pattern",
+  "page": 104,
+  "as_in": "leaf",
+  "words": [
+   "Leaf",
+   "Meat",
+   "Tea"
+  ],
+  "pictures": [
+   "art/leaf.webp",
+   "art/meat.webp",
+   "art/tea.webp"
+  ],
+  "star_words": [
+   "Eat",
+   "Sea",
+   "Bean"
+  ],
+  "star_pictures": [
+   "art/eat.webp",
+   "art/sea.webp",
+   "art/bean.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U21_ea_1_pattern.mp3",
+   "words": [
+    "audio/B3_U21_ea_2_word1.mp3",
+    "audio/B3_U21_ea_3_word2.mp3",
+    "audio/B3_U21_ea_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U21_ea_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Leaf": "reused from casco_look/prek_full_v2/art/leaf.png",
+   "Meat": "reused from casco_look/prek_full_v2/art/meat.png",
+   "Tea": "reused from casco_look/prek_full_v2/art/tea.png",
+   "Eat": "new, generated 18 Dec 2026 in the book sticker style",
+   "Sea": "reused from casco_look/prek_full_v2/art/sea.png",
+   "Bean": "reused from casco_look/prek_full_v2/art/bean.png"
+  }
+ },
+ {
+  "unit": 22,
+  "pattern": "igh",
+  "kind": "pattern",
+  "page": 109,
+  "as_in": "light",
+  "words": [
+   "High",
+   "Light",
+   "Night"
+  ],
+  "pictures": [
+   "art/high.webp",
+   "art/light.webp",
+   "art/night.webp"
+  ],
+  "star_words": [
+   "Sigh",
+   "Bright",
+   "Tight"
+  ],
+  "star_pictures": [
+   "art/sigh.webp",
+   "art/bright.webp",
+   "art/tight.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U22_igh_1_pattern.mp3",
+   "words": [
+    "audio/B3_U22_igh_2_word1.mp3",
+    "audio/B3_U22_igh_3_word2.mp3",
+    "audio/B3_U22_igh_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U22_igh_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "High": "new, generated 18 Dec 2026 in the book sticker style",
+   "Light": "reused from casco_look/prek_full_v2/art/light.png",
+   "Night": "reused from casco_look/prek_full_v2/art/night.png",
+   "Sigh": "new, generated 18 Dec 2026 in the book sticker style",
+   "Bright": "new, generated 18 Dec 2026 in the book sticker style",
+   "Tight": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 23,
+  "pattern": "ie",
+  "kind": "pattern",
+  "page": 114,
+  "as_in": "pie",
+  "words": [
+   "Pie",
+   "Tie",
+   "Flies"
+  ],
+  "pictures": [
+   "art/pie.webp",
+   "art/tie.webp",
+   "art/flies.webp"
+  ],
+  "star_words": [
+   "Tried",
+   "Fried"
+  ],
+  "star_pictures": [
+   "art/tried.webp",
+   "art/fried.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U23_ie_1_pattern.mp3",
+   "words": [
+    "audio/B3_U23_ie_2_word1.mp3",
+    "audio/B3_U23_ie_3_word2.mp3",
+    "audio/B3_U23_ie_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U23_ie_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Pie": "reused from casco_look/prek_full_v2/art/pie.png",
+   "Tie": "reused from casco_look/prek_full_v2/art/tie.png",
+   "Flies": "reused from casco_look/prek_full_v2/art/flies.png",
+   "Tried": "new, generated 18 Dec 2026 in the book sticker style",
+   "Fried": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 24,
+  "pattern": "oa",
+  "kind": "pattern",
+  "page": 119,
+  "as_in": "boat",
+  "words": [
+   "Boat",
+   "Coat",
+   "Float"
+  ],
+  "pictures": [
+   "art/boat.webp",
+   "art/coat.webp",
+   "art/float.webp"
+  ],
+  "star_words": [
+   "Road",
+   "Goat",
+   "Soap"
+  ],
+  "star_pictures": [
+   "art/road.webp",
+   "art/goat.webp",
+   "art/soap.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U24_oa_1_pattern.mp3",
+   "words": [
+    "audio/B3_U24_oa_2_word1.mp3",
+    "audio/B3_U24_oa_3_word2.mp3",
+    "audio/B3_U24_oa_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U24_oa_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Boat": "reused from casco_look/prek_full_v2/art/boat.png",
+   "Coat": "reused from casco_look/prek_full_v2/art/coat.png",
+   "Float": "reused from casco_look/prek_full_v2/art/float.png",
+   "Road": "reused from casco_look/prek_full_v2/art/road.png",
+   "Goat": "reused from casco_look/prek_full_v2/art/goat.png",
+   "Soap": "reused from casco_look/prek_full_v2/art/soap.png"
+  }
+ },
+ {
+  "unit": 25,
+  "pattern": "ow",
+  "kind": "pattern",
+  "page": 124,
+  "as_in": "grow",
+  "words": [
+   "Grow",
+   "Glow",
+   "Window"
+  ],
+  "pictures": [
+   "art/grow.webp",
+   "art/glow.webp",
+   "art/window.webp"
+  ],
+  "star_words": [
+   "Low",
+   "Slow",
+   "Show"
+  ],
+  "star_pictures": [
+   "art/low.webp",
+   "art/slow.webp",
+   "art/show.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U25_ow_1_pattern.mp3",
+   "words": [
+    "audio/B3_U25_ow_2_word1.mp3",
+    "audio/B3_U25_ow_3_word2.mp3",
+    "audio/B3_U25_ow_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U25_ow_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Grow": "new, generated 18 Dec 2026 in the book sticker style",
+   "Glow": "new, generated 18 Dec 2026 in the book sticker style",
+   "Window": "reused from casco_look/prek_full_v2/art/window.png",
+   "Low": "new, generated 18 Dec 2026 in the book sticker style",
+   "Slow": "new, generated 18 Dec 2026 in the book sticker style",
+   "Show": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ },
+ {
+  "unit": 26,
+  "pattern": "ue",
+  "kind": "pattern",
+  "page": 129,
+  "as_in": "blue",
+  "words": [
+   "Blue",
+   "Glue",
+   "Clue"
+  ],
+  "pictures": [
+   "art/blue.webp",
+   "art/glue.webp",
+   "art/clue.webp"
+  ],
+  "star_words": [
+   "Tissue",
+   "Rescue"
+  ],
+  "star_pictures": [
+   "art/tissue.webp",
+   "art/rescue.webp"
+  ],
+  "audio": {
+   "pattern": "audio/B3_U26_ue_1_pattern.mp3",
+   "words": [
+    "audio/B3_U26_ue_2_word1.mp3",
+    "audio/B3_U26_ue_3_word2.mp3",
+    "audio/B3_U26_ue_4_word3.mp3"
+   ],
+   "prompt": "audio/B3_U26_ue_5_prompt.mp3"
+  },
+  "picture_sources": {
+   "Blue": "new, generated 18 Dec 2026 in the book sticker style",
+   "Glue": "reused from casco_look/prek_full_v2/art/glue.png",
+   "Clue": "reused from casco_look/prek_full_v2/art/clue.png",
+   "Tissue": "reused from casco_look/prek_full_v2/art/tissue.png",
+   "Rescue": "new, generated 18 Dec 2026 in the book sticker style"
+  }
+ }
+]

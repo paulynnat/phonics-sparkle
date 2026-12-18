@@ -1,18 +1,26 @@
 import { playSteps, prefetch, primeAudio, stopAudio } from "./audio.js";
 import { BOOKS, loadBook, meetSteps, sharedAudio, unitAudio } from "./books.js";
 import { UI, esc } from "./copy.js";
-import { buildRound } from "./game.js";
+import { buildRound, buildTokenRound } from "./game.js";
+import { markStar, starsFor } from "./stars.js";
 import { createBrowserRecorder } from "./recorder.js";
 import { parseLaunch, settleLaunch } from "./launch.js";
 import { renderApp } from "./views.js";
 
 const app = document.querySelector("#app");
 const live = document.querySelector("#live");
-const book = BOOKS.prek;
+const loaded = {};
 const recorder = createBrowserRecorder();
+
+function activeBook() {
+  return BOOKS[state.book] || null;
+}
+
+function unitsFor(id) {
+  return loaded[id] || [];
+}
 const welcomeKey = "sparkle-b1-welcome";
 
-let units = [];
 let routeKey = "";
 let booted = false;
 let keepAudioOnce = false;
@@ -51,17 +59,25 @@ function markWelcomed() {
 }
 
 function model() {
-  return { ...state, units, bookMeta: book };
+  const meta = activeBook();
+  return {
+    ...state,
+    units: unitsFor(state.book),
+    bookMeta: meta,
+    stars: meta ? starsFor(localStorage, meta.id) : [],
+  };
 }
 
 function urlsFor(unit) {
-  const audio = unitAudio(book, unit);
-  const shared = sharedAudio(book);
+  const meta = activeBook();
+  const audio = unitAudio(meta, unit);
+  const shared = sharedAudio(meta);
   return [audio.letter, ...audio.words.map((word) => word.file), audio.prompt, audio.game, shared.got, shared.nearly];
 }
 
 function syncFromUrl() {
-  const launch = settleLaunch(parseLaunch(location.search), units);
+  const parsed = parseLaunch(location.search);
+  const launch = settleLaunch(parsed, unitsFor(parsed.book));
   const key = `${launch.screen}:${launch.book}:${launch.unitData ? launch.unitData.unit : ""}`;
   const changed = key !== routeKey;
   routeKey = key;
@@ -90,8 +106,10 @@ function render() {
     title.focus({ preventScroll: true });
     state.focus = false;
   }
-  if (state.screen === "unit" && state.unit) prefetch(urlsFor(state.unit));
-  else if (state.screen === "home") prefetch([sharedAudio(book).welcome]);
+  const meta = activeBook();
+  document.documentElement.dataset.book = meta ? meta.id : "";
+  if (state.screen === "unit" && state.unit && meta) prefetch(urlsFor(state.unit));
+  else if (state.screen === "home" && meta) prefetch([sharedAudio(meta).welcome]);
   paintTake();
   const said = state.screen === "unit" && state.unit ? state.unit.letter : heading;
   if (said) announce(said);
@@ -109,7 +127,9 @@ function navigate(search, options = {}) {
 
 function setSpeaking(id) {
   document.querySelectorAll("[data-say]").forEach((el) => {
-    el.classList.toggle("is-speaking", Boolean(id) && el.dataset.say === id);
+    const on = Boolean(id) && el.dataset.say === id;
+    el.classList.toggle("is-speaking", on);
+    el.classList.toggle("lit", on && el.classList.contains("pic-card"));
   });
 }
 
@@ -191,8 +211,13 @@ function renderTiles(round) {
   if (!box) return;
   box.innerHTML = round.tiles
     .map((tile) => {
-      const label = tile.glyph === tile.letter ? `${UI.capital} ${tile.letter}` : `${UI.lower} ${tile.glyph}`;
-      return `<button type="button" class="tile" data-act="tile" data-letter="${esc(tile.letter)}" aria-label="${esc(label)}"><span aria-hidden="true">${esc(tile.glyph)}</span></button>`;
+      const label = String(tile.glyph).length > 1
+        ? tile.glyph
+        : tile.glyph === tile.letter
+          ? `${UI.capital} ${tile.letter}`
+          : `${UI.lower} ${tile.glyph}`;
+      const wide = String(tile.glyph).length > 1 ? " token" : "";
+      return `<button type="button" class="tile${wide}" data-act="tile" data-letter="${esc(tile.letter)}" aria-label="${esc(label)}"><span aria-hidden="true">${esc(tile.glyph)}</span></button>`;
     })
     .join("");
   const nav = document.querySelector(".nav");
@@ -256,7 +281,7 @@ async function runMeet() {
   setPlaying(true);
   setStatus("");
   hideGrown();
-  const result = await playSteps(meetSteps(book, unit), (id) => {
+  const result = await playSteps(meetSteps(activeBook(), unit), (id) => {
     if (my === uiRun) setSpeaking(id);
   });
   if (my !== uiRun) return;
@@ -281,7 +306,7 @@ async function hearOne(id, url) {
 function openUnit(unitNumber) {
   if (!Number.isInteger(unitNumber) || unitNumber < 1) return;
   markWelcomed();
-  navigate(`book=prek&unit=${unitNumber}`, { keepAudio: true });
+  navigate(`book=${state.book}&unit=${unitNumber}`, { keepAudio: true });
   if (state.screen === "unit" && state.unit) void runMeet();
 }
 
@@ -291,7 +316,7 @@ async function onNearly() {
   setPlaying(false);
   encourage();
   announce(UI.nearly);
-  const result = await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
+  const result = await playSteps([{ id: "nearly", url: sharedAudio(activeBook()).nearly, pause: 0 }]);
   if (my !== uiRun || result === "cancelled") return;
   const again = document.querySelector("[data-act=replay]");
   if (again) {
@@ -306,7 +331,8 @@ async function onAsk() {
   const my = ++uiRun;
   quietChild();
   setPlaying(false);
-  const round = buildRound(units, unit.unit, gameRound);
+  const meta = activeBook();
+  const round = meta.kind === "letter" ? buildRound(unitsFor(meta.id), unit.unit, gameRound) : buildTokenRound(unitsFor(meta.id), unit.unit, gameRound);
   gameRound += 1;
   if (!round) return;
   clearTiles();
@@ -314,7 +340,7 @@ async function onAsk() {
   if (ask) ask.textContent = UI.findIt;
   setFindStatus(UI.listen);
   announce(UI.listen);
-  const result = await playSteps([{ id: "ask", url: unitAudio(book, unit).game, pause: 0 }]);
+  const result = await playSteps([{ id: "ask", url: unitAudio(meta, unit).game, pause: 0 }]);
   if (my !== uiRun) return;
   if (result !== "played") {
     setFindStatus(UI.tryPlay);
@@ -323,7 +349,7 @@ async function onAsk() {
   activeRound = round;
   renderTiles(round);
   lockTiles(false);
-  setFindStatus(UI.findLead);
+  setFindStatus(meta.findLead);
 }
 
 async function onTile(button) {
@@ -336,7 +362,7 @@ async function onTile(button) {
     button.classList.add("is-soft");
     encourage();
     announce(UI.nearly);
-    await playSteps([{ id: "nearly", url: sharedAudio(book).nearly, pause: 0 }]);
+    await playSteps([{ id: "nearly", url: sharedAudio(activeBook()).nearly, pause: 0 }]);
     if (my !== uiRun) return;
     button.classList.remove("is-soft");
     lockTiles(false);
@@ -347,7 +373,7 @@ async function onTile(button) {
   if (ask) ask.textContent = UI.again;
   cheer();
   announce(UI.got);
-  await playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]);
+  await playSteps([{ id: "got", url: sharedAudio(activeBook()).got, pause: 0 }]);
 }
 
 app.addEventListener("click", (event) => {
@@ -355,27 +381,31 @@ app.addEventListener("click", (event) => {
   if (!el || !app.contains(el)) return;
   primeAudio();
   const act = el.dataset.act;
-  if (act === "nav") navigate(el.dataset.to || "book=prek");
+  if (act === "nav") navigate(el.hasAttribute("data-to") ? el.dataset.to : "book=prek");
   else if (act === "open") openUnit(Number(el.dataset.unit));
   else if (act === "welcome") {
     markWelcomed();
     quietChild();
-    void playSteps([{ id: "welcome", url: sharedAudio(book).welcome, pause: 0 }]);
+    void playSteps([{ id: "welcome", url: sharedAudio(activeBook()).welcome, pause: 0 }]);
   } else if (act === "play" || act === "replay") void runMeet();
   else if (act === "record") void onRecord();
   else if (act === "hear-self") onHearSelf();
-  else if (act === "hear-letter" && state.unit) void hearOne("letter", unitAudio(book, state.unit).letter);
+  else if (act === "hear-letter" && state.unit) void hearOne("letter", unitAudio(activeBook(), state.unit).letter);
   else if (act === "hear-word" && state.unit) {
     const index = Number(el.dataset.index);
-    const word = unitAudio(book, state.unit).words[index];
+    const word = unitAudio(activeBook(), state.unit).words[index];
     if (word) void hearOne(`word-${index}`, word.file);
   } else if (act === "got") {
     const my = ++uiRun;
     quietChild();
     setPlaying(false);
+    if (state.book && state.unit) {
+      markStar(localStorage, state.book, state.unit.unit);
+      document.querySelector(`[data-star="${state.unit.unit}"]`)?.classList.add("done");
+    }
     cheer();
     announce(UI.got);
-    void playSteps([{ id: "got", url: sharedAudio(book).got, pause: 0 }]).then(() => {
+    void playSteps([{ id: "got", url: sharedAudio(activeBook()).got, pause: 0 }]).then(() => {
       if (my === uiRun) setSpeaking("");
     });
   } else if (act === "nearly") void onNearly();
@@ -468,7 +498,11 @@ window.addEventListener("popstate", () => {
 
 async function boot() {
   try {
-    units = await loadBook(book);
+    await Promise.all(
+      Object.values(BOOKS).map(async (item) => {
+        loaded[item.id] = await loadBook(item);
+      }),
+    );
   } catch {
     app.innerHTML = `<p class="boot">${esc(UI.loadError)}</p>`;
     return;
@@ -476,7 +510,21 @@ async function boot() {
   syncFromUrl();
   render();
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register(new URL("../sw.js", import.meta.url)).catch(() => {});
+    let hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      if (refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+    navigator.serviceWorker
+      .register(new URL("../sw.js", import.meta.url), { updateViaCache: "none" })
+      .then((reg) => reg.update())
+      .catch(() => {});
   }
 }
 

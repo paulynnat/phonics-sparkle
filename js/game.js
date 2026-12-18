@@ -61,3 +61,27 @@ export function buildRound(units, unitNumber, roundIndex = 0, random = Math.rand
   });
   return { target, tiles };
 }
+
+/** Families and patterns. Only units already taught, including this one. */
+export function buildTokenRound(units, unitNumber, roundIndex = 0, random = Math.random) {
+  const current = units.find((unit) => unit.unit === unitNumber);
+  if (!current) return null;
+  const target = current.family || current.pattern;
+  if (!target) return null;
+  const taught = units
+    .filter((unit) => unit.unit <= unitNumber)
+    .sort((a, b) => a.unit - b.unit)
+    .map((unit) => unit.family || unit.pattern);
+  const unique = [...new Set(taught)];
+  let chosen;
+  if (unique.length >= 3) {
+    const others = shuffle(unique.filter((token) => token !== target), random);
+    chosen = shuffle([target, ...others.slice(0, Math.min(3, others.length))], random);
+  } else {
+    chosen = shuffle(unique, random);
+  }
+  return {
+    target,
+    tiles: chosen.map((token) => ({ letter: token, glyph: token, correct: token === target })),
+  };
+}
