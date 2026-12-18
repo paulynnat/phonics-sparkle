@@ -222,7 +222,7 @@ test("every Book 1 clip and picture is on disk and in the service worker", async
   }
 
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.equal(sw.includes('const CACHE = "phonics-sparkle-v6"'), true);
+  assert.equal(sw.includes('const CACHE = "phonics-sparkle-v7"'), true);
   assert.equal(sw.includes("skipWaiting"), true);
   assert.equal(sw.includes("clients.claim"), true);
   const block = sw.slice(sw.indexOf("const FILES"), sw.indexOf("];"));

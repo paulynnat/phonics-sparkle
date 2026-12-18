@@ -1,4 +1,4 @@
-const CACHE = "phonics-sparkle-v6";
+const CACHE = "phonics-sparkle-v7";
 
 const FILES = [
   "./",
@@ -774,18 +774,33 @@ const FILES = [
   "assets/book3/book3_units.json"
 ];
 
+async function storeFile(cache, file) {
+  const url = new URL(file, self.location).href;
+  let status = 0;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetch(url, { cache: "reload" });
+    if (response.ok) {
+      await cache.put(url, response);
+      return;
+    }
+    status = response.status;
+  }
+  throw new Error(String(status));
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      await Promise.all(
-        FILES.map(async (file) => {
-          const url = new URL(file, self.location).href;
-          const response = await fetch(url, { cache: "reload" });
-          if (!response.ok) throw new Error(String(response.status));
-          await cache.put(url, response);
-        }),
-      );
+      let cursor = 0;
+      async function next() {
+        while (cursor < FILES.length) {
+          const file = FILES[cursor];
+          cursor += 1;
+          await storeFile(cache, file);
+        }
+      }
+      await Promise.all(Array.from({ length: 6 }, next));
       await self.skipWaiting();
     })(),
   );
