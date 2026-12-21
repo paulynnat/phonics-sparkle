@@ -853,6 +853,8 @@ html[data-mood="nearly"] .ori {
   .brand { flex: 0 0 auto; }
   .brand span { overflow: visible; }
   .unit-progress { min-width: 0; }
+  .top > .unit-pill { margin-left: auto; }
+  .unit-progress + .unit-pill { margin-left: 8px; }
 
   .nav {
     width: min(1440px, calc(100% - 32px));
