@@ -850,6 +850,10 @@ html[data-mood="nearly"] .ori {
 
   .shell.has-nav { height: 100dvh; }
 
+  .brand { flex: 0 0 auto; }
+  .brand span { overflow: visible; }
+  .unit-progress { min-width: 0; }
+
   .nav {
     width: min(1440px, calc(100% - 32px));
   }
