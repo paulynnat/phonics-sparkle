@@ -143,8 +143,9 @@ function unitScreen(model) {
         <p class="say-title">${esc(UI.sayBack)}</p>
         <div class="actions say-actions">
           <button type="button" class="btn btn-green" data-act="record" aria-pressed="false">${esc(UI.record)}</button>
-          <button type="button" class="btn btn-quiet" data-act="hear-self" hidden>${esc(UI.hearSelf)}</button>
+          <button type="button" class="btn btn-quiet" data-act="hear-self" disabled aria-disabled="true">${esc(UI.hearSelf)}</button>
         </div>
+        <p class="hear-hint" data-hear-hint>${esc(UI.hearHint)}</p>
         <p class="mic-note" data-mic-note hidden></p>
       </div>
       <div class="say-grown">

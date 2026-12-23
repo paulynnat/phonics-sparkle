@@ -1,4 +1,4 @@
-const CACHE = "phonics-sparkle-v11";
+const CACHE = "phonics-sparkle-v12";
 
 const FILES = [
   "./",
@@ -836,6 +836,28 @@ function rangeFrom(request, cached) {
   });
 }
 
+function wantsFreshCopy(request, url) {
+  if (request.mode === "navigate") return true;
+  return /\.(?:html|js|css)$/i.test(url.pathname);
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE);
+  try {
+    const response = await fetch(request, { cache: "no-store" });
+    if (response.ok && response.type === "basic") await cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    const cached = await cache.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+    if (request.mode === "navigate") {
+      const fallback = await cache.match(new URL("index.html", self.location).href);
+      if (fallback) return fallback;
+    }
+    throw error;
+  }
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
@@ -850,6 +872,11 @@ self.addEventListener("fetch", (event) => {
         return rangeFrom(request, cached);
       })(),
     );
+    return;
+  }
+
+  if (wantsFreshCopy(request, url)) {
+    event.respondWith(networkFirst(request));
     return;
   }
 

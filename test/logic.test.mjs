@@ -167,6 +167,8 @@ test("every unit page shows the letter, the three words, and grown-up checks", (
     assert.equal(html.includes("Say it back"), true);
     assert.equal(html.includes(">Record<"), true);
     assert.equal(html.includes("Hear myself"), true);
+    assert.equal(html.includes('data-act="hear-self" disabled aria-disabled="true"'), true);
+    assert.equal(html.includes("Record first, then tap Hear myself."), true);
     assert.equal(html.includes("After listening, tap"), true);
     assert.equal(html.includes("For grown-ups"), true);
     assert.equal(html.includes('data-act="replay" hidden'), true);
@@ -222,7 +224,8 @@ test("every Book 1 clip and picture is on disk and in the service worker", async
   }
 
   const sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
-  assert.equal(sw.includes('const CACHE = "phonics-sparkle-v11"'), true);
+  assert.equal(sw.includes('const CACHE = "phonics-sparkle-v12"'), true);
+  assert.equal(sw.includes("networkFirst"), true);
   assert.equal(sw.includes("skipWaiting"), true);
   assert.equal(sw.includes("clients.claim"), true);
   const block = sw.slice(sw.indexOf("const FILES"), sw.indexOf("];"));

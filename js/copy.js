@@ -22,6 +22,7 @@ export const UI = {
   record: "Record",
   stop: "Stop",
   hearSelf: "Hear myself",
+  hearHint: "Record first, then tap Hear myself.",
   micNote: "Recording isn't available here. You can still say the words aloud together.",
   grownCue: "After listening, tap",
   chooseBook: "Choose a book",

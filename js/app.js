@@ -11,6 +11,7 @@ const app = document.querySelector("#app");
 const live = document.querySelector("#live");
 const loaded = {};
 const recorder = createBrowserRecorder();
+recorder.subscribe(() => paintTake());
 
 function activeBook() {
   return BOOKS[state.book] || null;
@@ -180,8 +181,13 @@ function paintTake() {
   rec.textContent = snap.recording ? UI.stop : UI.record;
   rec.classList.toggle("is-recording", snap.recording);
   rec.setAttribute("aria-pressed", snap.recording ? "true" : "false");
+  const hint = document.querySelector("[data-hear-hint]");
+  if (hint) hint.hidden = !snap.supported || snap.hasTake;
   if (!hear) return;
-  hear.hidden = !snap.supported || !snap.hasTake;
+  hear.hidden = !snap.supported;
+  const ready = snap.supported && snap.hasTake && !snap.recording;
+  hear.disabled = !ready;
+  hear.setAttribute("aria-disabled", ready ? "false" : "true");
   hear.textContent = snap.playing ? UI.stop : UI.hearSelf;
   hear.setAttribute("aria-pressed", snap.playing ? "true" : "false");
 }

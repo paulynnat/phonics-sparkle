@@ -268,6 +268,19 @@ main {
 .btn-green { background: var(--green); color: #fff; }
 .btn-orange { background: var(--orange); color: #3a2208; }
 .btn-quiet { background: #fff; border-color: var(--line); color: var(--ink); }
+.btn:disabled {
+  background: #ece7df;
+  border-color: #d9d0c4;
+  color: #8a8178;
+  cursor: not-allowed;
+  opacity: 1;
+}
+.hear-hint {
+  margin: 4px 0 0;
+  color: var(--soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
 
 .btn.needs-hear { box-shadow: 0 0 0 4px #f0c14a; }
 
